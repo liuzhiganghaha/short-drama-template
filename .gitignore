@@ -1,0 +1,22 @@
+# macOS
+.DS_Store
+
+# 凭据与运行时配置（不要提交）
+.env
+.env.*
+!.env.example
+tokens.json
+当前端点.json
+
+# Python
+__pycache__/
+*.pyc
+
+# 抢占脚本运行时产物
+.agents/skills/*/autodl/抢占状态*.json
+.agents/skills/*/autodl/抢占日志.txt
+.agents/skills/*/autodl/.抢占锁
+
+# 旧备份目录
+.agents/备份/
+.agents/备份_不读取/
