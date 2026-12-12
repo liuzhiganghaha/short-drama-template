@@ -10,6 +10,7 @@ Standard library only. Exit code 0 = ALL PASS, 1 = FAILURE.
 
 from __future__ import annotations
 
+import argparse
 import importlib.util
 import os
 import subprocess
@@ -40,7 +41,7 @@ def load_module(name: str, path: Path):
 
 def run_cli(script: Path, args: List[str], cwd: Path = REPO_ROOT) -> Tuple[int, str]:
     proc = subprocess.run(
-        [sys.executable, str(script), *args],
+        [sys.executable, "-B", str(script), *args],
         cwd=str(cwd),
         capture_output=True,
         text=True,
@@ -143,6 +144,21 @@ def run_tests() -> int:
     chk_plan = load_module("check_director_plan", CHECK_PLAN_PATH)
     chk_h3 = load_module("check_h3_prompt", CHECK_H3_PATH)
     u08 = load_module("u08", U08_PATH)
+
+    def pause_warning(prose):
+        sample = f"[Shot 1] 中景。{prose}，语速偏慢。<d>[Chinese] 水已经放好了。</d> <d>[Chinese] 脱衣服吧。</d>"
+        return any("明示停顿" in w for w in chk_h3.check_shot_pacing_and_action_budget(sample, 6))
+
+    check("停留后才行动须复核对白余量", pause_warning("停留 1.5 秒后，关水转身"))
+    check("并行、否定与原话不重复计停顿", not any(pause_warning(p) for p in (
+        "同步停留 1.5 秒后", "不要停留 1.5 秒后再走", "<d>[Chinese] 好。停留 1.5 秒后再说。</d>")))
+    timing = chk_h3.check_card_timing
+    check("旧卡无时间复核行保持兼容", not timing("0–3秒对白", 2))
+    check("交接后对白与运镜并行", not timing("时间复核：交接 0-1；对白 1-4 接交接；横移 1-3", 4))
+    check("抢在托稳前松手", any("完成前" in w for w in timing("时间复核：托稳 0-2；松手 1-3 接托稳", 4)))
+    over = timing("- 时间复核：对白 0-3；横移 1-4；停顿 5-6 接对白", 5)
+    check("重叠取并集，间隙不抵消末尾停顿越界", len(over) == 1 and "占用 5 秒" in over[0] and "结束 6 秒" in over[0])
+    check("错序、缺前项与重复命名", len(timing("时间复核：甲 2-1；乙 1-2 接丙；乙 2-3", 4)) == 3)
 
     print("=== 1. check_director_plan.py 字典完整性与规则测试 ===")
     masters, moves, comps, scenarios, dict_err = chk_plan.load_dictionaries(DIRECTOR_REF_DIR)
@@ -567,6 +583,12 @@ def run_tests() -> int:
         rc_u22, out_u22 = run_cli(CHECK_H3_PATH, [str(p_tail18), "--workflow", "u22"])
         check("4 正戏 + 1 站位尾镜（共 5 镜、18s）在 u00 通过", rc_u00 == 0, out_u00)
         check("同一 18s 提示词在 --workflow u22 同样通过（全工作流统一正戏 ≤15s、带尾镜 ≤18s）", rc_u22 == 0, out_u22)
+
+        check("成稿通过仍提示 U22 提交时长限制", "面板提交上限" in out_u22 and "面板提交上限" not in out_u00)
+        timing_card = ep / "docs/时间测试.md"
+        timing_card.write_text("### 生成组 `01F`\n- 时间复核：停顿 14-16\n### 生成组 `01G`\n- 时间复核：错组 0-22\n", encoding="utf-8")
+        rc, out = run_cli(CHECK_H3_PATH, [str(p_tail18), "--input", str(timing_card), "--group", "01F"])
+        check("只核当前组且排除站位尾镜", rc == 0 and "越过正戏结束 15 秒" in out and "结束 22 秒" not in out, out)
 
         five_drama = (
             "[Shot 1] 35mm 中景。<Subject 1> 内 <Subject 2> 站立，缓推。\n"
@@ -1076,4 +1098,9 @@ def run_tests() -> int:
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="导演与 H3 本地回归")
+    parser.add_argument("--episode-dir", type=Path, default=EP24_DIR, help="只读第24集样本目录，可指向外部归档")
+    EP24_DIR = parser.parse_args().episode_dir.expanduser().resolve()
+    if not (EP24_DIR / "docs/场01_H3分组与接戏卡.md").is_file():
+        parser.error("未找到场01接戏卡，请用 --episode-dir 指向完整的第24集样本")
     sys.exit(run_tests())

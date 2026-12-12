@@ -597,6 +597,34 @@ def check_shots(
     return errors, warnings
 
 
+def check_card_timing(scope: str, drama_end: float) -> List[str]:
+    """仅复核卡内显式时间账，组内秒数，依赖表示前项结束后才能开始。"""
+    warnings = []
+    for raw in re.findall(r"(?m)^[ \t]*(?:-\s*)?时间复核[：:]([^\n]*)", scope):
+        spans = {}
+        for item in re.split(r"[；;]", raw.strip()):
+            match = re.fullmatch(r"(\w+)\s+(\d+(?:\.\d+)?)\s*[-–]\s*(\d+(?:\.\d+)?)秒?(?:\s+接(\w+))?", item.strip())
+            if not match or match[1] in spans:
+                warnings.append(f"时间复核：条目格式不明或重名「{item.strip()}」。")
+                continue
+            name, start, end, prev = match.groups()
+            spans[name] = (float(start), float(end), prev)
+        occupied = right = 0.0
+        for name, (start, end, prev) in sorted(spans.items(), key=lambda pair: pair[1][0]):
+            if end <= start:
+                warnings.append(f"时间复核：{name} 结束须晚于开始。")
+                continue
+            if prev and prev not in spans:
+                warnings.append(f"时间复核：{name} 缺前项 {prev}。")
+            elif prev and spans[prev][1] > start:
+                warnings.append(f"时间复核：{name} 在 {prev} 完成前已开始。")
+            occupied += max(0.0, end - max(right, start))
+            right = max(right, end)
+        if right > drama_end:
+            warnings.append(f"时间复核：并行合并后占用 {occupied:g} 秒，最晚结束 {right:g} 秒，越过正戏结束 {drama_end:g} 秒。")
+    return warnings
+
+
 def check_shot_pacing_and_action_budget(
     timeline_text: str, duration: Optional[int]
 ) -> List[str]:
@@ -737,6 +765,18 @@ def check_shot_pacing_and_action_budget(
                             hit_cat_set.add(cn)
                             hit_cats.append(cn)
 
+        # 只提示独立明示、带后继动作的停顿，避免将并行运镜或台词内容再次相加。
+        pauses = re.findall(
+            r"(?:^|[。；，！？,])\s*(?:停留|停顿|静默|静候)\s*(\d+(?:\.\d+)?)\s*秒后[，,、 ]*",
+            shot_prose,
+        )
+        pause_sec = sum(map(float, pauses))
+        if pause_sec and pause_sec + dialogue_est > shot_sec * 0.9:
+            warnings.append(
+                f"[Shot {shot_num}] 明示停顿 {pause_sec:g} 秒，台词含气口约 {dialogue_est:.1f} 秒，镜长 {shot_sec:g} 秒。"
+                "核对停顿与气口是否重合，再排后续动作和对白的先后，运镜同步段只算一次。"
+            )
+
         # Conservative estimate: 2.0s per distinct physical action step; allow up to 30% parallel overlap between dialogue and actions
         action_est = action_steps * 2.0
         overlap = 0.3 * min(dialogue_est, action_est)
@@ -750,7 +790,7 @@ def check_shot_pacing_and_action_budget(
             if action_steps > 0:
                 parts.append(f"串行物理动作约 {action_steps} 步（{' / '.join(hit_cats)}，保守估 {action_est:.1f}s）")
             warnings.append(
-                f"[Shot {shot_num}] 动作/台词负荷偏高：本镜约 {shot_sec:.1f}s，含{' + '.join(parts)}，扣除并行后保守仍需 ≥{total_est:.1f}s，人物可能施展不开；建议优先省略无信息中程、让大动作与台词主次让位或共用同一拍，仍超载再切镜/拆组。"
+                f"[Shot {shot_num}] 动作/台词负荷偏高：本镜约 {shot_sec:.1f}s，含{' + '.join(parts)}，粗估并行后约需 {total_est:.1f}s，人物可能施展不开；先按卡复核真实重叠和停顿，去重复、排自然并行，再调切点、时长或拆组。"
             )
         elif effective_units > 0 and dialogue_est > shot_sec * 0.85:
             warnings.append(
@@ -2099,6 +2139,12 @@ def check_upload_assets_and_multiview(
     has_tail_shot = bool(detail_shots) and is_staging_tail_shot(
         detail[detail_shots[-1][2] : detail_shots[-1][3]], True, duration, len(detail_shots)
     )
+    if group and group_scope and duration is not None:
+        drama_end = float(duration)
+        if has_tail_shot:
+            cut = parse_shot_timestamp(detail_shots[-1][1])
+            drama_end = cut if cut is not None else duration - 3
+        warnings.extend(check_card_timing(group_scope, drama_end))
     total_pic_count = sum(1 for lbl, _, _ in upload_rows if lbl.startswith("Picture"))
     if has_tail_shot and total_pic_count < 9 and scene_groups:
         wide_scene_re = re.compile(r"基础视角|全景|母图|广角|总览")
@@ -2221,7 +2267,7 @@ def main() -> int:
         type=str,
         default="u00",
         choices=["u00", "u0x", "u22", "u08", "u30", "u06v9", "u06"],
-        help="Target submission workflow (default: u00; all listed workflows share 4-15s drama and up to 18s with 3s staging tail shot).",
+        help="目标工作流，默认 u00。成稿与实际提交上限分别核对。",
     )
     parser.add_argument(
         "--compat-legacy",
@@ -2272,6 +2318,8 @@ def main() -> int:
     )
     errors.extend(dur_errors)
     warnings.extend(dur_warnings)
+    if duration and duration > 15 and args.workflow in {"u22", "u08", "u30", "u06v9"}:
+        warnings.append(f"{args.workflow} 面板提交上限为 15 秒，当前 {duration} 秒。提交前须处理时长冲突，禁止静默截短。")
 
     shot_errors, shot_warnings = check_shots(timeline, duration, workflow=args.workflow)
     errors.extend(shot_errors)
