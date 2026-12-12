@@ -47,6 +47,34 @@ def show_balance():
     return assets
 
 
+def check_instance(data, instance_id):
+    """详情只接受请求的实例，接口未回显的字段由运行列表核实。"""
+    for key in ("instance_uuid", "uuid"):
+        if data.get(key) and data[key] != instance_id:
+            raise RuntimeError("详情返回了其他实例")
+    if data.get("status") and data["status"] != "running":
+        raise RuntimeError("实例尚未运行")
+
+
+def domain_key(value):
+    return (value or "").strip().rstrip("/").split("://")[-1].lower()
+
+
+def running_url(item, items=()):
+    instance_id = item["uuid"]
+    if item.get("status") != "running":
+        raise RuntimeError("实例尚未运行")
+    url = get_6008_url(instance_id)
+    domain = item.get("service_6008_domain")
+    if domain and domain_key(domain) != domain_key(url):
+        raise RuntimeError("实例列表和详情域名不一致")
+    if any(other.get("uuid") != instance_id
+           and domain_key(other.get("service_6008_domain")) == domain_key(url)
+           for other in items):
+        raise RuntimeError("链接同时属于另一台实例，暂不交付")
+    return url
+
+
 def get_6008_url(instance_id):
     query = urllib.parse.urlencode({"instance_uuid": instance_id})
     req = urllib.request.Request(
@@ -57,7 +85,9 @@ def get_6008_url(instance_id):
         result = json.load(response)
     if result.get("code") != "Success":
         raise RuntimeError("实例详情查询未成功")
-    domain = (result.get("data") or {}).get("service_6008_domain")
+    data = result.get("data") or {}
+    check_instance(data, instance_id)
+    domain = data.get("service_6008_domain")
     if not isinstance(domain, str) or not domain.strip():
         raise RuntimeError("6008 端口域名尚未就绪")
     domain = domain.strip()
@@ -108,7 +138,7 @@ def sync_endpoints(items):
     for item in items:
         if item.get("status") == "running":
             try:
-                url = get_6008_url(item["uuid"])
+                url = running_url(item, items)
             except Exception:
                 url = ""
             entries.append(endpoint_entry(item["uuid"], url, item.get("name") or ""))
@@ -116,29 +146,41 @@ def sync_endpoints(items):
     return entries
 
 
-def record_success(count, detail, instance_id=None, name=DEFAULT_NAME):
+def record_success(count, detail, instance_id=None, name=DEFAULT_NAME, baseline=()):
     """记录一台抢到的机器，返回实例 ID（解析不到时返回 None）。"""
     if not instance_id:
-        match = re.search(r"实例 ID：\s*(pro-[A-Za-z0-9-]+)", detail)
+        match = re.search(r"^实例创建成功，实例 ID：[ \t]*([A-Za-z0-9_-]+)[ \t]*$", detail, re.M)
         instance_id = match.group(1) if match else None
     # 先记录成功，查询链接失败也不能回到创建流程。
     fields = {"实例ID": instance_id, "名称": name, "6008端口访问链接": ""}
     save("已成功", count, detail, **fields)
-    if instance_id:
-        for attempt in range(5):
+    if instance_id and instance_id not in baseline:
+        print(f"{name} 已创建，正在核实实例 {instance_id} 的运行状态与链接。", flush=True)
+        deadline = time.monotonic() + 300
+        while True:
             try:
-                fields["6008端口访问链接"] = get_6008_url(instance_id)
-                break
+                items = list_instances()
+                target = next((i for i in items if i.get("uuid") == instance_id), None)
+                if target and target.get("status") == "shutdown":
+                    break
+                if target:
+                    fields["6008端口访问链接"] = running_url(target, items)
+                    break
             except Exception:
-                if attempt < 4:
-                    time.sleep(2)
+                pass
+            if time.monotonic() >= deadline:
+                break
+            time.sleep(5)
     if not fields["6008端口访问链接"]:
         fields["6008端口查询说明"] = "实例已创建成功，暂未获取到访问链接；无需重新创建实例。"
     save("已成功", count, detail, **fields)
     print(detail, flush=True)
     if fields["6008端口访问链接"]:
         add_endpoint(endpoint_entry(instance_id, fields["6008端口访问链接"], name))
-        print("6008端口访问链接：" + fields["6008端口访问链接"], flush=True)
+        if name == DEFAULT_NAME:
+            print(f"本次新实例 {instance_id}  6008端口访问链接：" + fields["6008端口访问链接"], flush=True)
+    else:
+        print("本次实例链接待核实，不使用旧链接，不要重新创建。", flush=True)
     return instance_id
 
 
@@ -272,10 +314,11 @@ def power_on(instance_id, start_command=None):
 
 def show_instances():
     items = list_instances()
-    sync_endpoints(items)
+    urls = {e["实例ID"]: e["6008端口访问链接"] for e in sync_endpoints(items)}
     print(f"账号 {TOKEN_NAME} 共 {len(items)} 台实例。", flush=True)
     for item in items:
-        print(f"{item['uuid']}  状态：{item.get('status')}  名称：{item.get('name')}", flush=True)
+        link = f"  6008端口访问链接：{urls[item['uuid']] or '待就绪'}" if item["uuid"] in urls else ""
+        print(f"{item['uuid']}  状态：{item.get('status')}  名称：{item.get('name')}{link}", flush=True)
 
 
 def wait_shutdown(instance_id, timeout=180):
@@ -379,7 +422,7 @@ def grab_one(name, baseline, count, env, progress=""):
                 return found, count
             continue
         if result.returncode == 0:
-            return record_success(count, detail, name=name), count
+            return record_success(count, detail, name=name, baseline=baseline), count
         # 必须收到明确的库存不足业务响应，才会立即发起下一次请求。
         try:
             prefix = "创建未成功："
@@ -433,15 +476,14 @@ def grab_many(n, env, terminals=None, parallel=False):
                 url = ""
                 if item.get("status") == "running":
                     try:
-                        url = get_6008_url(item["uuid"])
+                        url = running_url(item, items)
                     except Exception:
                         url = ""
                 print(f"终端{k} 已经有机器了，不再抢：{item['uuid']}  状态：{item.get('status')}  "
                       f"6008端口访问链接：{url or '暂未获取'}", flush=True)
             return
     for entry in sync_endpoints(items):
-        print(f"已有运行中的机器（保留，不计入本次）：{entry['实例ID']}  名称：{entry['名称']}  "
-              f"6008端口访问链接：{entry['6008端口访问链接'] or '暂未获取'}", flush=True)
+        print(f"已有运行中的机器（保留，不计入本次）：{entry['实例ID']}  名称：{entry['名称']}", flush=True)
     changing = [i for i in items if i.get("status") not in ("running", "shutdown")]
     for item in changing:
         print(f"实例 {item['uuid']} 当前状态为 {item.get('status')}，等它变成运行中或已关机后再抢。", flush=True)
@@ -481,12 +523,21 @@ def grab_many(n, env, terminals=None, parallel=False):
             instance_id, count = grab_one(name, baseline, count, env, progress)
             got.append({"名称": name, "实例ID": instance_id})
             print(f"{progress}已抢到。", flush=True)
-            items = list_instances_until_ok(count, progress)
             if index < n:
                 save("抢占中", count, f"已抢到 {index}/{n} 台，继续抢下一台")
-    urls = {e["实例ID"]: e["6008端口访问链接"] for e in load_endpoints().get(TOKEN_NAME, [])}
+    # 批次期间早先的机器可能已关机。最终结果只取实时运行列表，禁止从历史缓存补链。
+    try:
+        latest = list_instances()
+    except Exception:
+        print("最终列表查询失败，暂不返回链接。请按本次实例 ID 用 --list 核实，不要重新抢。", flush=True)
+        current = []
+    else:
+        current = sync_endpoints(latest)
+    urls = {e["实例ID"]: e["6008端口访问链接"] for e in current if e["实例ID"] not in baseline}
     for machine in got:
         machine["6008端口访问链接"] = urls.get(machine["实例ID"], "")
+        if not machine["6008端口访问链接"]:
+            machine["6008端口查询说明"] = "链接待核实，用 --list 按本次实例 ID 查询，不要重新抢"
     if len(got) == n:
         save("已成功", count, f"{n} 台全部抢到", 抢到的机器=got)
         print(f"{n} 台全部抢到：", flush=True)
@@ -495,7 +546,7 @@ def grab_many(n, env, terminals=None, parallel=False):
         print(f"抢到 {len(got)}/{n} 台，其余未成功；已抢到的不受影响，可重新运行补齐：", flush=True)
     for machine in got:
         print(f"{machine['名称']}  实例 ID：{machine['实例ID']}  "
-              f"6008端口访问链接：{machine['6008端口访问链接'] or '暂未获取，请到控制台查看，不要重新抢'}", flush=True)
+              f"6008端口访问链接：{machine['6008端口访问链接'] or machine['6008端口查询说明']}", flush=True)
 
 
 def main():

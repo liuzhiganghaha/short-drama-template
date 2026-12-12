@@ -26,9 +26,11 @@ references/U0X-workflow.json 模板提交，支持 --dial 调风格旋钮。
 """
 import argparse
 import base64
+import hashlib
 import json
 import mimetypes
 import random
+import ipaddress
 import os
 import re
 import socket
@@ -44,7 +46,7 @@ import urllib.parse
 import urllib.request
 import uuid
 from concurrent.futures import ThreadPoolExecutor
-from http.client import HTTPSConnection
+from http.client import HTTPSConnection, RemoteDisconnected, HTTPException
 
 import panel_workflows as pw
 
@@ -192,13 +194,14 @@ class DohConnection(DirectHTTPSConnection):
 
 
 def real_ip(host):
-    """系统 DNS 返回 fake-ip（198.18.0.0/15）时用 DoH 查真实 IP；否则返回 None 走原路。结果按域名缓存。"""
+    """系统 DNS 返回 fake-ip（198.18.0.0/15）时用 DoH 查真实 IP；公网算力端点走隧道时直接用系统解析值。结果按域名缓存。"""
     with _direct_lock:
         if host in _direct["ips"]:
             return _direct["ips"][host]
     ip = None
     try:
-        a, b = map(int, socket.gethostbyname(host).split(".")[:2])
+        address = socket.gethostbyname(host)
+        a, b = map(int, address.split(".")[:2])
         if a == 198 and b in (18, 19):
             c = DohConnection(DOH_IP, 443, timeout=10)
             c.request("GET", f"/resolve?name={urllib.parse.quote(host)}&type=A")
@@ -207,7 +210,14 @@ def real_ip(host):
             ip = next((x["data"] for x in reversed(ans) if x.get("type") == 1), None)
             log(f"  {host} 走 VPN（fake-ip），改为直连 {ip}（网卡 {_direct['iface']}）" if ip
                 else f"  DoH 没查到 {host} 的真实 IP，走系统网络")
-    except (OSError, ValueError) as e:
+        elif (sys.platform == "darwin" and host.lower().endswith(".seetacloud.com")
+              and _direct["iface"] and ipaddress.IPv4Address(address).is_global):
+            route = subprocess.run(["route", "-n", "get", address], capture_output=True,
+                                   text=True, timeout=5, check=True)
+            if re.search(r"interface:\s*utun[0-9]+\b", route.stdout):
+                ip = address
+                log(f"  {host} 公网地址走隧道，尝试经 {_direct['iface']} 直连 {ip}")
+    except (OSError, ValueError, subprocess.SubprocessError) as e:
         log(f"  查 {host} 真实 IP 失败（{e}），走系统网络")
     with _direct_lock:
         _direct["ips"][host] = ip
@@ -301,10 +311,14 @@ def upload(ep, path):
         content = f.read()
     body = (f"--{boundary}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"{name}\"\r\n"
             f"Content-Type: {ctype}\r\n\r\n").encode() + content + f"\r\n--{boundary}--\r\n".encode()
+    start = time.monotonic()
+    log(f"  开始上传 {name}（{len(content)/1e6:.2f} MB）")
     res = http("POST", f"{ep}/api/comfy/upload/file", body,
                {"Content-Type": f"multipart/form-data; boundary={boundary}"}, timeout=600)
     if not isinstance(res, dict) or not res.get("name"):
         raise RuntimeError(f"上传 {path} 没有返回 name：{res}")
+    elapsed = max(time.monotonic() - start, 0.001)
+    log(f"  上传完成 {name}，{elapsed:.1f} 秒，平均 {len(content)/1000/elapsed:.1f} KB/s")
     return res["name"]
 
 
@@ -760,6 +774,63 @@ def video_job(src, w, args):
     return (args.name or f"{stem}-{pw.video_tag(w, args)}"), "", [], [], out, src
 
 
+def verified_panel_image(ep, src):
+    """复用当前面板已存在且文件名含 12 位内容哈希、字节数相符的输入图（仅 HEAD 核验，不下载原图）。"""
+    if not (urllib.parse.urlsplit(ep).hostname or "").endswith(".seetacloud.com"):
+        return None
+    stem, ext = os.path.splitext(os.path.basename(src))
+    if ext.lower() not in (".png", ".jpg", ".jpeg", ".webp"):
+        return None
+    with open(src, "rb") as f:
+        digest = hashlib.file_digest(f, "sha256").hexdigest() if hasattr(hashlib, "file_digest") else hashlib.sha256(f.read()).hexdigest()
+    name = f"{stem}_{digest[:12]}{ext}"
+    url = ep.rstrip("/") + "/api/comfy/view?" + urllib.parse.urlencode({"filename": name, "type": "input"})
+    size = os.path.getsize(src)
+    try:
+        req = urllib.request.Request(url, method="HEAD")
+        with urllib.request.urlopen(req, timeout=12) as response:
+            ctype = (response.headers.get("Content-Type") or "").lower()
+            if response.status == 200 and response.headers.get("Content-Length") == str(size) and ctype.startswith("image/"):
+                return name
+    except (OSError, urllib.error.URLError, EOFError, HTTPException):
+        pass
+    return None
+
+
+def panel_images(ep, images, dry=False, workers=4):
+    """仅本地图片并发传输，按传入位置取回结果；生成请求不在重试范围内。"""
+    if dry or not images or not all(os.path.isfile(src) for src in images):
+        return [panel_media(ep, src, dry) for src in images]
+
+    def transfer(item):
+        i, src = item
+        label = f"图片 {i}/{len(images)} {os.path.basename(src)}"
+        log(f"  准备{label}")
+        match = verified_panel_image(ep, src)
+        if match:
+            log(f"  {label} 远端原图校验一致，跳过上传")
+            return match
+        for attempt in range(2):
+            try:
+                return panel_media(ep, src)
+            except (ConnectionError, TimeoutError, urllib.error.URLError) as exc:
+                reason = exc.reason if isinstance(exc, urllib.error.URLError) else exc
+                if not isinstance(reason, (RemoteDisconnected, ConnectionResetError, BrokenPipeError, TimeoutError)):
+                    raise
+                if attempt:
+                    raise RuntimeError(f"{label} 上传重试失败：{exc}") from exc
+                log(f"  {label} 传输中断（{exc}），仅重传该原图一次")
+                time.sleep(1)
+
+    start = time.monotonic()
+    if _direct["iface"] and ep.startswith("https://"):
+        real_ip(urllib.parse.urlsplit(ep).hostname)
+    with ThreadPoolExecutor(max_workers=min(workers, len(images))) as pool:
+        names = list(pool.map(transfer, enumerate(images, 1)))
+    log(f"  {len(names)} 张图片传输完成，用时 {time.monotonic()-start:.1f} 秒")
+    return names
+
+
 def build_panel_inputs(ep, w, job, args, dry=False):
     """组装 /api/workflow/generate 的 input_values。"""
     name, prompt, images, audios, _, video = job
@@ -774,8 +845,8 @@ def build_panel_inputs(ep, w, job, args, dry=False):
         log(f"  提示词 {len(prompt)} 字符，超过面板建议的 10000")
     check_media(prompt, images, audios, args)
     values = {"prompt": prompt, **pw.settings(w, args)}
-    for i, src in enumerate(images):
-        values[f"ref_image_{i}"] = panel_media(ep, src, dry)
+    for i, remote_name in enumerate(panel_images(ep, images, dry, getattr(args, "upload_workers", 4))):
+        values[f"ref_image_{i}"] = remote_name
     for i, src in enumerate(audios):
         values[f"ref_audio_{i}"] = panel_media(ep, src, dry)
     if video:
@@ -871,6 +942,7 @@ def run_panel(ep, w, job, args):
     values = build_panel_inputs(ep, w, job, args)
     version = next_version(out, name)
     free_if_switched(ep, w["id"], args)
+    log(f"[{name}] 素材就绪，准备提交，等待远端返回任务编号")
     sub_res = submit_panel(ep, w, values)
     remember_workflow(ep, w["id"])
     pid = sub_res["prompt_id"]
@@ -1109,6 +1181,7 @@ def endpoints_from(args):
 
 
 def add_gen_args(p):
+    p.add_argument("--upload-workers", type=int, choices=range(1, 5), default=4, help="面板图片上传并发数，1 为顺序上传")
     p.add_argument("--md", help="项目 h3_提示词/*.md：自动读 ## 提示词 代码块和上传顺序表")
     p.add_argument("--prompt-file", help="纯文本六段式提示词文件（或覆盖 md 里的提示词）")
     p.add_argument("--image", action="append", help="按 图1、图2… 顺序重复传入；本地路径或已上传到 ComfyUI input 的 name")
@@ -1146,7 +1219,7 @@ def main():
     ap = argparse.ArgumentParser(description="U06 原始工作流直连 ComfyUI 客户端")
     ap.add_argument("--endpoint", help="当前机器端点，如 https://uu519552-xxx.bjb2.seetacloud.com:8443")
     ap.add_argument("--endpoints", help="多台机器端点，逗号分隔，用于并发")
-    ap.add_argument("--no-direct", action="store_true", help="不绕过 VPN，全部走系统网络（默认遇到 fake-ip 时直连）")
+    ap.add_argument("--no-direct", action="store_true", help="全部走系统网络，关闭虚拟地址解析优化和物理网卡直连")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("status")
     fr = sub.add_parser("free")
@@ -1259,6 +1332,7 @@ def main():
             if w:
                 values = build_panel_inputs(ep, w, jobs[0], args)
                 free_if_switched(ep, w["id"], args)
+                log(f"[{name}] 素材就绪，准备提交，等待远端返回任务编号")
                 sub_res = submit_panel(ep, w, values)
                 remember_workflow(ep, w["id"])
                 append_ledger(args.out, {"name": name, "mode": "panel-api", "workflow_id": w["id"], "endpoint": ep,
@@ -1297,6 +1371,8 @@ def main():
         with ThreadPoolExecutor(max_workers=len(eps)) as pool:
             results = [r for rs in pool.map(worker, eps) for r in rs]
         pj(results)
+        if any("error" in rec for rec in results):
+            raise SystemExit(1)
 
 
 if __name__ == "__main__":
