@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Deterministic validator for `docs/H3导演思考.md` and `docs/场NN_导演思考与核查.md` (v2) / `docs/tmp/场NN_导演案头思考.md` (v1 legacy).
 
-Supports per-scene version routing:
+按场次识别版本。v3 仅校验正式稿结构，无需知识库及核查稿。
 - **v2 scenes** (marked with `<!-- director-plan: v2 -->` or paired with `docs/场NN_导演思考与核查.md`):
   1. Loads ALL 4 ground-truth reference libraries (`29 M / 48 Moves / 80 Compositions / 17 Q`) with duplicate/missing/extra checks.
   2. Parses ONLY exact 6-column director shot tables (header + separator verified, escaped `\|` supported) and stable beat IDs (`B01`, `B02`, ...).
@@ -1062,9 +1062,7 @@ def validate_plan(
     warnings: List[str] = []
     scene_creative_moves: Dict[str, List[str]] = {}
 
-    masters, moves, comps, scenarios, dict_errors = load_dictionaries(ref_dir)
-    if dict_errors:
-        return dict_errors, warnings, scene_creative_moves
+    dictionaries = None
 
     md_text = plan_md.read_text(encoding="utf-8")
     scenes, scene_split_errors = split_scenes(md_text)
@@ -1092,16 +1090,38 @@ def validate_plan(
         if "资产白名单" not in sbody:
             errors.append(f"[场{snum}] 缺少「本场已看图锁定资产白名单」区块。")
 
+        versions = re.findall(r"<!--\s*director-plan:\s*(v\d+)\s*-->", sbody, re.I)
+        is_v3 = "v3" in {v.lower() for v in versions}
+        if is_v3:
+            if len(versions) != 1:
+                errors.append(f"[场{snum}] 同一场只能指定一个版本。")
+            whitelist = re.search(r"(?m)^### [^\n]*资产白名单[^\n]*\n([\s\S]*?)(?=^#|^\||\Z)", sbody)
+            if not whitelist or not whitelist[1].strip():
+                errors.append(f"[场{snum}] 资产白名单缺少内容。")
+        elif dictionaries is None:
+            dictionaries = load_dictionaries(ref_dir)
+            masters, moves, comps, scenarios, dict_errors = dictionaries
+            if dict_errors:
+                return dict_errors, warnings, scene_creative_moves
+
         # 2. Scene pacing curve & beat tier check
         has_pacing_curve = bool(re.search(r"节奏曲线|节奏弧线|节奏骨架|节奏控制|整场节奏|全场景节奏|节奏起伏", sbody))
-        if not has_pacing_curve:
+        if not is_v3 and not has_pacing_curve:
             errors.append(f"[场{snum}] 缺少整场「节奏曲线/节奏弧线」声明，请明确本场起承转合的快慢起伏。")
 
         # 3. Parse formal beats & canonical 6-column shot tables
-        beats, shots, table_errors = parse_scene_beats_and_shots(sbody, snum, is_v2)
+        beats, shots, table_errors = parse_scene_beats_and_shots(sbody, snum, is_v2 and not is_v3)
         errors.extend(table_errors)
 
-        if not beats:
+        if is_v3:
+            for shot in shots:
+                if shot["num_raw"] != f"{shot['num']:02d}":
+                    errors.append(f"[场{snum}] 拍号请使用 01、02 … 格式。")
+                for field, label in zip(("visual", "camera_comp", "movement", "sound", "acting"),
+                                        ("画面", "机位", "运镜", "声音", "表演")):
+                    if not shot[field].strip():
+                        errors.append(f"[场{snum}] 拍{shot['num_raw']} 缺少{label}。")
+        elif not beats:
             msg = f"[场{snum}] 未检测到 `#### B01｜节拍...` 分节标题。"
             if is_v2:
                 errors.append(msg)
@@ -1132,6 +1152,9 @@ def validate_plan(
             errors.append(
                 f"[场{snum}] 镜头编号未从 `01` 连续递增（实际：{actual_nums}；期望：{expected_nums}）。"
             )
+
+        if is_v3:
+            continue
 
         has_user_static_exempt = has_structured_static_exemption(sbody, is_v2=is_v2)
 

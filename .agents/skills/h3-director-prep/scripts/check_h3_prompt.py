@@ -306,10 +306,8 @@ def parse_duration_seconds(
     if len(tl_shots) >= 2:
         _, _, ls, le = tl_shots[-1]
         has_tail_shot = bool(TAIL_KW_RE.search(eff_timeline[ls:le]))
-    else:
-        # Fallback if timeline couldn't be split: check non-negated positive mention inside body only
-        body_clean = re.sub(r"(?:不挂|不加|无|不含|无需|关闭)[^。；\n]{0,16}(?:站位尾镜|全景尾镜|全景站位)", "", body)
-        has_tail_shot = bool(TAIL_KW_RE.search(body_clean))
+    # A standalone shot cannot also have a separate outgoing staging shot.
+    # Reference declarations outside the timeline never establish one.
 
     max_allowed_total = 18
     if duration < 4 or duration > max_allowed_total:
@@ -777,9 +775,15 @@ def check_shot_pacing_and_action_budget(
                 "核对停顿与气口是否重合，再排后续动作和对白的先后，运镜同步段只算一次。"
             )
 
-        # Conservative estimate: 2.0s per distinct physical action step; allow up to 30% parallel overlap between dialogue and actions
+        # Only explicitly concurrent, independent off-screen speech gets full overlap.
         action_est = action_steps * 2.0
-        overlap = 0.3 * min(dialogue_est, action_est)
+        independent = (
+            len(d_blocks) == 1
+            and re.search(r"off-screen voiceover|画外音|画外报幕", shot_prose, re.I)
+            and re.search(r"报幕声中|画外音响起的同时|画外音持续期间|与此同时|同时进行", shot_prose)
+            and not re.search(r"听完|说完|话音落|报幕结束|等到|听到.{0,12}才", shot_prose)
+        )
+        overlap = (1.0 if independent else 0.3) * min(dialogue_est, action_est)
         total_est = dialogue_est + action_est - overlap
 
         # High-confidence overload triggers (no arbitrary <10s cutoff so 10-15s overloaded shots are caught too)
@@ -1549,7 +1553,7 @@ def check_fixed_dialogue_blocks(
         lines = [ln.strip() for ln in raw.strip().splitlines() if ln.strip()]
         if not lines:
             continue
-        is_fixed_block = "成稿固定台词块" in before_ctx or "成稿固定台词块" in lines[0]
+        is_fixed_block = re.search(r"(?:成稿|画外报幕)固定台词块", before_ctx + "\n" + lines[0])
         if not is_fixed_block:
             continue
         content_lines = [ln for ln in lines if not ln.startswith("#")]
@@ -1755,6 +1759,31 @@ def check_spatial_and_clone_risks(
     return warnings
 
 
+def check_audio_roles(sections):
+    """按 H3 Ref2VA 的音频用途核对声明，不套用图像保留标记。"""
+    prefix = re.match(r"\s*\[([^\]]+)\]", sections.get("summary", ""))
+    tasks = {t.strip().lower() for t in prefix[1].split("+")} if prefix else set()
+    defs = sections.get("subject_definitions", "")
+    retention = sections.get("retention_analysis", "")
+    detail = sections.get("detailed_description", "")
+    errors = []
+    for tag in sorted(set(re.findall(r"<Audio \d+>", defs + retention + detail))):
+        key = re.escape(tag)
+        rows = re.findall(r"(?m)^[ \t]*" + key + r"(?:[ \t]*\([^)\n]*\))?[ \t]*[:：][ \t]*(\w+)", retention)
+        if len(rows) != 1 or rows[0] not in {"fully_copy", "partially_copy", "reference", "weak_reference"}:
+            errors.append(f"{tag} 须独立声明合法音频关系，单纯借音色写 reference，不能用图片保留标记。")
+            continue
+        role = rows[0]
+        task = "audio reuse" if role in {"fully_copy", "partially_copy"} else "audio reference"
+        if task not in tasks:
+            errors.append(f"{tag} 的 {role} 需要在 summary 任务前缀中加入 {task}。")
+        if role != "reference" and re.search(
+            key + r"\s*(?:的)?音色|voice timbre referenced from\s*" + key, detail, re.I
+        ):
+            errors.append(f"{tag} 用作说话音色时应标 reference。")
+    return errors
+
+
 def parse_inbound_tail_switches(group_scope: str) -> Tuple[Optional[bool], Optional[bool], str]:
     """Parse explicit inbound tail-frame switches (need_story, need_pano, raw_source) from a group card.
 
@@ -1771,6 +1800,8 @@ def parse_inbound_tail_switches(group_scope: str) -> Tuple[Optional[bool], Optio
     if m_sw:
         line = m_sw.group(1).strip()
         primary = re.split(r"[；;。]?\s*(?:如决定|若[^，；。]{0,18}(?:则|改标|同截))", line, maxsplit=1)[0]
+        if "白描尾帧" in primary:
+            return False, "全景尾帧并存" in primary, primary
         if re.search(r"剧情尾帧\s*\+\s*全景尾帧并存|双帧并存", primary):
             return True, True, primary
         if re.search(r"仅用剧情尾帧", primary):
@@ -1793,6 +1824,31 @@ def parse_inbound_tail_switches(group_scope: str) -> Tuple[Optional[bool], Optio
             return False, need_pano, primary
 
     return None, None, ""
+
+
+def check_tail_cycle(primary, raw, sketches, mode, sections):
+    errors = []
+    sketch = "白描尾帧" in primary
+    if primary and sketch != bool(sketches):
+        errors.append("白描尾帧开关与上传表不一致，应使用 _剧情尾帧白描.png。")
+    if "A链" in primary:
+        step = re.search(r"A链\s*=\s*(\d+)→(\d+)", primary)
+        valid = {("2", "0")} if sketch else {("0", "1"), ("1", "2")}
+        if not step or step.groups() not in valid or not (sketch or raw):
+            errors.append("A链应依次按原图 0→1、1→2、白描 2→0 续拍。")
+    elif sketch:
+        errors.append("白描续拍须标明 A链=2→0。")
+    if sketches:
+        if len(sketches) != 1 or raw or mode != "Ref2VA" or re.search(
+                r"keyframe\s+completion", sections.get("summary", ""), re.I):
+            errors.append("白描续拍仅用一张 Ref2VA 结构图，不得同时锁原图或关键帧。")
+        tag = "<" + sketches[0][0] + ">"
+        rows = [line for line in sections.get("retention_analysis", "").splitlines() if tag in line]
+        if len(rows) != 1 or "weak_reference" not in rows[0] or "fully_preserved" in rows[0]:
+            errors.append("白描尾帧必须独立标为 weak_reference。")
+        if any(tag in sections.get(k, "") for k in ("summary", "detailed_description")):
+            errors.append("白描尾帧编号不可写入画面正文。")
+    return errors
 
 
 def check_upload_assets_and_multiview(
@@ -1861,10 +1917,12 @@ def check_upload_assets_and_multiview(
         group_scope, found_group, _ = extract_group_block(input_path.read_text(encoding="utf-8"), group)
         if group and not found_group:
             group_scope = ""
-    need_story, need_pano, _ = parse_inbound_tail_switches(group_scope)
+    need_story, need_pano, primary = parse_inbound_tail_switches(group_scope)
+    sketches = [(lbl, rel) for lbl, rel, _ in upload_rows if "_剧情尾帧白描." in rel]
+    errors.extend(check_tail_cycle(primary, story_uploads, sketches, mode, sections))
 
     if need_story is True and not story_uploads:
-        expected_story = pano_uploads[0][1].replace("_全景尾帧.", "_剧情尾帧.") if pano_uploads else "<前组>_剧情尾帧.png"
+        expected_story = "<前组>_剧情尾帧.png"
         errors.append(
             f"接戏卡入向尾帧开关要求绑定剧情尾帧（同机位续拍），但上传顺序表未绑定 `{expected_story}` 作 `[Shot 1]` 首帧（`fully_preserved` + `keyframe completion`；与 `_全景尾帧.png` 互不冲突，可单独或并存绑定）。"
         )
@@ -1874,7 +1932,7 @@ def check_upload_assets_and_multiview(
         )
 
     if need_pano is True and not pano_uploads:
-        expected_pano = story_uploads[0][1].replace("_剧情尾帧.", "_全景尾帧.") if story_uploads else "<前组>_全景尾帧.png"
+        expected_pano = "<站位来源组>_全景尾帧.png"
         errors.append(
             f"接戏卡入向尾帧开关要求绑定全景尾帧（引导站位），但上传顺序表未绑定 `{expected_pano}`（`weak_reference`，绝不入画；与 `_剧情尾帧.png` 互不冲突）。"
         )
@@ -2262,6 +2320,7 @@ def main() -> int:
         help="Target group id inside the input file (e.g. 02A, 02C-0, 02G2).",
     )
     parser.add_argument("--assets", type=Path, default=None, help="Path to docs/资产信息.md (auto-discovered if omitted).")
+    parser.add_argument("--check-submit", action="store_true", help="已知面板超时按错误处理")
     parser.add_argument(
         "--workflow",
         type=str,
@@ -2319,7 +2378,7 @@ def main() -> int:
     errors.extend(dur_errors)
     warnings.extend(dur_warnings)
     if duration and duration > 15 and args.workflow in {"u22", "u08", "u30", "u06v9"}:
-        warnings.append(f"{args.workflow} 面板提交上限为 15 秒，当前 {duration} 秒。提交前须处理时长冲突，禁止静默截短。")
+        (errors if args.check_submit else warnings).append(f"{args.workflow} 面板提交上限为 15 秒，当前 {duration} 秒。提交前须处理时长冲突，禁止静默截短。")
 
     shot_errors, shot_warnings = check_shots(timeline, duration, workflow=args.workflow)
     errors.extend(shot_errors)
@@ -2328,6 +2387,7 @@ def main() -> int:
 
     if mode == "Ref2VA" and sections:
         ref_errors, ref_warnings = check_ref2va_labels(sections)
+        (errors if args.check_submit else warnings).extend(check_audio_roles(sections))
         errors.extend(ref_errors)
         warnings.extend(ref_warnings)
 

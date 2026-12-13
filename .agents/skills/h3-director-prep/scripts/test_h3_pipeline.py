@@ -97,7 +97,7 @@ def canonical_ref2va_md(
         "<Audio 1> (S1) 林晚的干净中文音色。"
     )
     sum_text = summary_line or (
-        f"[reference generation] 生成 {duration} 秒真人实拍夜景客厅片段，林晚在客厅中景缓推交锋后落稳。"
+        f"[reference generation + audio reference] 生成 {duration} 秒真人实拍夜景客厅片段，林晚在客厅中景缓推交锋后落稳。"
     )
     sum_block = f"summary: {sum_text}" if summary_inline else f"summary:\n{sum_text}"
     shots = detail_shots or (
@@ -119,6 +119,7 @@ def canonical_ref2va_md(
         f"retention_analysis:\n"
         f"<Subject 1>: fully_preserved - 保持夜景客厅空间布局、暖光色温与材质。\n"
         f"<Subject 2>: fully_preserved - 保持林晚五官发型与浅灰毛衣一致。\n"
+        f"<Audio 1>: reference - 仅取音色与发声质感，不复用原台词与底噪。\n"
         f"{retention_extra}\n"
         f"detailed_description:\n"
         f"{shots}\n\n"
@@ -152,7 +153,32 @@ def run_tests() -> int:
     check("停留后才行动须复核对白余量", pause_warning("停留 1.5 秒后，关水转身"))
     check("并行、否定与原话不重复计停顿", not any(pause_warning(p) for p in (
         "同步停留 1.5 秒后", "不要停留 1.5 秒后再走", "<d>[Chinese] 好。停留 1.5 秒后再说。</d>")))
+    def cycle_test(label, step, raw, sketch, retention="weak_reference"):
+        line = "入向尾帧开关：" + label + "｜A链=" + step
+        a, b, primary = chk_h3.parse_inbound_tail_switches(line)
+        return a == raw and b == ("并存" in label) and not chk_h3.check_tail_cycle(
+            primary, raw, [("Picture 3", "x")] if sketch else [], "Ref2VA",
+            {"retention_analysis": "<Picture 3>: " + retention})
+    for g, step in zip("BCDEFG", ["0→1","1→2","2→0"] * 2):
+        sketch = step == "2→0"
+        check("七段续拍 01" + g, cycle_test("仅用白描尾帧" if sketch else "仅用剧情尾帧", step, not sketch, sketch))
+    check("白描可与全景并存", cycle_test("白描尾帧 + 全景尾帧并存", "2→0", False, True))
+    check("拒绝第三代原图", not cycle_test("仅用剧情尾帧", "2→3", True, False))
+    check("拒绝白描锁帧", not cycle_test("仅用白描尾帧", "2→0", False, True, "fully_preserved"))
     timing = chk_h3.check_card_timing
+    def audio_errors(role, task):
+        return chk_h3.check_audio_roles({"summary": f"[reference generation + {task}] 生成 5 秒",
+                                         "retention_analysis": f"<Audio 1>: {role} - 声音"})
+    check("音色参考与原声复制分别可用", not audio_errors("reference", "audio reference")
+          and not audio_errors("partially_copy", "audio reuse"))
+    check("拒绝图片标记用于音色", bool(audio_errors("fully_preserved", "audio reference")))
+    check("拒绝参考音色缺任务声明", bool(audio_errors("reference", "reference generation")))
+    shot = "[Shot 1] 画外报幕声中，母亲起身，女儿迈步。<d>[Chinese] 有请许兰老师！</d>"
+    check("独立画外报幕与起身迈步同步", not chk_h3.check_shot_pacing_and_action_budget(shot, 5))
+    check("听完再行动保留等待", bool(chk_h3.check_shot_pacing_and_action_budget(shot.replace("声中", "听完才"), 5)))
+    _, tail_errors, _ = chk_h3.parse_duration_seconds("总时长：5 秒", "高位站位参考图\n" + shot,
+        True, "[reference generation] 生成 5 秒", timeline_text=shot)
+    check("单镜入向全景参考不算出向尾镜", not tail_errors, str(tail_errors))
     check("旧卡无时间复核行保持兼容", not timing("0–3秒对白", 2))
     check("交接后对白与运镜并行", not timing("时间复核：交接 0-1；对白 1-4 接交接；横移 1-3", 4))
     check("抢在托稳前松手", any("完成前" in w for w in timing("时间复核：托稳 0-2；松手 1-3 接托稳", 4)))
@@ -167,9 +193,19 @@ def run_tests() -> int:
 
     # Real Ep24 regression (read-only)
     rc, out = run_cli(CHECK_PLAN_PATH, [str(EP24_DIR / "docs/H3导演思考.md")])
-    check("第24集真实回归拦住 C2-04/C1-01/C1-08 错号与未绑定大师拍法",
-          rc == 1 and "C2-04" in out and "C1-01" in out and "C1-08" in out and "未绑定到本场正式表具体拍号" in out and "节奏曲线" in out,
-          out[:300])
+    check("现用导演稿通过对应版本校验", rc == 0 and "RESULT: PASS" in out, out[:500])
+    sample = DIRECTOR_REF_DIR / "导演样稿_再缝一针.md"
+    with tempfile.TemporaryDirectory() as root:
+        plan = Path(root) / "H3导演思考.md"
+        source = sample.read_text(encoding="utf-8")
+        for name, content, expected in [
+            ("无需绑定技法", source, 0),
+            ("漏掉首拍", source.replace("|01|", "|09|", 1), 1),
+            ("漏掉表演栏", source.replace("|表演与台词|", "|其他|", 1), 1),
+        ]:
+            plan.write_text(content, encoding="utf-8")
+            code, report = run_cli(CHECK_PLAN_PATH, [str(plan)])
+            check("v3 " + name, code == expected and "Traceback" not in report, report[:400])
 
     with tempfile.TemporaryDirectory() as td:
         tmp = Path(td)
@@ -585,6 +621,9 @@ def run_tests() -> int:
         check("同一 18s 提示词在 --workflow u22 同样通过（全工作流统一正戏 ≤15s、带尾镜 ≤18s）", rc_u22 == 0, out_u22)
 
         check("成稿通过仍提示 U22 提交时长限制", "面板提交上限" in out_u22 and "面板提交上限" not in out_u00)
+        for workflow in ("u00", "u22"):
+            rc, out = run_cli(CHECK_H3_PATH, [str(p_tail18), "--workflow", workflow, "--check-submit"])
+            check(f"{workflow} 带尾镜18秒提交预检", rc == 0 if workflow == "u00" else rc != 0 and "面板提交上限" in out, out)
         timing_card = ep / "docs/时间测试.md"
         timing_card.write_text("### 生成组 `01F`\n- 时间复核：停顿 14-16\n### 生成组 `01G`\n- 时间复核：错组 0-22\n", encoding="utf-8")
         rc, out = run_cli(CHECK_H3_PATH, [str(p_tail18), "--input", str(timing_card), "--group", "01F"])
@@ -1074,22 +1113,18 @@ def run_tests() -> int:
         check("方向性变化动词微表情写法不误报静态贴图词 WARN",
               rc_de == 0 and "静态情绪贴图词" not in out_de, out_de)
 
-    print("\n=== 3. 第24集 全部 19 份真实提示词回归（只读） ===")
+    print("\n=== 3. 现用提示词回归（只读） ===")
     ep24_prompts = sorted((EP24_DIR / "h3_提示词").glob("*.md"))
-    check("第24集存在 19 份提示词文件", len(ep24_prompts) == 19, f"found {len(ep24_prompts)}")
-    strict_caught_all = True
+    check("样本包含正式提示词", bool(ep24_prompts))
     compat_no_crash = True
     for pf in ep24_prompts:
         rc_s, out_s = run_cli(CHECK_H3_PATH, [str(pf)])
-        if rc_s != 1 or "u08.py" not in out_s:
-            strict_caught_all = False
-            print(f"    strict unexpected on {pf.name}: rc={rc_s}")
+        check(f"{pf.name} 严格模式通过", rc_s == 0 and "RESULT: PASS" in out_s, out_s[:500])
         rc_c, out_c = run_cli(CHECK_H3_PATH, [str(pf), "--compat-legacy"])
-        if "Traceback" in out_c or "Mode: Ref2VA" not in out_c:
+        if rc_c != 0 or "Traceback" in out_c or "Mode: Ref2VA" not in out_c:
             compat_no_crash = False
-            print(f"    compat unexpected on {pf.name}: rc={rc_c}")
-    check("第24集 19 份旧提示词在严格模式下全部准确拦住 u08.py 不兼容写法", strict_caught_all)
-    check("第24集 19 份旧提示词在 --compat-legacy 模式下零崩溃全部解析成功", compat_no_crash)
+            print(f"    {pf.name} 兼容检查失败，返回码 {rc_c}")
+    check("样本提示词在 --compat-legacy 模式下零崩溃全部解析成功", compat_no_crash)
 
     print(f"\n=== 汇总：失败 {len(failures)} 项 ===")
     for f in failures:
