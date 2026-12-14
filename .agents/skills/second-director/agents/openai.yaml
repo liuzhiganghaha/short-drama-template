@@ -1,0 +1,7 @@
+interface:
+  display_name: "第二导演看稿"
+  short_description: "请第二导演独立看稿，两位导演讨论后由第一导演修改并交付最终导演思考"
+  default_prompt: "请用 $second-director 讨论并定稿这版导演思考。"
+
+policy:
+  allow_implicit_invocation: false
