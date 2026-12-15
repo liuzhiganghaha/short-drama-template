@@ -6,6 +6,8 @@ compatibility: Portable to any agent that can read local files — no external A
 
 # H3 Prompt Writing
 
+核对参考图和编写上传顺序表时，排除各输出目录下的 `.备份/原生图/` 及其子目录。递归搜索和核对已有路径时都检查实际文件位置，仅采用正式交付图。若只有备份，标明缺少交付图，不自动用备份顶替。
+
 ## Workflow
 
 1. Identify the input mode: T2VA, I2VA, FL2VA, L2VA, or full-reference Ref2VA.
