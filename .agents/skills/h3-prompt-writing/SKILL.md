@@ -1,7 +1,8 @@
 ---
 name: h3-prompt-writing
 description: Write MiniMax H3 video generation prompts for T2VA, I2VA, FL2VA, L2VA, and Ref2VA. Use when rewriting multimodal requests into H3 prompt structures, composing integrated_multimodal_description, overall_soundscape, and non_diegetic_music, aligning keyframes, or defining reference labels for images, videos, and audio.
-compatibility: Portable to any agent that can read local files — no external API calls, MiniMax Hub tools, or proprietary runtime required. The agents/openai.yaml file only adds optional ChatGPT/Codex UI metadata; it does not restrict the skill to OpenAI agents.
+metadata:
+  compatibility: Portable to any agent that can read local files — no external API calls, MiniMax Hub tools, or proprietary runtime required. The agents/openai.yaml file only adds optional ChatGPT/Codex UI metadata; it does not restrict the skill to OpenAI agents.
 ---
 
 # H3 Prompt Writing
@@ -22,6 +23,8 @@ compatibility: Portable to any agent that can read local files — no external A
    - **场景中的活动**：按接戏卡把可见的背景活动、起始位置和声音写进已有字段，沿用本组语言和参考编号，不加固定后缀或独立群演栏。场景图约束空间与外观；动作以本组已核实起点为准，直接写“白衬衫服务员已在窗边第二桌旁，俯身放下托盘”，不写“接上一镜”，不把她复制到吧台。已离开的人不重现。人物各忙各事，动作错开，可停顿；无事件不齐看主演或摄影机。计划遮挡写明进入、遮住和让开的时机。特写只保留虚化活动和远近声，背景交谈不可辨词，不增对白。已清场时排除额外顾客、工作人员及其人声，保留剧情人物。车辆、风和物件动态按实际可见和可听内容写。
 
    - **表演转写**：按接戏卡保留说话者与听者的同步关系。写清在什么字、声音或动作出现时，原有的视线、表情、呼吸或手上动作怎样延续或改变。比如“听到‘跟谁’才抬眼”须对齐原对白中的这两个字，不能提前到句首，也不把提示里的引词另生成一句对白。保留已定重音、停顿和无意流露的小动作，跨镜续接上一刻。只写可执行的行为与声音，不添加心理前因、任务独白或额外微表情，不用情绪标签替代具体演法。
+   - **多人对白按发生顺序写进每个正戏镜头**。每次换人，把说话人、音色、这一句的读法贴近对应 `<d>`，把听者的可见回应放在触发它的字句或动作旁。重复句可在同一台词块前分别说明两次的力度、快慢和停顿，原文、标点与固定块保持不变。先答后扶、边递边听等关系明确写出，不把抢答隔在长段服装和道具说明之后。同一人转为听者时只在相应时段收口。主角保留从起势到收住的表情和肢体变化，每位次要入镜角色保留简短演法，群演合写。声音在画外、人物只露局部时尊重可见范围。站位尾镜单独执行静止模板。
+   - **交稿前只读模型实际收到的镜头正文**。按台词顺序核对谁开口、对谁、怎样说、谁听到哪里才动；再按人物回读其入画至出画的连续行为。表演若只留在卡片、备注、主体定义或声场概述里，补回对应镜头。删冗余时先减重复陈设，保住情绪强度、抢接和停顿。
    - **正文权重分层、动势切点保真与反“干脆硬切”惯性（对齐 `ref-en.txt §5.3`）**：`subject_definitions` 完整定义人物全身穿搭与全屋陈设；`retention_analysis` 每条用 1 句扼要列出保留的核心特征；`detailed_description` 仅在重要 `<Subject N>` 首次清晰出场的那一镜带出当前画框内实际可见的关键参考特征，后续镜头（`[Shot 2]+`）不再重新定义或重复粘贴全屋陈设与全套穿搭（只用极简识别短语带过），把主要篇幅留给表演起态→微变→收住、运镜起停、物理触点与声画节奏；**除 3 秒站位尾镜与确需冲击反差的转折点外，正戏 `[Shot 2]+` 严禁机械套用“干脆硬切至…”**，必须原样保留前置设计的动作 1/2 中段动作匹配切、视线摇移、纵深移焦、短弧/环绕滑移、遮挡滑切、镜面反射与 `<scenetrans>` 跨镜声桥，绝不偷偷降级回“固定/微推＋硬切”或顺手补成“停稳重起”。
    - **画内音色显式绑定与高危多音字替读**：凡绑定了说话人音色 `<Audio N>`，无论画内开口还是画外音，发声当镜均显式引用对应 `<Audio N>` 防音色漂移（中文正文模式下，**画内开口用干净中文写 `用 <Audio N> 的音色`**，严禁夹入英文 `says ... / closes her lips` 碎片；仅画内露脸画外音整句用英文 `using the voice timbre referenced from <Audio N>`）；写前扫高危多音字/多音姓氏，禁在 `<d>` 内塞拼音括号，仅在 `<d>` 内用同声调唯一音常用字替读（如 `行内`→`航内`、`盛汤`→`成汤`），并在复制区外附「原词/字幕对照」。
 

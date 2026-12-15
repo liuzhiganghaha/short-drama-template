@@ -14,9 +14,26 @@ __pycache__/
 
 # 抢占脚本运行时产物
 .agents/skills/*/autodl/抢占状态*.json
-.agents/skills/*/autodl/抢占日志.txt
+.agents/skills/*/autodl/抢占日志*.txt
 .agents/skills/*/autodl/.抢占锁
 
 # 旧备份目录
 .agents/备份/
 .agents/备份_不读取/
+
+# 本地剧集与归档，仅限项目根目录
+/第[0-9]*集*/
+/第[0-9]*集*.zip
+/第[0-9]*集*.rar
+/第[0-9]*集*.7z
+/剧情知识.md
+/夏宁顾渺_浴室复刻_特写泳衣版.md
+
+# 本地制作产物、备份和任务状态
+/图片/
+/视频/
+/参考帧/
+/资产/
+/.备份/
+/.运行状态/
+/.agents/skills/05-scsp/机器工作流记录.json
