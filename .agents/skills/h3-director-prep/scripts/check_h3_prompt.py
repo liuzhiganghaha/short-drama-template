@@ -961,6 +961,118 @@ def check_ref2va_labels(sections: Dict[str, str]) -> Tuple[List[str], List[str]]
     return errors, warnings
 
 
+def dialogue_turns(shot: str):
+    """只在本镜上一个对白块之后找本句说话人，避免沿用上一位的编号。"""
+    start = 0
+    for block in re.finditer(r"<d>(.*?)</d>", shot, re.S):
+        prefix = shot[start:block.start()]
+        start = block.end()
+        speaker = list(re.finditer(r"\((S\d+(?:\s*,\s*S\d+)*)\)", prefix))
+        owner = speaker[-1] if speaker else None
+        words = re.sub(r"^\s*\[[^\]]+\]\s*", "", block[1]).strip()
+        yield prefix, owner, words
+
+
+def check_turn_bindings(timeline: str, sections: Dict[str, str]) -> Tuple[List[str], List[str]]:
+    """只拦截明确的编号冲突。取景、情绪和听者状态由人工复核。"""
+    errors, warnings = [], []
+    subjects, voices, names = {}, {}, {}
+    for line in sections.get("subject_definitions", "").splitlines():
+        # 仅提取明确声明，不从外貌或标签数字推断。
+        for match in re.finditer(r"<(Subject|Audio) (\d+)>\s*\((S\d+)\)", line):
+            target = subjects if match[1] == "Subject" else voices
+            target.setdefault(match[3], set()).add(match[2])
+        audio = re.match(r"\s*<Audio (\d+)>[^<>()\n]*(?:<Subject \d+>\s*)?\((S\d+)\)", line)
+        if audio:
+            voices.setdefault(audio[2], set()).add(audio[1])
+            name = re.search(r"是\s*([\u4e00-\u9fff]{2,8})\s*<Subject \d+>", audio[0])
+            if name:
+                names[name[1]] = audio[2]
+
+    copied_audio = set(re.findall(
+        r"(<Audio \d+>)\s*[:：]\s*(?:fully_copy|partially_copy)", sections.get("retention_analysis", "")
+    ))
+    shots = [(sn, timeline[start:end]) for sn, _, start, end in split_timeline_shots(timeline)]
+    for sn, shot in shots or [(1, timeline)]:
+        previous = None
+        for index, (prefix, owner, words) in enumerate(dialogue_turns(shot)):
+            label = f"[Shot {sn}]「{words[:18]}」"
+            if not owner:
+                # 旧稿有同人续句、仅用音色指代和直接复用原音轨的写法。
+                # 不能用上一句的编号替本句验归属。显式对白核对行会另行拦截漏标。
+                has_audio = re.search(r"<Audio \d+>", prefix)
+                if has_audio and has_audio[0] in copied_audio:
+                    previous = None
+                    continue
+                if index or has_audio:
+                    warnings.append(f"{label} 本句未单独标 (Sx)，请核实同人续句或补齐绑定。")
+                else:
+                    errors.append(f"{label} 前方缺少说话人编号 (Sx) 或直接复用音轨。")
+                previous = None
+                continue
+            sid = owner[1]
+            if "," in sid:
+                previous = None  # 齐声不套用单人轮流规则
+                continue
+            before, after = prefix[:owner.start()], prefix[owner.end():]
+            subject = re.search(r"<Subject (\d+)>\s*$", before)
+            if subject:
+                if subjects.get(sid) and subject[1] not in subjects[sid]:
+                    errors.append(f"{label} 的 <Subject {subject[1]}> 与 ({sid}) 的主体定义冲突。")
+                name = re.split(r"[，。！？：；、\s\]]", before[:subject.start()].rstrip())[-1]
+                if name in names and names[name] != sid:
+                    errors.append(f"{label} 的角色名 {name} 与 ({sid}) 的定义冲突。")
+                if previous and previous != sid and not re.search(
+                    r"闭唇|合唇|抿唇|收声|嘴唇|双唇|听着|静听|侧耳|话音|说完|答完|"
+                    r"背对|后脑|过肩|移焦|画外|出画|抢话|打断|齐声|重叠|同时|closed|off-screen",
+                    prefix, re.I,
+                ):
+                    warnings.append(f"{label} 从 ({previous}) 换到 ({sid})，请核对是否同框、前者已收声或有意重叠。")
+            refs = {a or b for a, b in re.findall(
+                r"<Audio (\d+)>\s*(?:的)?音色|voice timbre referenced from\s*<Audio (\d+)>", after, re.I
+            )}
+            if voices.get(sid):
+                if refs and not refs.issubset(voices[sid]):
+                    errors.append(f"{label} ({sid}) 的音色引用与主体定义冲突，应核对 Audio {sorted(voices[sid])}。")
+                elif not re.search(r"<Audio \d+>", after) and subject:
+                    warnings.append(f"{label} 未就近标出 ({sid}) 的音色，请核对本句归属。")
+            previous = sid if subject else None
+    return errors, warnings
+
+
+def check_card_dialogue(scope: str, shots: Dict[int, str]) -> List[str]:
+    """仅对照卡中显式声明的整镜原词，允许同人连续拆句，保留标点和语序。"""
+    def merge(turns):
+        result = []
+        for sid, words in turns:
+            if result and result[-1][0] == sid:
+                result[-1] = sid, result[-1][1] + words
+            else:
+                result.append((sid, words))
+        return result
+
+    errors = []
+    seen = set()
+    row = r"(?m)^[ \t]*(?:-[ \t]*)?对白核对[ \t]*\[Shot (\d+)\][ \t]*[：:](.*)$"
+    item = r"\((S\d+)\)\s*「([^」]+)」"
+    for record in re.finditer(row, scope):
+        sn, raw = int(record[1]), record[2].strip()
+        if sn in seen:
+            errors.append(f"[Shot {sn}] 存在重复的对白核对行，应按镜头合为一行。")
+            continue
+        seen.add(sn)
+        if not re.fullmatch(r"(?:" + item + r"\s*)+", raw):
+            errors.append(f"[Shot {sn}] 卡内对白核对格式不完整，应按发声顺序写 (S1)「原词」。")
+            continue
+        expected = merge(re.findall(item, raw))
+        actual = merge((owner[1] if owner else "未标", text)
+                       for _, owner, text in dialogue_turns(shots.get(sn, "")))
+        if expected != actual:
+            errors.append(f"[Shot {sn}] 对白核对未通过，请核对说话人、顺序及拆句合并后的原词与标点。"
+                          f"卡内 {str(expected)[:140]}，成稿 {str(actual)[:140]}。")
+    return errors
+
+
 def check_speakers_and_dialogue(
     timeline_text: str, sections: Dict[str, str], mode: Optional[str]
 ) -> Tuple[List[str], List[str]]:
@@ -1004,15 +1116,9 @@ def check_speakers_and_dialogue(
             errors.append(
                 f"`<d>` 台词内严禁插入括号拼音注音（检测到 {', '.join(pinyin_hits[:3])}）；模型会逐字母读出拼音，多音字请直接改常见同音字或换词。"
             )
-        # Ensure a speaker ID (Sx) precedes each dialogue block in the same shot
-        before_d = timeline_text[max(0, m.start() - 220) : m.start()]
-        last_shot_idx = before_d.rfind("[Shot ")
-        if last_shot_idx != -1:
-            before_d = before_d[last_shot_idx:]
-        if not re.search(r"\(S\d+(?:\s*,\s*S\d+)*\)|<Audio\s+\d+>", before_d):
-            errors.append(
-                f"台词 `<d>{inner[:24]}...</d>` 前方缺少说话人编号 `(Sx)`（或直接复用音轨 `<Audio N>`，参见 H3 规范 §4.4 / §5.4）。"
-            )
+    binding_errors, binding_warnings = check_turn_bindings(timeline_text, sections)
+    errors.extend(binding_errors)
+    warnings.extend(binding_warnings)
 
     for sec in ("overall_soundscape", "non_diegetic_music"):
         if "<d>" in sections.get(sec, ""):
@@ -1546,6 +1652,8 @@ def check_fixed_dialogue_blocks(
         )
 
     shots_by_num = {sn: timeline_text[s:e] for sn, _, s, e in split_timeline_shots(timeline_text)}
+    if group:
+        errors.extend(check_card_dialogue(scope, shots_by_num))
 
     for m in re.finditer(r"(`{3,})[^\n]*\n(.*?)\1", scope, flags=re.DOTALL):
         raw = m.group(2)
@@ -1600,6 +1708,35 @@ def discover_assets_file(prompt_md: Path, assets_path: Optional[Path]) -> Option
     return None
 
 
+def select_asset_description(row: str, name: str, fixed: str) -> Optional[Tuple[str, str]]:
+    """按本行的持有人或原文摘录选款。空描述表示款式待核，None 表示无关。"""
+    label = row.split("—", 1)[0].strip()
+    bullet = re.match(r"[-*]\s*(?:无图|无参考图)\s*[：:]\s*(.+)", label)
+    display = bullet.group(1).strip() if bullet else name
+    parts = [p.strip() for p in re.split(r"[；;]", fixed) if p.strip()]
+    # 形如「通用描述：甲为白色裸机；乙为浅米色硅胶壳手机」。
+    variants = []
+    for part in parts:
+        match = re.fullmatch(r"(?:.*[：:])?([^，,：:；;]+?)为(.+)", part)
+        if match:
+            variants.append(match.groups())
+    if name in label and len(variants) == len(parts) > 1:
+        choices = [(owner, desc) for owner, desc in variants if owner in label]
+        if not choices:
+            choices = [(owner, desc) for owner, desc in variants if desc in row]
+        if not choices:
+            return display, ""
+        return "、".join(owner + name for owner, _ in choices), "；".join(desc for _, desc in choices)
+
+    # 合并登记的道具可在卡中分列并另起简称，只对照有原文依据的部分。
+    selected = [part for part in parts if part in row]
+    if selected:
+        return display, "；".join(selected)
+    if name in label:
+        return display, fixed
+    return None
+
+
 def check_text_asset_descriptions(
     body: str,
     assets_path: Optional[Path],
@@ -1634,18 +1771,26 @@ def check_text_asset_descriptions(
             r"(?m)^\s*[-*]\s*`?(?:无图|无参考图)\s*[：:][^\n]+$",
             scope,
         )
-        total_text_assets = len(table_rows) + len(bullet_rows)
-        if total_text_assets > 0:
-            # Verify whether key clauses from fixed descriptions in 资产信息.md appear verbatim in body
+        rows = table_rows + bullet_rows
+        if rows:
             missing_clauses: List[str] = []
-            verified_count = 0
             norm_body = re.sub(r"\s+", "", body)
-            for raw_name, fixed_desc in asset_fixed_rows:
-                short_name = re.sub(r"^(?:人物|场景|道具|音色)[^：:]*[：:]", "", raw_name)
-                short_name = re.sub(r"[（(].*?[）)]", "", short_name).strip()
-                if short_name and short_name in scope:
-                    verified_count += 1
-                    raw_clauses = [c.strip() for c in re.split(r"[，,；;。、]+", fixed_desc)]
+            for row in rows:
+                matched = False
+                for raw_name, fixed_desc in asset_fixed_rows:
+                    short_name = re.sub(r"^(?:人物|场景|道具|音色)[^：:]*[：:]", "", raw_name)
+                    short_name = re.sub(r"[（(].*?[）)]", "", short_name).strip()
+                    if not short_name:
+                        continue
+                    selection = select_asset_description(row.replace("`", ""), short_name, fixed_desc)
+                    if selection is None:
+                        continue
+                    matched = True
+                    label, description = selection
+                    if not description:
+                        warnings.append(f"无图资产「{label}」有多款，请在本组素材表标明持有人或摘录对应款式。")
+                        continue
+                    raw_clauses = [c.strip() for c in re.split(r"[，,；;。、]+", description)]
                     clauses = []
                     for c in raw_clauses:
                         c_clean = re.sub(
@@ -1657,14 +1802,15 @@ def check_text_asset_descriptions(
                             clauses.append(c_clean)
                     absent = [c for c in clauses if re.sub(r"\s+", "", c) not in norm_body]
                     if absent:
-                        missing_clauses.append(f"{short_name}（未逐字命中：{' / '.join(absent[:3])}）")
+                        # 长描述只报资产名，避免把整套服饰或箱内清单当作补写任务。
+                        hint = f"（{absent[0]}）" if len(absent) == 1 and len(absent[0]) <= 20 else ""
+                        missing_clauses.append(label + hint)
+                if not matched:
+                    warnings.append(f"本组无图条目「{row.strip()[:40]}」未匹配到 `{eff_assets.name}`，请核对可见特征与固定限制。")
             if missing_clauses:
                 warnings.append(
-                    f"本组包含无参考图固定描述资产，以下核心特征未在正文逐字命中，请核对是否遗漏或改款：{'；'.join(missing_clauses)}。"
-                )
-            elif verified_count == 0:
-                warnings.append(
-                    f"本组素材表包含 {total_text_assets} 条无参考图文字设定资产，但未在 `{eff_assets.name}` 匹配到对应条目，请人工核对固定描述已完整保留。"
+                    f"无图资产原文未逐字命中：{'、'.join(dict.fromkeys(missing_clauses))}。"
+                    "请核对本组可见特征、持有人、颜色和款式。已准确简写的内容无需展开，画外细节无需补写。"
                 )
         elif asset_fixed_rows:
             # Cross-check if any fixed-description asset name from 资产信息.md appears in this group's scope
@@ -1676,7 +1822,7 @@ def check_text_asset_descriptions(
                     matched_names.append(short_name)
             if matched_names:
                 warnings.append(
-                    f"本组输入提及无图固定描述资产（{', '.join(matched_names)}），但素材表未见 `无图：` 标注；请核对 `{eff_assets.name}` 固定描述是否原样写入。"
+                    f"本组输入提及无图固定描述资产（{', '.join(matched_names)}），但素材表未见 `无图：` 标注；请按 `{eff_assets.name}` 核对本组款式及画内可见特征。"
                 )
     return warnings
 

@@ -857,6 +857,41 @@ def run_tests() -> int:
         rc, out = run_cli(CHECK_H3_PATH, [str(p_txtasset), "--input", str(handoff_doc), "--group", "01A"])
         check("无图资产 100% 逐字命中时零冗余 WARN（且自动发现 资产信息点.md）", rc == 0 and "WARNINGS" not in out, out)
 
+        # 多款道具按本组无图条目核对，其他人的出场或交接不改变道具款式。
+        styles = ep / "docs/多款资产.md"
+        styles.write_text(
+            "| 道具：手机（甲手机／乙手机） | 资产的固定描述：全面屏手机：甲为纯白色裸机；乙为浅米色硅胶壳手机 |\n"
+            "| 道具：药箱与推床 | 资产的固定描述：白色红十字急救箱；深蓝色折叠推床 |\n"
+            "| 人物：经理 | 资产的固定描述：炭黑西装配名牌 |\n",
+            encoding="utf-8",
+        )
+        style_card = ep / "docs/分款接戏卡.md"
+
+        def style_warnings(rows, body):
+            style_card.write_text(
+                "### 生成组 01A\n甲和经理在场，甲接手机。\n" + rows +
+                "\n### 生成组 01B\n- 无图：甲手机\n", encoding="utf-8",
+            )
+            return "\n".join(chk_h3.check_text_asset_descriptions(body, styles, style_card, "01A"))
+
+        phone = "- `无图：乙手机` — `浅米色硅胶壳手机`"
+        correct = "乙把浅米色硅胶壳手机递给甲。"
+        warning = style_warnings(phone, correct)
+        check("交接手机仅核本组款式，忽略剧情提及的其他资产", not warning, warning)
+        warning = style_warnings(phone, "乙递出纯白色裸机。")
+        check("错款提示指向本组持有人的手机", "乙手机" in warning and "浅米色" in warning and "纯白" not in warning, warning)
+        warning = style_warnings(phone + "\n- 无图：甲手机", correct)
+        check("同组两款分列，不漏第二款", "纯白色裸机" in warning and "浅米色" not in warning, warning)
+        warning = style_warnings("| 手机 | 文字设定 | 浅米色硅胶壳手机 |", correct)
+        check("旧表可按摘录定位款式", not warning, warning)
+        warning = style_warnings("- 无图：手机", correct)
+        check("款式未定提示核对，不罗列所有款式", "多款" in warning and "纯白" not in warning and "浅米色" not in warning, warning)
+        kit = "- `无图：白色药箱` — `白色红十字急救箱`"
+        warning = style_warnings(kit, "身旁放白色红十字急救箱。")
+        check("合并登记、单独使用的道具可按原文匹配", not warning, warning)
+        warning = style_warnings(kit, "身旁放一个箱子。")
+        check("合并登记的道具缺识别特征只提示选中项", "白色药箱" in warning and "推床" not in warning, warning)
+
         # 2p. extract_group_block precision (`02G` vs `02G2` vs `02G-0`, subheading preservation, missing group ERROR, Ep24 range heading)
         htxt = handoff_doc.read_text(encoding="utf-8")
         s_01a, f_01a, d_01a = chk_h3.extract_group_block(htxt, "01A")
