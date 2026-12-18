@@ -81,6 +81,31 @@ class DialogueTests(unittest.TestCase):
             "[Shot 1] (S1, S2) <d>[Chinese] 出发。</d>", self.definitions,
         ), ([], []))
 
+    def test_personal_voice_files(self):
+        rows = [
+            ("Picture 1", "../资产/人物/林青/服装1/角色.png", ""),
+            ("Picture 2", "../资产/人物/沈舟/服装1/角色.png", ""),
+            ("Audio 1", "../资产/人物/沈舟/音色/声.mp3", "沈舟音色"),
+            ("Audio 2", "../资产/人物/林青/音色/声.mp3", "林青音色"),
+        ]
+        defs = ("<Subject 3> 是 <Picture 1> 中的人。\n<Subject 5> 是 <Picture 2> 中的人。\n"
+                + self.definitions["subject_definitions"])
+        def verify(files, declarations):
+            return checker.check_voice_files(files, {
+                "subject_definitions": declarations,
+                "retention_analysis": "<Audio 1>: reference\n<Audio 2>: reference",
+            })[0]
+        self.assertFalse(verify(rows, defs))  # 首位说话人使用 Audio 2
+        swapped = rows[:2] + [(rows[2][0], rows[3][1], ""), (rows[3][0], rows[2][1], "")]
+        self.assertTrue(verify(swapped, defs))
+        self.assertTrue(verify(rows, defs.replace("Audio 2", "Audio 1")))
+        self.assertTrue(verify(swapped, defs.replace("林青 ", "").replace("沈舟 ", "")))
+        self.assertFalse(verify(rows, "<Audio 2> 是林青 (S1) 的音色参考。"))
+        self.assertTrue(verify(swapped, "<Audio 2> 是林青 (S1) 的音色参考。"))
+        self.assertEqual(checker.check_voice_files(swapped, {
+            "subject_definitions": defs, "retention_analysis": "<Audio 1>: fully_copy"
+        }), ([], []))
+
     def test_offscreen_voice(self):
         cue = ("[Shot 1] An off-screen woman (S1), using the voice timbre referenced "
                "from <Audio 2>, says in an off-screen voiceover: <d>[Chinese] 走吗？</d> "

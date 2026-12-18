@@ -345,7 +345,12 @@ def split_timeline_shots(timeline_text: str) -> List[Tuple[int, re.Match, int, i
         flags=re.IGNORECASE,
     )
     valid: List[re.Match] = []
+    # 共用风格段可预告后镜灯光（如“；[Shot 2] 屏光……”），不是第二镜起点。
+    opening = re.search(r"(?m)^[ \t]*\[Shot\s+1\]", masked)
     for m in raw_matches:
+        if opening and m.start() < opening.start() and m[2] is None and m[1] != "1":
+            if not re.match(r"^[ \t]*$", masked[masked.rfind("\n", 0, m.start()) + 1:m.start()]):
+                continue
         prefix = masked[max(0, m.start() - 20) : m.start()]
         if inline_ref_re.search(prefix) and m.group(2) is None:
             continue
@@ -595,13 +600,16 @@ def check_shots(
     return errors, warnings
 
 
-def check_card_timing(scope: str, drama_end: float) -> List[str]:
+def check_card_timing(scope: str, drama_end: float, tail_end: Optional[float] = None) -> List[str]:
     """仅复核卡内显式时间账，组内秒数，依赖表示前项结束后才能开始。"""
     warnings = []
     for raw in re.findall(r"(?m)^[ \t]*(?:-\s*)?时间复核[：:]([^\n]*)", scope):
         spans = {}
-        for item in re.split(r"[；;]", raw.strip()):
-            match = re.fullmatch(r"(\w+)\s+(\d+(?:\.\d+)?)\s*[-–]\s*(\d+(?:\.\d+)?)秒?(?:\s+接(\w+))?", item.strip())
+        for item in re.split(r"[；;]", raw.strip().rstrip("；;。")):
+            match = re.fullmatch(
+                r"(\w+)\s+(\d+(?:\.\d+)?)\s*[-–—~至]\s*(\d+(?:\.\d+)?)"
+                r"\s*(?:秒|s)?(?:\s+接\s*(\w+))?", item.strip()
+            )
             if not match or match[1] in spans:
                 warnings.append(f"时间复核：条目格式不明或重名「{item.strip()}」。")
                 continue
@@ -612,10 +620,18 @@ def check_card_timing(scope: str, drama_end: float) -> List[str]:
             if end <= start:
                 warnings.append(f"时间复核：{name} 结束须晚于开始。")
                 continue
+            if prev and prev not in spans and len(prev) >= 2:
+                candidates = [key for key in spans if key != name and prev in key]
+                if len(candidates) == 1:
+                    prev = candidates[0]
             if prev and prev not in spans:
                 warnings.append(f"时间复核：{name} 缺前项 {prev}。")
             elif prev and spans[prev][1] > start:
                 warnings.append(f"时间复核：{name} 在 {prev} 完成前已开始。")
+            if name in {"硬切尾镜", "技术尾镜", "站位尾镜", "全景站位尾镜"}:
+                if tail_end is None or start != drama_end or end != tail_end or end - start != 3:
+                    warnings.append(f"时间复核：{name} {start:g}–{end:g} 与实际 3 秒站位尾镜不符。")
+                continue
             occupied += max(0.0, end - max(right, start))
             right = max(right, end)
         if right > drama_end:
@@ -794,7 +810,7 @@ def check_shot_pacing_and_action_budget(
             if action_steps > 0:
                 parts.append(f"串行物理动作约 {action_steps} 步（{' / '.join(hit_cats)}，保守估 {action_est:.1f}s）")
             warnings.append(
-                f"[Shot {shot_num}] 动作/台词负荷偏高：本镜约 {shot_sec:.1f}s，含{' + '.join(parts)}，粗估并行后约需 {total_est:.1f}s，人物可能施展不开；先按卡复核真实重叠和停顿，去重复、排自然并行，再调切点、时长或拆组。"
+                f"[Shot {shot_num}] 动作/台词负荷偏高：本镜约 {shot_sec:.1f}s，含{' + '.join(parts)}，粗估并行后约需 {total_est:.1f}s，人物可能施展不开；先按卡复核真实重叠和停顿，去重复、排自然并行，再调生成时长或组界，保留导演切点。"
             )
         elif effective_units > 0 and dialogue_est > shot_sec * 0.85:
             warnings.append(
@@ -805,7 +821,7 @@ def check_shot_pacing_and_action_budget(
     if total_dialogue_chars >= 25 and wide_drama_shots:
         shot_list = "、".join(f"[Shot {n}]" for n in wide_drama_shots)
         warnings.append(
-            f"重台词组混排正戏全景镜：本组台词共 {total_dialogue_chars} 字（≥25 字）且含正戏全景 {shot_list}；台词偏多时模型易把台词抢跑放进全景里说或干脆不切近景，建议重台词组直接从中景/过肩/近景起镜，与全景建立镜解耦。"
+            f"重台词组混排正戏全景镜：本组台词共 {total_dialogue_chars} 字（≥25 字）且含正戏全景 {shot_list}；台词偏多时模型易把台词抢跑放进全景里说或干脆不切近景，请核对原定发声时机、距离和表演可读性，保留有意的远距调度，不自动改景别。"
         )
     if has_tail_shot:
         if total_dialogue_chars > 40:
@@ -971,6 +987,49 @@ def dialogue_turns(shot: str):
         owner = speaker[-1] if speaker else None
         words = re.sub(r"^\s*\[[^\]]+\]\s*", "", block[1]).strip()
         yield prefix, owner, words
+
+
+def check_voice_files(upload_rows, sections: Dict[str, str]) -> Tuple[List[str], List[str]]:
+    """按已声明的音色和人物专属目录核归属。编号顺序、声线和文件内容不能证明身份。"""
+    errors, warnings = [], []
+    owners = {}
+    notes = {}
+    for label, path, usage in upload_rows:
+        match = re.search(r"(?:^|/)资产/人物/([^/]+)/", path.replace("\\", "/"))
+        if match:
+            owners[label] = match[1]
+        notes[label] = usage
+
+    defs = sections.get("subject_definitions", "")
+    refs = set(re.findall(r"(?m)^\s*<(Audio \d+)>\s*[:：]\s*reference\b",
+                          sections.get("retention_analysis", "")))
+    subjects = {}
+    for row in defs.splitlines():
+        sub = re.match(r"\s*<(Subject \d+)>", row)
+        if sub:
+            people = {owners[p] for p in re.findall(r"<(Picture \d+)>", row) if p in owners}
+            subjects.setdefault(sub[1], set()).update(people)
+
+    for row in defs.splitlines():
+        voice = re.match(r"\s*<(Audio \d+)>\s*(?:是|为)?\s*([^<()]*?)\s*"
+                         r"(?:<(Subject \d+)>\s*)?\((S\d+)\)", row)
+        if not voice or voice[1] not in refs:
+            continue
+        audio, name, sub, speaker = voice.groups()
+        actual = owners.get(audio)
+        expected = subjects.get(sub, set())
+        # 只把独立人名声明和单人角色图作为依据。叙述性描述、角色别名不得硬猜。
+        named = name if name in owners.values() else None
+        pictured = next(iter(expected)) if len(expected) == 1 else None
+        if actual and any(person and actual != person for person in (named, pictured)):
+            errors.append(f"音色归属冲突：<{audio}> 上传文件属于{actual}，"
+                          f"但 ({speaker}) 绑定了{name or sub}，请核对人物图、音频路径与声明。")
+        elif actual and name and not named and re.fullmatch(r"[\u4e00-\u9fff]{2,8}", name):
+            warnings.append(f"<{audio}> 目录为{actual}，请确认「{name}」是否为同一角色。")
+        note = re.match(r"([\u4e00-\u9fff]{2,8}?)音色", notes.get(audio, ""))
+        if note and actual and note[1] in owners.values() and note[1] != actual:
+            errors.append(f"音色归属冲突：<{audio}> 用途写{note[1]}，文件却在{actual}目录。")
+    return errors, warnings
 
 
 def check_turn_bindings(timeline: str, sections: Dict[str, str]) -> Tuple[List[str], List[str]]:
@@ -1930,18 +1989,122 @@ def check_audio_roles(sections):
     return errors
 
 
+def director_scene(plan: str, target: str) -> str:
+    """按组号或提示词文件名限定场次。无场标题的旧版单表仍可用。"""
+    headings = list(re.finditer(r"(?m)^##[ \t]+场[ \t]*(\d+)", plan))
+    if not headings:
+        return plan
+    scene = re.match(r"\d+", target)
+    for i, heading in enumerate(headings):
+        if scene and int(heading[1]) == int(scene[0]):
+            end = headings[i + 1].start() if i + 1 < len(headings) else len(plan)
+            return plan[heading.end():end]
+    return ""
+
+
+def scene_whitelist(scene: str) -> List[str]:
+    """只取本场白名单，遇后续小节或导演分镜表停止。"""
+    heading = re.search(r"(?m)^#{3,6}[ \t]+[^\n]*白名单[^\n]*$", scene)
+    block = scene[heading.end():] if heading else scene
+    block = re.split(r"(?m)^(?:#{2,6}\s|\|\s*(?:编号|拍号|镜号)\s*\|)", block, maxsplit=1)[0]
+    paths = []
+    for line in block.splitlines():
+        if "备用" in line or not re.match(r"^\s*(?:\||[-*+]\s+场景)", line):
+            continue
+        for path in re.findall(r"`([^`]+)`", line):
+            path = path.replace("\\", "/")
+            if re.match(r"^(?:\.\.?/)?资产/场景/.+\.(?:png|jpe?g|webp)$", path, re.I):
+                paths.append(path)
+    return paths
+
+
+def ledger_source_shots(source: str) -> set:
+    """只读承接编号列，忽略分段说明中的镜号和时长。"""
+    source = re.sub(r"[（(][^）)]*[）)]", "", source.replace("\x60", ""))
+    shots = set()
+    for part in re.split(r"[、，,／/+；;]", source):
+        match = re.fullmatch(
+            r"\s*(?:承接\s*)?(?:拍\s*)?(\d+)[A-Z]*"
+            r"(?:\s*(?:[-–—~～至]|\.\.)\s*(?:拍\s*)?(\d+)[A-Z]*)?\s*",
+            part,
+        )
+        if match:
+            first = int(match[1])
+            last = int(match[2] or match[1])
+            if first <= last <= first + 1000:
+                shots.update(range(first, last + 1))
+    return shots
+
+
+def check_director_timing(scene: str, card: str, group: str, drama_end: float) -> List[str]:
+    """按源拍跨组核时。旧卡不猜多拍分配，分段缺项时不拿部分时长当总长。"""
+    estimates = {}
+    for shot, picture in re.findall(r"(?m)^\|[ \t]*(\d+)[ \t]*\|([^|\n]+)\|", scene):
+        estimate = re.search(
+            r"(?:^|[（(])\s*约\s*(\d+(?:\.\d+)?)\s*秒(?=\s*(?:$|[）),，、。；;]))",
+            picture.replace("*", "").replace("\x60", ""),
+        )
+        if estimate:
+            estimates[int(shot)] = float(estimate[1])
+    if not estimates:
+        return []
+    warnings, totals, current, incomplete = [], {}, set(), set()
+    # 正式卡只查预拆组总账，避免把后面的连续性台账或素材表当成剪入明细。
+    # 旧卡和独立表格可能没有标题，保留五列行识别。
+    ledger = re.search(r"(?m)^#{1,6}[ \t]+[^\n]*预拆组总账[^\n]*$", card)
+    if ledger:
+        card = re.split(r"(?m)^#{1,6}[ \t]+", card[ledger.end():], maxsplit=1)[0]
+    for line in card.splitlines():
+        cells = [x.strip(" \t\x60") for x in line.strip().strip("|").split("|")]
+        if len(cells) != 5 or not re.fullmatch(r"\d+[A-Z]+\d*(?:-\d+)?", cells[0]):
+            continue
+        key, source, _, account, _ = cells
+        declared = ledger_source_shots(source)
+        entries = re.findall(r"拍\s*(\d+)\s*剪入\s*(\d+(?:\.\d+)?)\s*秒", account)
+        recorded = {int(number) for number, _ in entries}
+        incomplete.update(declared - recorded)
+        if key == group:
+            if not entries and re.fullmatch(r"\d+", source):
+                # 旧版单拍只有整组时长。扣除站位尾镜后比较，不推算剪入量。
+                estimate = estimates.get(int(source))
+                if estimate is not None and abs(drama_end - estimate) > 1e-6:
+                    warnings.append(f"拍{source} 导演约 {estimate:g} 秒，本组正戏 {drama_end:g} 秒。"
+                                    "旧卡未列剪入量，复核跨组分段、技术余量和节奏。")
+                continue
+            current.update(declared | recorded)
+            if not declared and not entries:
+                warnings.append(f"{key} 无法识别承接编号和剪入量，请按源拍人工核时。")
+            if declared and recorded - declared:
+                warnings.append(f"{key} 剪入明细含承接编号以外的源拍，请核对归属。")
+            if sum(float(t) for _, t in entries) > drama_end + 1e-6:
+                warnings.append(f"{key} 预计剪入合计超过正戏 {drama_end:g} 秒，请核对声画重叠与分组。")
+        for number, length in entries:
+            shot = int(number)
+            totals[shot] = totals.get(shot, 0.0) + float(length)
+    for shot in sorted(current):
+        if shot in incomplete or shot not in estimates:
+            warnings.append(f"拍{shot:02d} 缺完整分段用时或导演估时，须按源拍核对。")
+        elif abs(totals[shot] - estimates[shot]) > 1e-6:
+            warnings.append(f"拍{shot:02d} 导演约 {estimates[shot]:g} 秒，预计剪入合计 {totals[shot]:g} 秒。"
+                            "请复核差异原因、停顿与同步点，不自动改拍。")
+    return warnings
+
+
 def parse_inbound_tail_switches(group_scope: str) -> Tuple[Optional[bool], Optional[bool], str]:
     """Parse explicit inbound tail-frame switches (need_story, need_pano, raw_source) from a group card.
 
     Priority:
-      1) New canonical `尾帧开关` sub-line (exact 4 modes)
+      1) 当前入向开关，分别判断原图锁帧、白描结构参考、全景站位
       2) Legacy `首帧判定` line (only primary clause before conditional fallback `如决定/若...则...`)
     Returns (None, None, "") if not explicitly declared.
     """
     if not group_scope:
         return None, None, ""
 
-    # 1. Canonical `入向尾帧开关` / `尾帧开关` line
+    # 仅同组明确声明的确认版本覆盖旧开关。自由叙述、返修建议不得改变校验依据。
+    approved = re.findall(r"(?m)^[ \t>*`-]*已确认返修入向尾帧开关[*` \t]*[:：][ \t]*(.*)$", group_scope)
+    if approved:
+        group_scope = "入向尾帧开关：" + approved[-1]
     m_sw = re.search(r"(?m)^[ \t>*-]*(?:\*\*|`)?(?:入向)?尾帧开关(?:\*\*|`)?[^\n:：]*[:：]\s*(.+)$", group_scope)
     if m_sw:
         line = m_sw.group(1).strip()
@@ -1973,24 +2136,39 @@ def parse_inbound_tail_switches(group_scope: str) -> Tuple[Optional[bool], Optio
 
 
 def check_tail_cycle(primary, raw, sketches, mode, sections):
+    """沿用旧函数名。按本组实际开关校验，旧卡的续拍代数不参与判定。"""
     errors = []
     sketch = "白描尾帧" in primary
+    chosen = re.search(r"采用帧\s*[=＝]\s*(\d+)", primary)
+    source = re.search(r"来源组\s*[=＝]\s*(\d+[A-Z]+\d*(?:-\d+)?)", primary)
+    version = re.search(r"来源版本\s*[=＝]\s*([A-Za-z0-9.-]+)", primary)
     if primary and sketch != bool(sketches):
-        errors.append("白描尾帧开关与上传表不一致，应使用 _剧情尾帧白描.png。")
-    if "A链" in primary:
-        step = re.search(r"A链\s*=\s*(\d+)→(\d+)", primary)
-        valid = {("2", "0")} if sketch else {("0", "1"), ("1", "2")}
-        if not step or step.groups() not in valid or not (sketch or raw):
-            errors.append("A链应依次按原图 0→1、1→2、白描 2→0 续拍。")
-    elif sketch:
-        errors.append("白描续拍须标明 A链=2→0。")
+        errors.append("白描尾帧开关与上传表不一致。白描续拍只绑定对应的 _剧情尾帧白描.png。")
+    if len(raw) > 1:
+        errors.append("一次续拍只允许一个原图接点。")
+    if source or version or chosen:
+        files = sketches if sketch else raw
+        if len(files) != 1:
+            errors.append("已指定剧情接点，应绑定唯一的对应白描或指定原图。")
+        else:
+            filename = files[0][1].replace("\\", "/").split("/")[-1]
+            if source and not filename.startswith(source[1] + "_"):
+                errors.append(f"剧情尾帧来源组与 {source[1]} 不符，请核对采用版本。")
+            if version and not re.search(
+                    r"(?:^|[-_])" + re.escape(version[1]) + r"(?=_|$)", filename):
+                errors.append(f"剧情尾帧来源版本与 {version[1]} 不符。")
+            if chosen:
+                suffix = f"_接点f{int(chosen[1])}_剧情尾帧" + ("白描.png" if sketch else ".png")
+                if not filename.endswith(suffix):
+                    errors.append(f"采用帧与上传表不一致，应绑定以 {suffix} 结尾的参考图。")
     if sketches:
         if len(sketches) != 1 or raw or mode != "Ref2VA" or re.search(
                 r"keyframe\s+completion", sections.get("summary", ""), re.I):
             errors.append("白描续拍仅用一张 Ref2VA 结构图，不得同时锁原图或关键帧。")
         tag = "<" + sketches[0][0] + ">"
         rows = [line for line in sections.get("retention_analysis", "").splitlines() if tag in line]
-        if len(rows) != 1 or "weak_reference" not in rows[0] or "fully_preserved" in rows[0]:
+        if (len(rows) != 1 or not re.match(r"^\s*" + re.escape(tag) + r"\s*[:：]\s*weak_reference\b", rows[0])
+                or re.search(r"\b(?:fully|partially)_preserved\b", rows[0], re.I)):
             errors.append("白描尾帧必须独立标为 weak_reference。")
         if any(tag in sections.get(k, "") for k in ("summary", "detailed_description")):
             errors.append("白描尾帧编号不可写入画面正文。")
@@ -2055,26 +2233,38 @@ def check_upload_assets_and_multiview(
         else:
             errors.append(msg)
 
+    voice_errors, voice_warnings = check_voice_files(upload_rows, sections)
+    errors.extend(voice_errors)
+    warnings.extend(voice_warnings)
+
     # 0. Inbound tail-frame switch check (run BEFORE empty upload_rows early return so empty table cannot bypass explicit switches)
     pano_uploads = [(lbl, rel) for lbl, rel, _ in upload_rows if "_全景尾帧." in rel]
     story_uploads = [(lbl, rel) for lbl, rel, _ in upload_rows if "_剧情尾帧." in rel]
-    group_scope = ""
+    group_scope = card_text = ""
     if input_path and input_path.exists():
-        group_scope, found_group, _ = extract_group_block(input_path.read_text(encoding="utf-8"), group)
+        card_text = input_path.read_text(encoding="utf-8")
+        group_scope, found_group, _ = extract_group_block(card_text, group)
         if group and not found_group:
             group_scope = ""
     need_story, need_pano, primary = parse_inbound_tail_switches(group_scope)
     sketches = [(lbl, rel) for lbl, rel, _ in upload_rows if "_剧情尾帧白描." in rel]
     errors.extend(check_tail_cycle(primary, story_uploads, sketches, mode, sections))
+    if sketches:
+        pictures = [lbl for lbl, _, _ in upload_rows if lbl.startswith("Picture")]
+        expected = [sketches[0][0]] + [lbl for lbl, _ in pano_uploads]
+        if len(pano_uploads) > 1 or pictures[-len(expected):] != expected:
+            errors.append("白描应追加在资产图后，若同时用全景尾帧，全景图须唯一且排在白描之后。")
+        if not sketches[0][1].endswith("_剧情尾帧白描.png"):
+            errors.append("黑白线稿须使用原图同版本、同剪点的 _剧情尾帧白描.png 文件名。")
 
     if need_story is True and not story_uploads:
         expected_story = "<前组>_剧情尾帧.png"
         errors.append(
-            f"接戏卡入向尾帧开关要求绑定剧情尾帧（同机位续拍），但上传顺序表未绑定 `{expected_story}` 作 `[Shot 1]` 首帧（`fully_preserved` + `keyframe completion`；与 `_全景尾帧.png` 互不冲突，可单独或并存绑定）。"
+            f"接戏卡入向尾帧开关要求绑定剧情尾帧（从采用画面续拍），但上传顺序表未绑定 `{expected_story}` 作 `[Shot 1]` 首帧（`fully_preserved` + `keyframe completion`；与 `_全景尾帧.png` 互不冲突，可单独或并存绑定）。"
         )
     elif need_story is False and story_uploads:
         errors.append(
-            f"接戏卡入向尾帧开关已关闭剧情尾帧（非同机位续拍），但上传顺序表仍误绑了 `{story_uploads[0][1]}`；换机位/换景别/不用尾帧时严禁绑旧角度剧情尾帧作首帧。"
+            f"接戏卡入向尾帧开关未指定使用剧情原图，但上传顺序表绑定了 `{story_uploads[0][1]}`；核对采用剪点与起幅。先核最新版。已批准改拍请在同组标已确认返修入向尾帧开关，不要按旧卡删除正确绑定。"
         )
 
     if need_pano is True and not pano_uploads:
@@ -2183,6 +2373,22 @@ def check_upload_assets_and_multiview(
                 errors.append(
                     f"上传顺序表绑定了全景尾帧 `{pic_tag}`（`{Path(rel).name}`），但 `retention_analysis` 中未将该标签标为 `weak_reference`（严禁标为 `fully_preserved` 或 `构图锚点`）。"
                 )
+
+    detail_shots = split_timeline_shots(detail_text)
+    has_tail_shot = bool(detail_shots) and is_staging_tail_shot(
+        detail_text[detail_shots[-1][2]:detail_shots[-1][3]], True, duration, len(detail_shots)
+    )
+    plan_text = scene = ""
+    if has_tail_shot or (group and group_scope):
+        docs = input_path.parent if input_path else prompt_md.parent.parent / "docs"
+        plan_path = docs / "H3导演思考.md"
+        plan_text = plan_path.read_text(encoding="utf-8") if plan_path.is_file() else ""
+        scene = director_scene(plan_text, group or prompt_md.name)
+    if group and group_scope and duration is not None:
+        cut = parse_shot_timestamp(detail_shots[-1][1]) if has_tail_shot else None
+        drama_end = cut if cut is not None else duration - (3 if has_tail_shot else 0)
+        warnings.extend(check_card_timing(group_scope, drama_end, duration if has_tail_shot else None))
+        warnings.extend(check_director_timing(scene, card_text, group, drama_end))
 
     # Check if upload table is completely missing while prompt body references Picture/Audio assets
     if not upload_rows:
@@ -2339,40 +2545,18 @@ def check_upload_assets_and_multiview(
                 )
 
     # 3b. Staging tail shot binds only a single non-wide scene view when a wider non-backup view is available
-    detail_shots = split_timeline_shots(detail)
-    has_tail_shot = bool(detail_shots) and is_staging_tail_shot(
-        detail[detail_shots[-1][2] : detail_shots[-1][3]], True, duration, len(detail_shots)
-    )
-    if group and group_scope and duration is not None:
-        drama_end = float(duration)
-        if has_tail_shot:
-            cut = parse_shot_timestamp(detail_shots[-1][1])
-            drama_end = cut if cut is not None else duration - 3
-        warnings.extend(check_card_timing(group_scope, drama_end))
     total_pic_count = sum(1 for lbl, _, _ in upload_rows if lbl.startswith("Picture"))
     if has_tail_shot and total_pic_count < 9 and scene_groups:
         wide_scene_re = re.compile(r"基础视角|全景|母图|广角|总览")
-        plan_path = (input_path.parent / "H3导演思考.md") if input_path else (prompt_md.parent.parent / "docs/H3导演思考.md")
-        plan_text = plan_path.read_text(encoding="utf-8") if plan_path.is_file() else ""
+        wide_paths = scene_whitelist(scene)
         eff_assets_text = eff_assets.read_text(encoding="utf-8") if (eff_assets and eff_assets.is_file()) else ""
         for scene_name, items in scene_groups.items():
             if len(items) != 1 or wide_scene_re.search(items[0][1].replace("\\", "/")):
                 continue
             scene_prefix = f"资产/场景/{scene_name}/"
-            wide_candidates: List[str] = []
-            if plan_text:
-                for pln in plan_text.splitlines():
-                    if scene_prefix not in pln or not pln.lstrip().startswith("|"):
-                        continue
-                    cols = [col.strip() for col in pln.strip().strip("|").split("|")]
-                    if len(cols) < 2 or "备用" in cols[0]:
-                        continue
-                    for pm in re.findall(r"`([^`]+)`", cols[1]):
-                        np = pm.replace("\\", "/")
-                        if scene_prefix in np and "备用" not in np and wide_scene_re.search(np):
-                            if re.search(r"\.(?:png|jpe?g|webp)$", np, flags=re.IGNORECASE):
-                                wide_candidates.append(np)
-            if not wide_candidates and eff_assets_text:
+            wide_candidates = [path for path in wide_paths
+                               if scene_prefix in path and wide_scene_re.search(path)]
+            if not plan_text and eff_assets_text:
                 for aln in eff_assets_text.splitlines():
                     if scene_prefix not in aln or "备用" in aln:
                         continue
@@ -2491,6 +2675,10 @@ def main() -> int:
     )
     errors: List[str] = list(struct_errors)
     warnings: List[str] = list(struct_warnings)
+    if re.search(r"已预写\s*[｜|]\s*待接点复核", full_text):
+        (errors if args.check_submit else warnings).append(
+            "预写稿接点未核实，不可提交。核对采用版与实际接点，更新卡片和稿件后移除待核标记，再做提交检查。"
+        )
 
     mode = detect_mode(body)
     if mode is None:

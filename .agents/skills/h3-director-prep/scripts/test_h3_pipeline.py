@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -153,18 +154,25 @@ def run_tests() -> int:
     check("停留后才行动须复核对白余量", pause_warning("停留 1.5 秒后，关水转身"))
     check("并行、否定与原话不重复计停顿", not any(pause_warning(p) for p in (
         "同步停留 1.5 秒后", "不要停留 1.5 秒后再走", "<d>[Chinese] 好。停留 1.5 秒后再说。</d>")))
-    def cycle_test(label, step, raw, sketch, retention="weak_reference"):
-        line = "入向尾帧开关：" + label + "｜A链=" + step
-        a, b, primary = chk_h3.parse_inbound_tail_switches(line)
-        return a == raw and b == ("并存" in label) and not chk_h3.check_tail_cycle(
-            primary, raw, [("Picture 3", "x")] if sketch else [], "Ref2VA",
-            {"retention_analysis": "<Picture 3>: " + retention})
-    for g, step in zip("BCDEFG", ["0→1","1→2","2→0"] * 2):
-        sketch = step == "2→0"
-        check("七段续拍 01" + g, cycle_test("仅用白描尾帧" if sketch else "仅用剧情尾帧", step, not sketch, sketch))
-    check("白描可与全景并存", cycle_test("白描尾帧 + 全景尾帧并存", "2→0", False, True))
-    check("拒绝第三代原图", not cycle_test("仅用剧情尾帧", "2→3", True, False))
-    check("拒绝白描锁帧", not cycle_test("仅用白描尾帧", "2→0", False, True, "fully_preserved"))
+    def sketch_ok(label="仅用白描尾帧", filename="05D_贴门-U00-v1_接点f361_剧情尾帧白描.png",
+                  retention="weak_reference", raw=False, mode="Ref2VA", prefix=""):
+        line = "入向尾帧开关：[" + label + "]｜来源组=05D｜来源版本=U00-v1｜采用帧=361"
+        need_raw, need_pano, primary = chk_h3.parse_inbound_tail_switches(line)
+        originals = [("Picture 2", "05D_贴门-U00-v1_接点f361_剧情尾帧.png")] if raw else []
+        return need_raw is False and need_pano == ("并存" in label) and not chk_h3.check_tail_cycle(
+            primary, originals, [("Picture 3", filename)] if filename else [], mode,
+            {"retention_analysis": "<Picture 3>: " + retention, "summary": prefix})
+
+    check("首段及后续白描不需要续拍代数", sketch_ok())
+    check("白描可与全景并存", sketch_ok("白描尾帧 + 全景尾帧并存"))
+    check("旧卡白描继续可用", sketch_ok("仅用白描尾帧｜A链=2→0"))
+    check("拒绝白描锁帧", not sketch_ok(retention="fully_preserved"))
+    check("拒绝白描走 Base", not sketch_ok(mode="Base"))
+    check("拒绝白描任务前缀锁帧", not sketch_ok(prefix="[keyframe completion]"))
+    check("拒绝白描与原图同时上传", not sketch_ok(raw=True))
+    check("拒绝缺白描", not sketch_ok(filename=""))
+    for wrong in ("05E_贴门-U00-v1_接点f361", "05D_贴门-U00-v2_接点f361", "05D_贴门-U00-v1_接点f362"):
+        check("拒绝错误白描来源 " + wrong, not sketch_ok(filename=wrong + "_剧情尾帧白描.png"))
     timing = chk_h3.check_card_timing
     def audio_errors(role, task):
         return chk_h3.check_audio_roles({"summary": f"[reference generation + {task}] 生成 5 秒",
@@ -185,6 +193,32 @@ def run_tests() -> int:
     over = timing("- 时间复核：对白 0-3；横移 1-4；停顿 5-6 接对白", 5)
     check("重叠取并集，间隙不抵消末尾停顿越界", len(over) == 1 and "占用 5 秒" in over[0] and "结束 6 秒" in over[0])
     check("错序、缺前项与重复命名", len(timing("时间复核：甲 2-1；乙 1-2 接丙；乙 2-3", 4)) == 3)
+
+    check("明确的技术尾镜与正戏分算", not timing("时间复核：停顿 7–9 秒；硬切尾镜 9-12", 9, 12))
+    check("尾镜不符不能放过", bool(timing("时间复核：硬切尾镜 8-12", 9, 12)))
+    check("正戏越界不被尾镜吞掉", bool(timing("时间复核：动作 8-10；硬切尾镜 9-12", 9, 12)))
+    check("明确唯一的前项简称", not timing("时间复核：认真端详两秒 0-2；说话 2-4 接端详", 4))
+    check("有歧义的前项不能猜", bool(timing("时间复核：甲端详 0-1；乙端详 1-2；答 2-4 接端详", 4)))
+    scene = "|03|门口等候（约18秒）|固定|\n|04|窗边（约10秒）|固定|"
+    ledger = "| 01A | 03A | 无 | 拍03 剪入13秒 | 13s |\n| 01B | 03B | 无 | 拍03 剪入5秒 | 5s |"
+    compare = chk_h3.check_director_timing
+    check("拆组跨段合计不误判缩短", not compare(scene, ledger, "01B", 5))
+    check("长镜漏掉等待必须提示", any("10 秒" in msg for msg in compare(
+        scene, "| 01A | 04 | 无 | 拍04 剪入3秒 | 4s |", "01A", 4)))
+    check("旧卡单拍对照不把技术尾镜算入", not compare(scene, "| 01A | 04 | 无 | 等候 | 13s |", "01A", 10))
+    primary = "仅用剧情尾帧｜用户指定原图｜来源组=05D｜来源版本=U00-v1｜采用帧=361"
+    filename = "05D_贴门-U00-v1_接点f361_剧情尾帧.png"
+    def tail_errors(name):
+        return chk_h3.check_tail_cycle(primary, [("Picture 3", name)], [], "Ref2VA", {})
+    check("采用帧、版本和来源组匹配", not tail_errors(filename))
+    for bad in ("05D", "v1", "361"):
+        check("拒绝错误来源 " + bad, bool(tail_errors(filename.replace(bad, bad + "2"))))
+    old = "- 入向尾帧开关：仅用全景尾帧"
+    parse = chk_h3.parse_inbound_tail_switches
+    check("待审核建议不覆盖旧开关", parse(old + "\n返修建议：仅用剧情尾帧")[:2] == (False, True))
+    check("仅明确确认的返修开关生效", parse(old + "\n已确认返修入向尾帧开关：" + primary)[:2] == (True, False))
+    sample = "走廊。[Shot 2] 下方亮屏。\n[Shot 1] 近景。\n[Shot 2] At 00:03.000, 反打。"
+    check("共同光位说明里的镜号不当作切点", [r[0] for r in chk_h3.split_timeline_shots(sample)] == [1, 2])
 
     print("=== 1. check_director_plan.py 字典完整性与规则测试 ===")
     masters, moves, comps, scenarios, dict_err = chk_plan.load_dictionaries(DIRECTOR_REF_DIR)
@@ -911,9 +945,10 @@ def run_tests() -> int:
         ep24_card = (EP24_DIR / "docs/场01_H3分组与接戏卡.md").read_text(encoding="utf-8")
         for g in ("01A", "01B", "01C", "01D"):
             sc, fd, dp = chk_h3.extract_group_block(ep24_card, g)
-            others = [x for x in ("01A", "01B", "01C", "01D") if x != g]
-            check(f"第24集 场01 接戏卡精确提取 {g}（不吞父级 01A–01D 范围标题）",
-                  fd and not dp and f"生成组 {g}" in sc and all(f"### 生成组 {o}" not in sc for o in others),
+            # 旧卡使用四级裸组号，v3 使用三级行内代码。必须恰好提取一个目标组。
+            headers = re.findall(r"(?m)^#{3,4}\s+生成组\s+`?(01[A-Z]+(?:-?\d+)?)", sc)
+            check(f"场01 接戏卡精确提取 {g}（不吞父级 01A–01D 范围标题）",
+                  fd and not dp and headers == [g],
                   sc[:120])
 
         # 2q. Base mode without summary -> PASS
@@ -933,7 +968,6 @@ def run_tests() -> int:
         check("Base 模式（无 summary 字段）正常校验通过", rc == 0, out)
 
         # 2r. 9a intra-shot decimal timestamp fragmentation WARN (ranges count as 1; ignore <d>, header, stop & durations)
-        import re
         p_ts_frag = ep / "h3_提示词/01T_碎时码测试.md"
         p_ts_frag.write_text(
             canonical_ref2va_md(duration=8).replace(
@@ -1058,6 +1092,18 @@ def run_tests() -> int:
         )
         rc_9c_wl, out_9c_wl = run_cli(CHECK_H3_PATH, [str(p_9c_one)])
         check("9c 白名单优先: 存在 H3导演思考.md 精确宽图路径时准确提示 base.jpg", rc_9c_wl == 0 and "base.jpg" in out_9c_wl, out_9c_wl)
+
+        v3_plan = ("## 场01 早晨\n### 本场已看图锁定资产白名单\n"
+                   "- 场景 · `资产/场景/浴室/基础视角/wrong.jpg`\n"
+                   "## 场02 晚上\n### 本场已看图锁定资产白名单\n"
+                   "- 场景 · `资产/场景/浴室/基础视角/current.jpg`\n")
+        for allow in (True, False):
+            text = v3_plan if allow else v3_plan.replace("current.jpg", "备用.jpg")
+            (ep_9c / "docs/H3导演思考.md").write_text(text, encoding="utf-8")
+            code, msg = run_cli(CHECK_H3_PATH, [str(p_9c_one)])
+            check(f"本场 v3 白名单限定宽图（有可用图={allow}）", code == 0
+                  and ("current.jpg" in msg) == allow and "wrong.jpg" not in msg
+                  and ("非全景底图" in msg) == allow, msg)
 
         rc_9c_two, out_9c_two = run_cli(CHECK_H3_PATH, [str(p_9c_two)])
         check("9c 反例: 已并绑宽视角底图时不弹 WARN", rc_9c_two == 0 and "非全景底图" not in out_9c_two, out_9c_two)
