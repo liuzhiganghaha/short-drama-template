@@ -78,3 +78,18 @@ class IntegratedActingTest(unittest.TestCase):
         self.assertFalse(audit(src,valid,"01")[0])
         for bad in (first,valid.replace("林秋：","王红："),valid.replace("别走。","别走。别走。")):
             self.assertTrue(any("对白" in x for x in audit(src,bad,"01")[0]))
+
+    def test_copy_scene_split(self):
+        from test_director_cards import CARD
+        from copy_scene import compose, BLOCK
+        src = "# 总纲\n\n" + CARD.replace("4.5 秒", "8 秒").rstrip()
+        extra = "上传表版本：1\n" + plan.replace("源镜号", "执行镜号").replace(
+            columns, "执行说明").replace(content, "0–4秒，停在逗号", 1).replace(
+            content, "4–8秒，逗号后接话")
+        output = compose(src, 1, extra)
+        self.assertEqual(BLOCK.sub("", output), src)
+        self.assertFalse(audit(src, output, 1)[0])
+        self.assertTrue(audit(src, output.replace("# 总纲", "# 改动"), 1)[0])
+        self.assertTrue(audit(src, output.replace("等等", "等"), 1)[0])
+        with self.assertRaisesRegex(ValueError, "跳空"):
+            compose(src, 1, extra.replace("0–4秒|", "1–4秒|"))

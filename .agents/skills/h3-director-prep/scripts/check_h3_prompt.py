@@ -2218,7 +2218,7 @@ def check_handoff(scope, kind, rows, duration, detail, group=None):
     total = re.search(r"(?m)^#{2,5} .*?生成总秒数\s*(\d+)\s*秒", scope)
     if total and int(total[1]) != duration:
         errors.append(f"总时长与场稿 {total[1]} 秒不符。")
-    if "|源镜号|" in scope.replace(" ", "") and "组内正戏时间" in scope:
+    if re.search(r"\|\s*(?:执行镜号|源镜号)\s*\|", scope) and "组内正戏时间" in scope:
         from check_handoff import timeline
         try:
             spans = timeline(scope)

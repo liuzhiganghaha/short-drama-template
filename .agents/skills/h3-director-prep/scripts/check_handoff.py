@@ -37,7 +37,12 @@ def table(text, first):
 
 def timeline(scope):
     result = []
-    for row in table(scope, "源镜号"):
+    compact = list(table(scope, "执行镜号"))
+    for row in compact or table(scope, "源镜号"):
+        if compact:
+            row["源镜号"] = row["执行镜号"]
+            if not re.fullmatch(r"\d{2,}[a-z]?", row["源镜号"]):
+                raise ValueError("执行镜号异常")
         times = re.fullmatch(fr"({NUMBER})\s*(?:–|—|-|至|~)\s*({NUMBER})\s*秒?",row["组内正戏时间"])
         if not times:
             raise ValueError(f"{row['源镜号']} 组内时间无法识别")
@@ -62,6 +67,12 @@ def audit(source, plan, scene):
     overview = [row for row in table(plan,"组号") if "源镜及区间" in row]
     if not original or not overview or not set(compare)<=original[0].keys():
         raise ValueError("缺少导演卡片或十五列导演表或生成组总览，请核对原稿版本")
+    from copy_scene import BEGIN, BLOCK, compose
+    copied = BEGIN in plan or "执行镜号" in plan or bool(MARK.search(plan) and "### 镜头" in plan)
+    if copied:
+        additions = "\n\n".join(BLOCK.findall(plan))
+        if not vertical or compose(source, scene, additions) != plan:
+            errors.append("导演原文、格式或执行块位置改变，请恢复原稿，必要修订写入执行块")
     source_map = {r["编号"]:r for r in original}
     if len(source_map)!=len(original):
         errors.append("导演稿镜号重复")
@@ -73,6 +84,8 @@ def audit(source, plan, scene):
     for entry,scope in zip(overview, parts[2::2]):
         group=entry["组号"]
         rows=timeline(scope)
+        if copied and "执行镜号" not in scope:
+            errors.append(group+" 缺执行时间表")
         if not rows:
             errors.append(group+" 缺逐镜表")
             continue
@@ -96,6 +109,13 @@ def audit(source, plan, scene):
             if base not in source_map:
                 errors.append(group+" 未知源镜 "+key)
                 continue
+            if copied:
+                seconds[base]=seconds.get(base,0)+end-start
+                if key!=base:
+                    if not row.get("执行说明","").strip(" 无—-"):
+                        errors.append(group+" "+key+" 缺拆镜区间及接点")
+                    review.append(group+" "+key+" 核对分段对白、覆盖区间和动作接点")
+                continue
             if vertical:
                 evolution = re.sub(r"<br\s*/?>", "\n", row["画面演变"], flags=re.I)
                 speeches[base].extend(spoken(evolution.replace(r"\|", "|")))
@@ -114,7 +134,7 @@ def audit(source, plan, scene):
         if not count:
             errors.append("漏源镜 "+key)
             continue
-        if vertical and sequence(speeches[key]) != sequence(spoken(row["画面演变"])):
+        if vertical and not copied and sequence(speeches[key]) != sequence(spoken(row["画面演变"])):
             errors.append("源镜 "+key+" 拆分后对白原字、顺序或发声者不符")
         expected.extend([key] if count==1 else [key+chr(97+i) for i in range(count)])
         value=re.search(NUMBER,row["自然预估时长"])
@@ -136,8 +156,8 @@ if __name__=="__main__":
             raise ValueError("请使用场NN_H3最终导演思考.md 文件名")
         source=args.source or args.plan.with_name("H3导演思考.md")
         from upload_manifest import check_plan
-        text=args.plan.read_text()
-        errors,review,counts=audit(source.read_text(),text,scene[1])
+        text=args.plan.read_bytes().decode("utf-8")
+        errors,review,counts=audit(source.read_bytes().decode("utf-8"),text,scene[1])
         errors.extend(check_plan(text,args.plan))
     except (KeyError,ValueError,OSError,ArithmeticError) as err:
         parser.error(str(err))
