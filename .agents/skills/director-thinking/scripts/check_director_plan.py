@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Deterministic validator for `docs/H3导演思考.md` and `docs/场NN_导演思考与核查.md` (v2) / `docs/tmp/场NN_导演案头思考.md` (v1 legacy).
 
-按场次识别版本。v3 仅校验正式稿结构，无需知识库及核查稿。
+按场次识别版本。v3 表格与 v4 纵向卡片校验正式稿结构，无需知识库及核查稿。
 - **v2 scenes** (marked with `<!-- director-plan: v2 -->` or paired with `docs/场NN_导演思考与核查.md`):
   1. Loads ALL 4 ground-truth reference libraries (`29 M / 48 Moves / 80 Compositions / 17 Q`) with duplicate/missing/extra checks.
   2. Parses ONLY exact 6- to 9-column director shot tables (header + separator verified, escaped `\|` supported) and stable beat IDs (`B01`, `B02`, ...).
@@ -23,6 +23,9 @@ import sys
 from pathlib import Path
 from typing import Dict, List, Optional, Set, Tuple
 
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from director_cards import MARK, TITLE, read_cards, dialogue_errors
 
 # Camera move taxonomy (all 48 entries explicitly accounted for)
 STATIC_MOVE_CODES = {"35"}
@@ -370,6 +373,23 @@ def parse_scene_beats_and_shots(
     beats: List[Dict] = []
     shots: List[Dict] = []
     errors: List[str] = []
+
+    if MARK.search(scene_body):
+        try:
+            for row in read_cards(scene_body):
+                num = row["编号"]
+                shots.append(dict(
+                    num_raw=num, num=int(num), beat_id="",
+                    duration_seconds=float(row["自然预估时长"][:-1]), materials=row["使用素材"],
+                    visual=row["第一帧画面"], evolution=row["画面演变"],
+                    shot_size=row["景别"], camera_angle=row["机位与角度"],
+                    composition_focus=row["构图与焦点"], lighting=row["光影"],
+                    camera_comp="。".join(row[k] for k in SHOT_COLUMNS[5:9]),
+                    movement=row["运镜"], sound=row["声音"], cut=row["剪辑切点"],
+                ))
+        except ValueError as exc:
+            errors.append(f"[场{snum}] {exc}")
+        return beats, shots, errors
 
     lines = scene_body.splitlines()
     in_fence = False
@@ -1103,7 +1123,8 @@ def validate_plan(
             errors.append(f"[场{snum}] 缺少「本场已看图锁定资产白名单」区块。")
 
         versions = re.findall(r"<!--\s*director-plan:\s*(v\d+)\s*-->", sbody, re.I)
-        is_v3 = "v3" in {v.lower() for v in versions}
+        is_v4 = bool(MARK.search(sbody))
+        is_v3 = is_v4 or "v3" in {v.lower() for v in versions}
         if is_v3:
             if len(versions) != 1:
                 errors.append(f"[场{snum}] 同一场只能指定一个版本。")
@@ -1129,7 +1150,18 @@ def validate_plan(
                 warnings.append(f"[场{snum} 拍{sh['num']:02d}] 运镜终点疑似只写景别。请核对终点相对地标或人物的位置、朝向及关键动作可见性。")
 
         if is_v3:
+            previous_frames = {}
             for shot in shots:
+                if is_v4:
+                    frame = shot["visual"]
+                    ident = f"[场{snum} 拍{shot['num_raw']}]"
+                    if frame in previous_frames:
+                        warnings.append(f"{ident} 与拍{previous_frames[frame]}首帧相同，请核实重复与情绪连续性")
+                    previous_frames[frame] = shot["num_raw"]
+                    if not re.search("画左|画右|画中|画面|画上|画下|前景|后景|中央", frame):
+                        warnings.append(f"{ident} 请复核画内定位与接触点")
+                    if len(shot["evolution"]) < 15:
+                        warnings.append(f"{ident} 演变很短，请复核动作、演法与收势")
                 # 只拦截明确的跨帧叙述和引用省略。内容完整性仍需逐镜审看。
                 frame = shot["visual"].strip()
                 if shot["evolution"] is not None and re.search(
@@ -1144,6 +1176,8 @@ def validate_plan(
                     errors.append(f"[场{snum}] 拍号请使用 01、02 … 格式。")
                 for field, label in zip(("visual", "camera_comp", "movement", "sound", "acting"),
                                         ("画面", "机位", "运镜", "声音", "表演")):
+                    if is_v4 and field == "acting":
+                        continue
                     if not shot[field].strip():
                         errors.append(f"[场{snum}] 拍{shot['num_raw']} 缺少{label}。")
         elif not beats:
@@ -1366,6 +1400,8 @@ def check_execution(text: str, ref_dir: Path, scene=None, check_story=False):
         issues.append("局部调整缺少实际参与的专业模块")
     for n in scopes & scenes.keys():
         shots = {int(x) for x in re.findall(r"^\s*\|\s*(\d+)\s*\|", scenes[n], re.M)}
+        if MARK.search(scenes[n]):
+            shots = {int(match[1]) for match in TITLE.finditer(scenes[n])}
         required = (["二度创作", "增镜取舍"] if 4 in active else [])
         if check_story and 4 in active:
             required.append("剧情补充")
@@ -1429,6 +1465,7 @@ def main() -> int:
     )
     parser.add_argument("--check-execution", action="store_true", help="核对导演执行记录与正式拍号")
     parser.add_argument("--check-story", action="store_true", help="同时核对逐场剧情补充、取舍与拍号")
+    parser.add_argument("--script", type=Path, help="用同范围姓名冒号式原剧本核对 v4 对白原字、发声者与顺序")
     args = parser.parse_args()
 
     if not args.plan_md.exists():
@@ -1445,6 +1482,13 @@ def main() -> int:
         skip_draft=args.no_draft,
     )
 
+    if args.script and not errors:
+        scenes, _ = split_scenes(args.plan_md.read_text(encoding="utf-8"))
+        selected = [body for n,_,body in scenes if not args.scene or int(n)==int(args.scene.removeprefix("场"))]
+        try:
+            errors.extend(dialogue_errors(selected, args.script.read_text(encoding="utf-8")))
+        except (ValueError, OSError) as exc:
+            errors.append(f"对白核对失败 {exc}")
     if args.check_execution or args.check_story:
         errors.extend(check_execution(args.plan_md.read_text(encoding="utf-8"), ref_dir, args.scene, check_story=args.check_story))
     print(f"File: {args.plan_md}")

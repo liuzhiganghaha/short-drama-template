@@ -1,8 +1,12 @@
-"""只读复核十五列导演稿、场稿与组内时间线。"""
+"""只读复核纵向或十五列导演稿、场稿与组内时间线。"""
+import sys
 import argparse
 import re
 from decimal import Decimal
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "director-thinking" / "scripts"))
+from director_cards import MARK, read_cards, sequence, spoken
 
 FIELDS = "使用素材 第一帧画面 画面演变 景别 机位与角度 构图与焦点 光影 运镜 声音 表演与台词 人物站位与调度 情绪与表情 剪辑切点".split()
 NUMBER = r"\d+(?:\.\d+)?"
@@ -50,10 +54,14 @@ def audit(source, plan, scene):
     matches = [text for n,text in zip(parts[1::2],parts[2::2]) if int(n)==int(scene)]
     if len(matches)!=1:
         raise ValueError("导演稿目标场缺失或重复")
-    original = [row for row in table(matches[0],"编号") if "自然预估时长" in row]
+    vertical = bool(MARK.search(matches[0]))
+    original = (list(read_cards(matches[0])) if vertical else
+                [row for row in table(matches[0],"编号") if "自然预估时长" in row])
+    # 站位、情绪、台词融在演变中，不捏造三个独立的源字段。
+    compare = [k for k in FIELDS if not vertical or k not in {"表演与台词","人物站位与调度","情绪与表情"}]
     overview = [row for row in table(plan,"组号") if "源镜及区间" in row]
-    if not original or not overview or not set(FIELDS)<=original[0].keys():
-        raise ValueError("缺少十五列导演表或生成组总览，请核对原稿版本")
+    if not original or not overview or not set(compare)<=original[0].keys():
+        raise ValueError("缺少导演卡片或十五列导演表或生成组总览，请核对原稿版本")
     source_map = {r["编号"]:r for r in original}
     if len(source_map)!=len(original):
         errors.append("导演稿镜号重复")
@@ -61,6 +69,7 @@ def audit(source, plan, scene):
     if [r["组号"] for r in overview]!=parts[1::2] or len(set(parts[1::2]))!=len(overview):
         errors.append("总览与生成组标题顺序、数量或唯一性不符")
     seen, seconds = [], {}
+    speeches = {key: [] for key in source_map}
     for entry,scope in zip(overview, parts[2::2]):
         group=entry["组号"]
         rows=timeline(scope)
@@ -87,11 +96,16 @@ def audit(source, plan, scene):
             if base not in source_map:
                 errors.append(group+" 未知源镜 "+key)
                 continue
+            if vertical:
+                evolution = re.sub(r"<br\s*/?>", "\n", row["画面演变"], flags=re.I)
+                speeches[base].extend(spoken(evolution.replace(r"\|", "|")))
+                if re.search(r"(^|<br\s*/?>)\s*>", row["表演与台词"], re.I):
+                    errors.append(group+" "+key+" 原话只能登记在画面演变")
             seconds[base]=seconds.get(base,0)+end-start
             empty=[k for k in FIELDS if not row.get(k)]
             if empty:
                 errors.append(group+" "+key+" 空栏 "+"/".join(empty))
-            changed=[k for k in FIELDS if row.get(k)!=source_map[base][k]]
+            changed=[k for k in compare if re.sub(r"\s+|<br\s*/?>", "", row[k]) != re.sub(r"\s+|<br\s*/?>", "", source_map[base][k])]
             if changed:
                 review.append(group+" "+key+(" 拆镜" if base!=key else " 改动")+"待对照 "+"/".join(changed))
     expected=[]
@@ -100,6 +114,8 @@ def audit(source, plan, scene):
         if not count:
             errors.append("漏源镜 "+key)
             continue
+        if vertical and sequence(speeches[key]) != sequence(spoken(row["画面演变"])):
+            errors.append("源镜 "+key+" 拆分后对白原字、顺序或发声者不符")
         expected.extend([key] if count==1 else [key+chr(97+i) for i in range(count)])
         value=re.search(NUMBER,row["自然预估时长"])
         if value and Decimal(value[0])!=seconds[key]:

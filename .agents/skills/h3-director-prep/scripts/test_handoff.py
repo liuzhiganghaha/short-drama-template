@@ -67,3 +67,14 @@ class HandoffTest(unittest.TestCase):
         self.assertTrue(run(k="I2VA"))
         self.assertTrue(run(t="[Shot 1] A [Shot 2] At 00:02.000, B"))
         self.assertTrue(run(("Picture 2","../参考帧/01A_剧情尾帧.png","首帧")))
+
+
+class IntegratedActingTest(unittest.TestCase):
+    def test_vertical_split(self):
+        from test_director_cards import CARD
+        src = CARD.replace("4.5 秒","8 秒")
+        first = plan.replace("转头","她回头。<br>> 林秋：等等，",1)
+        valid = first.replace("转头","回身。<br>> 林秋（画外）：别走。",1)
+        self.assertFalse(audit(src,valid,"01")[0])
+        for bad in (first,valid.replace("林秋：","王红："),valid.replace("别走。","别走。别走。")):
+            self.assertTrue(any("对白" in x for x in audit(src,bad,"01")[0]))
