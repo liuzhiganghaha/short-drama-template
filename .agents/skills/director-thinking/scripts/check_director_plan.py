@@ -4,7 +4,7 @@
 按场次识别版本。v3 仅校验正式稿结构，无需知识库及核查稿。
 - **v2 scenes** (marked with `<!-- director-plan: v2 -->` or paired with `docs/场NN_导演思考与核查.md`):
   1. Loads ALL 4 ground-truth reference libraries (`29 M / 48 Moves / 80 Compositions / 17 Q`) with duplicate/missing/extra checks.
-  2. Parses ONLY exact 6-column director shot tables (header + separator verified, escaped `\|` supported) and stable beat IDs (`B01`, `B02`, ...).
+  2. Parses ONLY exact 6- to 9-column director shot tables (header + separator verified, escaped `\|` supported) and stable beat IDs (`B01`, `B02`, ...).
   3. Enforces cross-file **bidirectional set reconciliation** between `docs/场NN_导演思考与核查.md` (`采用` slot) and `docs/H3导演思考.md` (exact scene, beat, shot, and column) — catching both unimplemented promises and secret swaps/additions!
   4. Validates `淘汰` (rejected alternatives) strictly against dictionaries without mixing into adopted counts; requires a substantially different viable alternative on `T3` beats.
   5. Enforces per-`M` individual shot binding + visible effect (even on 1–3 shot scenes), adjacent cut-point pairs (`02→03` valid, `02→04` ERROR), structured static-exemption approval (immune to conditional sentences), episode-opening 0–3s hook (when marked), and non-empty concrete evidence (rejects bare checkboxes / placeholders).
@@ -321,19 +321,11 @@ def split_md_row(line: str) -> List[str]:
     return [p.replace(r"\|", "|").strip() for p in parts]
 
 
+SHOT_COLUMNS = "编号|自然预估时长|使用素材|第一帧画面|画面演变|景别|机位与角度|构图与焦点|光影|运镜|声音|表演与台词|人物站位与调度|情绪与表情|剪辑切点".split("|")
+
+
 def is_shot_table_header(cols: List[str]) -> bool:
-    """Recognize the canonical 6-column director shot table strictly by header labels."""
-    if len(cols) != 6:
-        return False
-    c0, c1, c2, c3, c4, c5 = cols
-    return (
-        bool(re.search(r"编号|拍号|镜号", c0))
-        and bool(re.search(r"画面", c1))
-        and bool(re.search(r"机位|构图|景别|焦段", c2))
-        and bool(re.search(r"运镜", c3))
-        and bool(re.search(r"音效|声场|声音", c4))
-        and bool(re.search(r"演员|表演|台词", c5))
-    )
+    return [c.strip("*` ") for c in cols] == SHOT_COLUMNS
 
 
 def is_md_separator_row(cols: List[str], expected_cols: int = 6) -> bool:
@@ -374,7 +366,7 @@ def split_scenes(md_text: str) -> Tuple[List[Tuple[str, str, str]], List[str]]:
 def parse_scene_beats_and_shots(
     scene_body: str, snum: str, is_v2: bool
 ) -> Tuple[List[Dict], List[Dict], List[str]]:
-    """Parse beats and ONLY canonical 6-column shot tables (ignoring code blocks and non-shot tables)."""
+    """Parse beats and ONLY canonical 6- to 9-column shot tables (ignoring code blocks and non-shot tables)."""
     beats: List[Dict] = []
     shots: List[Dict] = []
     errors: List[str] = []
@@ -431,39 +423,50 @@ def parse_scene_beats_and_shots(
         if s.startswith("|"):
             cols = split_md_row(s)
             if not in_shot_table:
+                if cols and cols[0] in {"编号","拍号","镜号"} and any("画面" in c for c in cols) and not is_shot_table_header(cols):
+                    errors.append(f"[场{snum}] 第 {i+1} 行请使用正式十五列表头 " + "|".join(SHOT_COLUMNS))
                 if is_shot_table_header(cols) and i + 1 < len(lines):
                     sep_cols = split_md_row(lines[i + 1].strip())
-                    if lines[i + 1].strip().startswith("|") and is_md_separator_row(sep_cols, 6):
+                    if lines[i + 1].strip().startswith("|") and is_md_separator_row(sep_cols, len(cols)):
+                        width = len(cols)
                         in_shot_table = True
                         i += 2
                         continue
                 i += 1
                 continue
             else:
-                # Inside verified 6-column formal shot table
-                if is_md_separator_row(cols, 6):
+                # Inside verified 6- to 9-column formal shot table
+                if is_md_separator_row(cols, width):
                     i += 1
                     continue
-                if len(cols) != 6:
+                if len(cols) != width:
                     errors.append(
-                        f"[场{snum}] 正式六列表第 {i + 1} 行列数异常（实际 {len(cols)} 列，应为 6 列；单元格内竖线请写作 `\\|`）：`{s[:60]}`。"
+                        f"[场{snum}] 正式镜头表第 {i + 1} 行列数异常（实际 {len(cols)} 列，应为 {width} 列；单元格内竖线请写作 `\\|`）：`{s[:60]}`。"
                     )
                     i += 1
                     continue
                 col0 = re.sub(r"[`*]", "", cols[0]).strip()
                 if not re.fullmatch(r"\d{1,3}", col0):
-                    errors.append(f"[场{snum}] 正式六列表第 {i + 1} 行编号非法（须纯数字如 `01`）：`{col0}`。")
+                    errors.append(f"[场{snum}] 正式镜头表第 {i + 1} 行编号非法（须纯数字如 `01`）：`{col0}`。")
                     i += 1
                     continue
+                for name, value in zip(SHOT_COLUMNS, cols):
+                    if not value.strip():
+                        errors.append(f"[场{snum}] 拍{col0} 缺少{name}。")
+                match = re.fullmatch(r"约?\s*([0-9]+(?:\.[0-9]+)?)\s*秒", cols[1])
+                duration = float(match[1]) if match else None
+                if not duration or duration <= 0:
+                    errors.append(f"[场{snum}] 拍{col0} 自然预估时长须为正数秒。")
                 sh = {
-                    "num_raw": col0,
-                    "num": int(col0),
+                    "num_raw": col0, "num": int(col0),
                     "beat_id": cur_beat["id"] if cur_beat else "",
-                    "visual": cols[1],
-                    "camera_comp": cols[2],
-                    "movement": cols[3],
-                    "sound": cols[4],
-                    "acting": cols[5],
+                    "duration_seconds": duration, "materials": cols[2],
+                    "visual": cols[3], "evolution": cols[4],
+                    "shot_size": cols[5], "camera_angle": cols[6],
+                    "composition_focus": cols[7], "lighting": cols[8],
+                    "camera_comp": "。".join(cols[5:9]),
+                    "movement": cols[9], "sound": cols[10], "acting": cols[11],
+                    "blocking": cols[12], "emotion": cols[13], "cut": cols[14],
                     "line": i + 1,
                 }
                 shots.append(sh)
@@ -535,6 +538,15 @@ def extract_move_citations(cell_text: str) -> List[Tuple[str, str]]:
                     label = bm.group(1).strip()
         results.append((code, label))
     return results
+
+
+def shot_size_only_stop(movement: str, composition: str) -> bool:
+    """仅提示明显用景别代替移动终点的写法，实际遮挡由导演复核。"""
+    if not re.search(r"跟拍|跟随|随.+前行|跟进|推近|推进|拉远|横移|绕行|环绕|移到", movement):
+        return False
+    if not re.search(r"(?:停在|停于|收至|落在|收成|跟到|推到|拉到)(?:[单双两三四五多\d]人)?(?:大特写|特写|近景|中近景|中景|中全景|大全景|全景|远景)[。！ ]*$", movement):
+        return False
+    return not re.search(r"终点|落位|切出时|停机处|移至|移到|跟至|停在.{1,20}[，。]|[左右前后]侧|肩线", composition + " " + movement.rstrip("。！ "))
 
 
 def is_empty_shell_movement(cell_text: str) -> bool:
@@ -946,22 +958,22 @@ def validate_v2_audit_file(
             missing_m_in_formal = sorted(a_moves - f_moves)
             if missing_c_in_formal:
                 errors.append(
-                    f"{ctx} `采用` 槽声明 `拍{sn:02d}` 采用构图 {', '.join(missing_c_in_formal)}，但正式六列表 `拍{sn:02d}` 机位构图列未落实（嘴上选招表里漏落）。"
+                    f"{ctx} `采用` 槽声明 `拍{sn:02d}` 采用构图 {', '.join(missing_c_in_formal)}，但正式镜头表 `拍{sn:02d}` 机位构图列未落实（嘴上选招表里漏落）。"
                 )
             if missing_m_in_formal:
                 errors.append(
-                    f"{ctx} `采用` 槽声明 `拍{sn:02d}` 采用运镜 {', '.join(missing_m_in_formal)}，但正式六列表 `拍{sn:02d}` 运镜列未落实（嘴上选招表里漏落）。"
+                    f"{ctx} `采用` 槽声明 `拍{sn:02d}` 采用运镜 {', '.join(missing_m_in_formal)}，但正式镜头表 `拍{sn:02d}` 运镜列未落实（嘴上选招表里漏落）。"
                 )
             # Reverse: formal shot explicit code -> must be accounted for in audit `采用` slot
             sneaked_c = sorted(f_comps - a_comps)
             sneaked_m = sorted(f_moves - a_moves)
             if sneaked_c:
                 errors.append(
-                    f"{ctx} 正式六列表 `拍{sn:02d}` 出现了核查稿 `采用` 槽未登记的构图编号 {', '.join(sneaked_c)}（防正式稿私自换招/增招脱账）。"
+                    f"{ctx} 正式镜头表 `拍{sn:02d}` 出现了核查稿 `采用` 槽未登记的构图编号 {', '.join(sneaked_c)}（防正式稿私自换招/增招脱账）。"
                 )
             if sneaked_m:
                 errors.append(
-                    f"{ctx} 正式六列表 `拍{sn:02d}` 出现了核查稿 `采用` 槽未登记的运镜编号 {', '.join(sneaked_m)}（防正式稿私自换招/增招脱账）。"
+                    f"{ctx} 正式镜头表 `拍{sn:02d}` 出现了核查稿 `采用` 槽未登记的运镜编号 {', '.join(sneaked_m)}（防正式稿私自换招/增招脱账）。"
                 )
 
         # Rejected / alternative slot (`淘汰`) — validate dictionary ONLY, NEVER count as adopted!
@@ -1109,12 +1121,25 @@ def validate_plan(
         if not is_v3 and not has_pacing_curve:
             errors.append(f"[场{snum}] 缺少整场「节奏曲线/节奏弧线」声明，请明确本场起承转合的快慢起伏。")
 
-        # 3. Parse formal beats & canonical 6-column shot tables
+        # 3. Parse formal beats & canonical 6- to 9-column shot tables
         beats, shots, table_errors = parse_scene_beats_and_shots(sbody, snum, is_v2 and not is_v3)
         errors.extend(table_errors)
+        for sh in shots:
+            if shot_size_only_stop(sh["movement"], sh["camera_comp"]):
+                warnings.append(f"[场{snum} 拍{sh['num']:02d}] 运镜终点疑似只写景别。请核对终点相对地标或人物的位置、朝向及关键动作可见性。")
 
         if is_v3:
             for shot in shots:
+                # 只拦截明确的跨帧叙述和引用省略。内容完整性仍需逐镜审看。
+                frame = shot["visual"].strip()
+                if shot["evolution"] is not None and re.search(
+                    r"^(?:同上|同前镜|沿用上镜|接上镜|接前镜)|"
+                    r"(?:随后|紧接着|接着又|镜头逐渐|镜头缓缓)|"
+                    r"(?:走到|跑到|来到)[^，。；]{1,12}(?:面前|身边|跟前)(?:[，。；]|$)",
+                    re.sub(r"「[^」]*」|“[^”]*”", "", frame),
+                ):
+                    errors.append(f"[场{snum}] 拍{shot['num_raw']} 第一帧画面含跨帧过程或引用省略，请写成可独立出图的切入瞬间，后续动作移至画面演变。")
+
                 if shot["num_raw"] != f"{shot['num']:02d}":
                     errors.append(f"[场{snum}] 拍号请使用 01、02 … 格式。")
                 for field, label in zip(("visual", "camera_comp", "movement", "sound", "acting"),
@@ -1138,7 +1163,7 @@ def validate_plan(
                 )
 
         if not shots:
-            errors.append(f"[场{snum}] 未解析到标准六列表镜头行（编号 `01..N`）。")
+            errors.append(f"[场{snum}] 未解析到标准镜头表行（编号 `01..N`）。")
             continue
 
         # Duplicate & continuous shot numbering check
@@ -1309,6 +1334,76 @@ def validate_plan(
     return errors, warnings, scene_creative_moves
 
 
+def check_execution(text: str, ref_dir: Path, scene=None, check_story=False):
+    """验证本次交付记录及其引用，旧稿默认不启用。"""
+    issues = []
+    header = re.search(r"\A\s*# [^\n]+\s+## 本次导演执行记录\s*\n(.*?)(?=^## |\Z)", text, re.M | re.S)
+    if not header:
+        return ["一级标题后缺少本次导演执行记录"]
+    report = header[1].strip()
+    rows = [line.strip() for line in report.splitlines() if line.strip()]
+    complete = "模式：完整创作" in rows
+    if not complete and "模式：局部调整" not in rows:
+        issues.append("未标明创作模式")
+    scopes = set(re.findall(r"场(\d+)", next((r for r in rows if r.startswith("范围：")), "")))
+    scenes = {n: body for n, _, body in split_scenes(text)[0]}
+    if not scopes or scopes - scenes.keys():
+        issues.append("范围未对应正式场次")
+    if scene and f"{int(re.sub('[^0-9]', '', scene)):02d}" not in scopes:
+        issues.append("记录未覆盖指定场次")
+    active = set()
+    for i in range(1, 9):
+        found = [r.split("｜", 2) for r in rows if r.startswith(f"{i:02} ")]
+        if len(found) != 1 or len(found[0]) != 3 or not found[0][2].strip():
+            issues.append(f"模块{i:02} 缺项、重复或缺少结果")
+            continue
+        state = found[0][1]
+        if state == "已执行":
+            active.add(i)
+        elif complete or i == 8 or state != "未涉及":
+            issues.append(f"模块{i:02} 未完成")
+    if not active - {8} and not complete:
+        issues.append("局部调整缺少实际参与的专业模块")
+    for n in scopes & scenes.keys():
+        shots = {int(x) for x in re.findall(r"^\s*\|\s*(\d+)\s*\|", scenes[n], re.M)}
+        required = (["二度创作", "增镜取舍"] if 4 in active else [])
+        if check_story and 4 in active:
+            required.append("剧情补充")
+            states = set()
+            for row in rows:
+                if not row.startswith(f"剧情补充｜场{n}拍"):
+                    continue
+                fields = row.split("｜", 3)
+                if len(fields) != 4 or fields[2] not in {"新增", "沿用", "未新增"} or not fields[3].strip():
+                    issues.append(f"场{n} 剧情补充缺少有效类别或具体说明")
+                else:
+                    states.add(fields[2])
+            if len(states & {"新增", "未新增"}) != 1:
+                issues.append(f"场{n} 需明确本次新增内容或未新增的理由，两者不可同时出现")
+        if active & {4, 5}:
+            required.append("手法参考")
+        for name in required:
+            entries = [r.split("｜") for r in rows if r.startswith(name + "｜场" + n)
+                       and re.match(r"场" + n + r"(?:拍\d+)?$", r.split("｜")[1])]
+            if not entries:
+                issues.append(f"场{n} 缺少{name}")
+            for entry in entries:
+                if len(entry) < (4 if name == "手法参考" else 3) or not entry[-1].strip():
+                    issues.append(f"场{n} {name}缺少说明")
+                    continue
+                if name != "增镜取舍":
+                    shot = re.search(r"拍(\d+)$", entry[1])
+                    if not shot or int(shot[1]) not in shots:
+                        issues.append(f"场{n} {name}未对应正式拍号")
+                if name == "手法参考" and entry[2] not in {f.name for f in ref_dir.glob("*.md")}:
+                    issues.append(f"场{n} 未找到手法参考文件")
+    if not any(re.fullmatch(r"主控二次验收｜通过｜\S.*", row) for row in rows):
+        issues.append("缺少主控二次验收结论")
+    if re.search(r"<[^>]+>", report):
+        issues.append("执行记录仍有模板占位符")
+    return issues
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Validate docs/H3导演思考.md and docs/场NN_导演思考与核查.md against all 4 reference libraries."
@@ -1332,6 +1427,8 @@ def main() -> int:
         action="store_true",
         help="Skip legacy v1 docs/tmp/ draft check (blocked on explicit v2 scenes)",
     )
+    parser.add_argument("--check-execution", action="store_true", help="核对导演执行记录与正式拍号")
+    parser.add_argument("--check-story", action="store_true", help="同时核对逐场剧情补充、取舍与拍号")
     args = parser.parse_args()
 
     if not args.plan_md.exists():
@@ -1348,6 +1445,8 @@ def main() -> int:
         skip_draft=args.no_draft,
     )
 
+    if args.check_execution or args.check_story:
+        errors.extend(check_execution(args.plan_md.read_text(encoding="utf-8"), ref_dir, args.scene, check_story=args.check_story))
     print(f"File: {args.plan_md}")
     if scene_moves:
         summary = " | ".join(

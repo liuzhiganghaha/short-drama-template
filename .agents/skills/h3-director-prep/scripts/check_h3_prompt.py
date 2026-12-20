@@ -358,7 +358,7 @@ def split_timeline_shots(timeline_text: str) -> List[Tuple[int, re.Match, int, i
 
 
 TAIL_KW_RE = re.compile(
-    r"站位尾镜|全景尾镜|全景站位|站位记录大全景|高位站位|高位(?:斜)?俯拍[^。；\n]{0,40}(?:站位|大全景)|硬切(?:至|到)(?:站位记录大全景|固定全景站位)|固定全景[^。；\n]{0,40}保持\s*3\s*秒|(?:定格末态|定格状态|全程静止)[^。；\n]{0,24}无(?:新|新增)?动作[^。；\n]{0,12}无台词|staging\s+tail|blocking\s+tail|wide\s+staging\s+shot|panoramic\s+staging",
+    r"spatial blocking reference|站位尾镜|全景尾镜|全景站位|站位记录大全景|高位站位|高位(?:斜)?俯拍[^。；\n]{0,40}(?:站位|大全景)|硬切(?:至|到)(?:站位记录大全景|固定全景站位)|固定全景[^。；\n]{0,40}保持\s*3\s*秒|(?:定格末态|定格状态|全程静止)[^。；\n]{0,24}无(?:新|新增)?动作[^。；\n]{0,12}无台词|staging\s+tail|blocking\s+tail|wide\s+staging\s+shot|panoramic\s+staging",
     flags=re.IGNORECASE,
 )
 
@@ -623,6 +623,20 @@ def check_card_timing(scope: str, drama_end: float) -> List[str]:
     return warnings
 
 
+def dialogue_pace(context: str) -> float:
+    """按本句演法选估时档。画外对白不一定是旁白。"""
+    ctx = re.sub(r"\bat\s+(?:slow|fast)\s+speed\b|(?:镜头|摄影机|运镜|机位)(?:偏慢|慢速|放慢|极慢|偏快|快速)", "", context, flags=re.I)
+    if re.search(r"偏慢|慢速|慢说|放慢|极慢|字字落稳|一字一顿|\b(?:slow|slowly|deliberate)\b", ctx, re.I):
+        return 2.8
+    if re.search(r"平速|常速|正常语速|\bnormal pace\b", ctx, re.I):
+        return 3.5
+    if re.search(r"爆发短句|短促抢答|急速抢答|短促快喊", ctx):
+        return 5.0
+    if re.search(r"偏快|语速快|急促|连珠|旁白|内心独白|(?<![a-z])(?:OS|VO)(?![a-z])|\b(?:brisk|fast|hurried|narrator|narration|inner monologue)\b", ctx, re.I):
+        return 4.5
+    return 3.5
+
+
 def check_shot_pacing_and_action_budget(
     timeline_text: str, duration: Optional[int]
 ) -> List[str]:
@@ -653,8 +667,6 @@ def check_shot_pacing_and_action_budget(
         ("饮食动作", re.compile(r"喝了?一[小大]?口|喝一口|低头喝|呷了一口|吃了一口")),
     ]
 
-    slow_pace_re = re.compile(r"偏慢|慢速|放慢|极慢|字字落稳|一字一顿|\bslow\b|\bdeliberate\b", flags=re.IGNORECASE)
-    fast_pace_re = re.compile(r"偏快|语速快|急促|连珠|\bbrisk\b|\bfast\b|\bhurried\b", flags=re.IGNORECASE)
     wide_shot_re = re.compile(r"大全景|(?<!中)全景|24\s*(?:毫米|mm)|28\s*(?:毫米|mm)", flags=re.IGNORECASE)
 
     has_tail_shot = False
@@ -682,7 +694,8 @@ def check_shot_pacing_and_action_budget(
         en_words = 0
         dialogue_est = 0.0
         prev_sid: Optional[str] = None
-        last_pace = 3.5
+        previous_end = 0
+        speech_sec = 0.0
         for dm in d_matches:
             cleaned = re.sub(r"^\[[^\]]+\]\s*", "", dm.group(1).strip())
             b_cjk = len(re.findall(r"[\u4e00-\u9fff]", cleaned))
@@ -692,16 +705,12 @@ def check_shot_pacing_and_action_budget(
             en_words += b_en
             if b_units == 0:
                 continue
-            local_ctx = strip_dialogue_tags(shot_raw[max(0, dm.start() - 160) : dm.start()])
-            # Remove camera-speed phrases ("at slow speed") so camera motion doesn't misclassify vocal pace
-            local_vocal_ctx = re.sub(r"\bat\s+(?:slow|fast)\s+speed\b", "", local_ctx, flags=re.IGNORECASE)
-            if fast_pace_re.search(local_vocal_ctx):
-                b_pace = 4.5
-            elif slow_pace_re.search(local_vocal_ctx):
-                b_pace = 2.8
-            else:
-                b_pace = 3.5
-            last_pace = b_pace
+            # 仅看本句引导语，隔离上一句演法和台词里的语速词。
+            lead = shot_raw[previous_end:dm.start()]
+            previous_end = dm.end()
+            local_ctx = re.split(r"[。！？；\n]", lead.rstrip())[-1]
+            b_pace = dialogue_pace(local_ctx)
+            speech_sec += b_units / b_pace
             sid_hits = re.findall(r"\((S\d+(?:\s*,\s*S\d+)*)\)", local_ctx)
             cur_sid = sid_hits[-1] if sid_hits else None
             # Consecutive split <d> blocks from the same speaker pay turn overhead once + 0.25s internal breath
@@ -710,7 +719,16 @@ def check_shot_pacing_and_action_budget(
             prev_sid = cur_sid
         effective_units = cjk_chars + en_words
         total_dialogue_chars += effective_units
-        pace = last_pace
+        pace = effective_units / speech_sec if speech_sec else 0.0
+        # 只扣已估的换气与起收时间，不假设动作一定与对白串行。
+        available = shot_sec - (dialogue_est - speech_sec)
+        if effective_units and available <= 1e-9:
+            warnings.append(f"[Shot {shot_num}] 扣除估算气口后无可用发声时间，请复核切点与换话。")
+        elif effective_units and effective_units >= 6.5 * available - 1e-9:
+            warnings.append(
+                f"[Shot {shot_num}] 快读复核：扣除估算气口后约需 {effective_units / available:.1f} 字/秒，"
+                f"按原档约缺 {dialogue_est - shot_sec:.1f} 秒。请核对实际读句和可用时段，勿自动提速。"
+            )
         shot_prose = strip_dialogue_tags(shot_raw)
         drama_shot_metrics.append((shot_num, shot_sec, effective_units, dialogue_est))
 
@@ -790,7 +808,7 @@ def check_shot_pacing_and_action_budget(
         if total_est > shot_sec * 1.05 and (len(hit_cats) >= 2 or effective_units >= 12 or action_steps >= 4):
             parts = []
             if effective_units > 0:
-                parts.append(f"台词 {effective_units} 字（{len(d_blocks)} 句，按约 {pace:.1f} 字/秒估 {dialogue_est:.1f}s）")
+                parts.append(f"台词 {effective_units} 字（{len(d_blocks)} 句，综合约 {pace:.1f} 字/秒估 {dialogue_est:.1f}s）")
             if action_steps > 0:
                 parts.append(f"串行物理动作约 {action_steps} 步（{' / '.join(hit_cats)}，保守估 {action_est:.1f}s）")
             warnings.append(
@@ -798,7 +816,7 @@ def check_shot_pacing_and_action_budget(
             )
         elif effective_units > 0 and dialogue_est > shot_sec * 0.85:
             warnings.append(
-                f"[Shot {shot_num}] 台词节奏偏紧：本镜约 {shot_sec:.1f}s 内含 {effective_units} 字台词（按约 {pace:.1f} 字/秒含气口约占 {dialogue_est:.1f}s），余韵与呼吸时间可能不足，请核对语速或留白。"
+                f"[Shot {shot_num}] 台词节奏偏紧：本镜约 {shot_sec:.1f}s 内含 {effective_units} 字台词（综合约 {pace:.1f} 字/秒含气口约占 {dialogue_est:.1f}s），余韵与呼吸时间可能不足，请核对语速或留白。"
             )
 
     # Group-level anti-panoramic-dialogue-spillover guards
@@ -971,6 +989,96 @@ def dialogue_turns(shot: str):
         owner = speaker[-1] if speaker else None
         words = re.sub(r"^\s*\[[^\]]+\]\s*", "", block[1]).strip()
         yield prefix, owner, words
+
+
+def voice_declarations(definitions):
+    """从独立声明读取音色，主体和说话人编号不必相同。"""
+    return re.findall(
+        r"(?m)^[ \t]*<Audio (\d+)>[ \t]*是[ \t]*([^<()\n]*?)"
+        r"[ \t]*(?:<Subject (\d+)>[ \t]*)?\((S\d+)\)", definitions
+    )
+
+
+def check_voice_files(prompt, header, sections, plan, group, previous=None):
+    errors, warnings = [], []
+    defs = sections.get("subject_definitions", "")
+    declarations = voice_declarations(defs)
+    # 英文固定音色句不插角色名，通过主体的参考图路径独立确认身份。
+    roles = dict(re.findall(r"(?m)^\|[ \t]*Picture (\d+)[ \t]*\|[ \t]*`[^`\n]*/人物/([^/]+)/", header))
+    for audio, subject, sid in re.findall(
+            r"(?m)^<Audio (\d+)> is the voice-timbre reference for <Subject (\d+)> \((S\d+)\)\.", defs):
+        image = re.search(rf"(?m)^<Subject {subject}>[^\n]*?<Picture (\d+)>", defs)
+        declarations.append((audio, roles.get(image[1], "") if image else "", subject, sid))
+    uploads = {n: (prompt.parent / path).resolve() for n, path in re.findall(
+        r"(?m)^\|[ \t]*Audio (\d+)[ \t]*\|[ \t]*`([^`\n]+)`", header)}
+    expected = {}
+    scope = ""
+    if plan and group and plan.is_file():
+        scope = extract_group_block(plan.read_text(encoding="utf-8"), group)[0]
+        assets = {}
+        for line in scope.splitlines():
+            row = line.strip().removeprefix("- ").strip()
+            if not row.startswith("音色核对｜"):
+                continue
+            fields = [x.strip() for x in row.split("｜")]
+            if (len(fields) != 5 or not fields[1] or not re.fullmatch(r"S\d+", fields[2])
+                    or not re.fullmatch(r"A\d+", fields[3]) or not fields[4].strip("`")):
+                errors.append(f"音色核对行格式错误：{line}")
+                continue
+            _, name, sid, asset, path = fields
+            target = (plan.parent / path.strip("`")).resolve()
+            if sid in expected or (asset in assets and assets[asset] != target):
+                errors.append(f"音色核对中 {sid} 重复或 {asset} 文件冲突。")
+            expected[sid] = (name, target)
+            assets[asset] = target
+    seen, owners, mapping = {}, {}, {}
+    for audio, name, subject, sid in declarations:
+        actual = uploads.get(audio)
+        if sid in seen and seen[sid] != (audio, name, subject):
+            errors.append(f"{sid} 存在冲突的音色身份声明。")
+        seen[sid] = (audio, name, subject)
+        if actual and actual in owners and owners[actual] != sid:
+            warnings.append(f"{owners[actual]} 与 {sid} 共用 {actual.name}，请确认是否有意。")
+        owners[actual] = sid
+        if name:
+            mapping[name] = (sid, audio)
+        if sid in expected:
+            role, target = expected[sid]
+            if name != role or actual != target:
+                errors.append(f"{sid} 应为{role}，音色文件应为 {target}，当前声明「{name}」对应 Audio {audio}（{actual}）。")
+        elif expected:
+            errors.append(f"{sid} 的 Audio {audio} 未列入本组音色核对。")
+    for sid in expected.keys() - seen.keys():
+        errors.append(f"{sid} 缺少带角色名的独立音色声明。")
+    if expected:
+        for sn, _, start, end in split_timeline_shots(sections.get("detailed_description", "")):
+            shot = sections["detailed_description"][start:end]
+            for prefix, owner, words in dialogue_turns(shot):
+                if not owner and re.search(r"<Audio \d+>\s*(?:的)?音色|voice timbre referenced from", prefix, re.I):
+                    errors.append(f"[Shot {sn}]「{words[:16]}」借音色却未注明说话人。")
+                if not owner or owner[1] not in expected:
+                    continue
+                sid = owner[1]
+                refs = re.findall(r"<Audio (\d+)>", prefix[owner.end():])
+                if sid in seen and refs != [seen[sid][0]]:
+                    errors.append(f"[Shot {sn}] {sid}「{words[:16]}」须就近唯一绑定 Audio {seen[sid][0]}。")
+    elif declarations and plan and group:
+        warnings.append("本组缺少音色核对行，未能独立验证角色与音频路径。")
+    if previous:
+        if not previous.is_file():
+            errors.append(f"前组提示词不存在：{previous}")
+        else:
+            prior, _, prior_header, *_ = extract_prompt_body(previous.read_text(encoding="utf-8"))
+            old_defs = split_sections(prior, REF2VA_SECTIONS)[0].get("subject_definitions", "")
+            old = {n: (s, a) for a, n, _, s in voice_declarations(old_defs) if n}
+            # 旧稿可能没有角色名。对同一批真实音频文件仍可检查顺序。
+            prior_files = {(previous.parent / path).resolve(): n for n, path in re.findall(
+                r"(?m)^\|[ \t]*Audio (\d+)[ \t]*\|[ \t]*`([^`\n]+)`", prior_header)}
+            files = {path: n for n, path in uploads.items()}
+            if ((old.keys() == mapping.keys() and old != mapping) or
+                    (files.keys() == prior_files.keys() and files != prior_files)):
+                warnings.append("相邻组发声阵容相同但 Speaker 或 Audio 编号改变，请核对上传顺序。")
+    return errors, warnings
 
 
 def check_turn_bindings(timeline: str, sections: Dict[str, str]) -> Tuple[List[str], List[str]]:
@@ -1997,6 +2105,183 @@ def check_tail_cycle(primary, raw, sketches, mode, sections):
     return errors
 
 
+def check_fixed_templates(sections, duration, scope, story, pano, sketches):
+    """仅校验 Ref2VA 协议文字与可确定的占位值，画面内容仍逐镜核对。"""
+    errors = []
+    defs = sections.get("subject_definitions", "")
+    retention = sections.get("retention_analysis", "")
+    detail = sections.get("detailed_description", "")
+    summary = sections.get("summary", "").strip()
+    shots = split_timeline_shots(detail)
+    tail = detail[shots[-1][2]:].strip() if shots else ""
+    declared = re.search(r"出向挂\s*3\s*秒(?:站位)?尾镜", scope)
+    detected = is_staging_tail_shot(tail, True, duration, len(shots))
+    prose = re.sub(r'<[^>]+>|\[.*?\]|".*?"', "", summary)
+    if ((re.search(r"[a-zA-Z]{3,}", prose) and not re.search(r"[一-龥]", prose))
+            or "spatial blocking reference" in tail or "supplies only composition" in defs
+            or "previous high-angle blocking" in defs):
+        from render_fixed import check_fixed
+        return check_fixed(sections, duration, shots, declared or detected, story, pano, sketches)
+    if declared or detected or (len(shots) > 1 and "全员全身与地面清晰入画" in tail):
+        lines = tail.splitlines()
+        opening = re.fullmatch(
+            r"\[Shot (\d+)\] At 00:(\d{2})\.000, 干脆硬切到站位记录大全景（严格沿用 "
+            r"(<(?:Picture|Subject) [1-9]\d*>) 的空间格局与陈设）。自[^。，\n]+高约 "
+            r"(\d+(?:\.\d+)?) 米朝[^。，\n]+固定高位斜俯拍，俯角约 (\d+(?:\.\d+)?)°，"
+            r"24 毫米，约 84° 视场角，F5\.6，全员全身与地面清晰入画。",
+            lines[0] if lines else "")
+        if not opening:
+            errors.append("模板 1 固定开头不符。请按模板保留括号、标点、摄影参数并独立成行。")
+        elif (int(opening[1]) != len(shots) or len(shots) < 2 or opening[3] not in defs
+              or not 2.5 <= float(opening[4]) <= 4 or not 20 <= float(opening[5]) <= 35
+              or duration != int(opening[2]) + 3):
+            errors.append("模板 1 镜号、起始时间、底图标签、高度或俯角有误。")
+        ending = re.search(
+            r"所有台词已在 00:(\d{2}(?:\.\d{1,3})?) 前说完，本镜全程没有任何人声，所有人物闭嘴，嘴唇不动。"
+            r"(\d+)\.0 至 (\d+)\.0 秒，画面、人物与道具全程静止，无新增动作，无台词。\Z", tail)
+        if not ending:
+            errors.append("模板 1 固定结尾缺失或改写，请保留闭唇、静止及无人声原句。")
+        elif (int(ending[3]) != duration or int(ending[2]) + 3 != duration
+              or float(ending[1]) > int(ending[2]) - (1.5 if "<d>" in detail else 0.5)):
+            errors.append("模板 1 尾镜须占最后 3 秒，停声时间需留足静默。")
+        rows = [line.strip() for line in lines[1:] if line.strip().startswith("<Subject ")]
+        ids = [line.split(">")[0] for line in rows]
+        if len(ids) != len(set(ids)):
+            errors.append("模板 1 同一人物只能有一条站位行。")
+        for line in rows:
+            if not re.fullmatch(r"<Subject [1-9]\d*>位于[^。\n]+?，面朝[^。\n]+?，[^。\n]+。", line):
+                errors.append("模板 1 每人独立一行，按“<Subject N>位于…，面朝…，…。”填写。")
+                break
+        if not rows and re.search(r"<Subject \d+>", "\n".join(lines[1:])):
+            errors.append("模板 1 缺少独立人物行。")
+        for label, appearances in re.findall(r"(?m)^(<Subject \d+>)\s*\(appears in ([^)]+)\)", retention):
+            if f"[Shot {len(shots)}]" not in appearances:
+                continue
+            definition = next((x for x in defs.splitlines() if x.startswith(label)), "")
+            if re.search(r"女性|男性|\d+岁|女孩|男孩", definition) and not any(x.startswith(label) for x in rows):
+                errors.append(f"模板 1 缺少 {label} 的站位行。")
+
+    def match_line(field, pattern, label):
+        if len(re.findall("(?m)^" + pattern + "$", field)) != 1:
+            errors.append(f"{label} 固定句不符，请核对《分镜与交接模板》及上传编号。")
+
+    for name, _ in pano:
+        tag = re.escape(f"<{name}>")
+        match_line(defs, tag + r" 是上一段的高位站位参考图：.+，面朝.+。" + tag
+                   + r" 仅作为站位参考，绝对不进入视频：任何镜头、任何一帧都不出现 " + tag
+                   + r" 的画面、构图和机位，光影、色彩、色调和曝光都不借鉴，不沿用图中过重的反差和锐化，"
+                   r"一律以本片描述和场景参考为准，本片正戏没有高位俯拍和大全景，图中的.+都不出现。", "模板 2 站位声明")
+        match_line(retention, tag + r": weak_reference - 仅取站位关系，绝对不进入视频，不取画面、构图、机位、距离、陈设、光影、色彩和色调。", "模板 2 保留项")
+        if "自然的中等反差，无过度锐化" not in detail.partition("[Shot 1]")[0]:
+            errors.append("模板 2 风格开头缺少“自然的中等反差，无过度锐化”。")
+        if f"<{name}>" in summary or f"<{name}>" in detail:
+            errors.append("模板 2 站位图不能进入概述或画面正文。")
+
+    for name, _ in story:
+        tag = re.escape(f"<{name}>")
+        match_line(defs, tag + r" 是 \[Shot 1\] 在 00:00\.000 的首帧：.+，朝.+。.+；光从.+来。", "模板 2B 首帧声明")
+        match_line(defs, tag + r" 只提供构图和状态。人物的面部、皮肤、发丝和服装质感一律以 .+ 的人物参考图为准，不沿用 "
+                   + tag + r" 的模糊和压缩质感。", "模板 2B 质感隔离")
+        if not re.match(r"\[keyframe completion \+ reference generation(?: \+ audio reference)?\] "
+                        + f"{duration} seconds，{len(shots)} 个镜头，" + r"\[Shot 1\] 以 " + tag + r" 为首帧直接接着演。", summary):
+            errors.append("模板 2B 概述开头不符，请核对秒数、镜数、首帧编号和固定原句。")
+        match_line(retention, tag + r" \(\[Shot 1\] first frame\): fully_preserved - \[Shot 1\] 首帧的机位、景别、人物位置、.+、.+和光线照原样，随后按剧情继续动作与运镜。", "模板 2B 保留项")
+        if not shots or not re.match(r"\[Shot 1\] 从 " + tag + r" 开始，同一个朝.+的 .+ 机位与景别，首帧匹配后按已确认的.+直接接演，开场不重切。", detail[shots[0][2]:shots[0][3]]):
+            errors.append("模板 2B 第一镜固定开头不符。")
+    for name, _ in sketches:
+        match_line(retention, re.escape(f"<{name}>") + r": weak_reference - 仅取画幅内位置、人物占比、姿态、视线、道具接触、遮挡和机位透视。线稿绝不入画，不继承白底、线条或画风。", "白描保留项")
+    return errors
+
+
+def generation_mode(header, sections):
+    """六段式结构可以承载三种模式。混合任务仍是 Ref2VA。"""
+    stated = re.search(r"生成模式[：:]\s*(Ref2VA|FL2VA|I2VA)\b", header)
+    if stated:
+        return stated[1]
+    if sections.get("summary", "").strip().startswith("[keyframe completion]"):
+        return "FL2VA" if "<Picture 2>" in sections.get("subject_definitions", "") else "I2VA"
+    return "Ref2VA"
+
+
+def check_handoff(scope, kind, rows, duration, detail, group=None):
+    """只比较交接中确定的值，正文自由描述不作为上传指令。"""
+    errors = []
+    declared = re.findall(r"(?m)^[- *]*(?:生成模式[：:]\s*)?(Ref2VA|FL2VA|I2VA|L2VA|T2VA)\b", scope)
+    if any(m != kind for m in declared):
+        errors.append(f"上游模式 {declared} 与本组 {kind} 不一致。")
+    total = re.search(r"(?m)^#{2,5} .*?生成总秒数\s*(\d+)\s*秒", scope)
+    if total and int(total[1]) != duration:
+        errors.append(f"总时长与场稿 {total[1]} 秒不符。")
+    if "|源镜号|" in scope.replace(" ", "") and "组内正戏时间" in scope:
+        from check_handoff import timeline
+        try:
+            spans = timeline(scope)
+        except (KeyError, ValueError) as exc:
+            return errors + [f"场稿时间线错误：{exc}"]
+        shots = split_timeline_shots(detail)
+        starts = [0 if i==0 else parse_shot_timestamp(m) for i,(_,m,_,_) in enumerate(shots)]
+        expected = [float(start) for start,_,_ in spans]
+        if spans and re.search(r"出向挂\s*3\s*秒(?:站位)?尾镜", scope):
+            expected.append(float(spans[-1][1]))
+        if not spans or starts!=expected:
+            errors.append(f"场稿镜头起点应为 {expected} 秒，提示词为 {starts} 秒。核对正戏与辅助尾镜。")
+        if spans and duration is not None and float(spans[-1][1]) + 3*(len(expected)-len(spans)) != duration:
+            errors.append("最后一段正戏结束时间与生成总长不匹配。")
+    inbound = scope.split("出向", 1)[0]
+    frames = re.findall(r"`(?:\.\./)*参考帧/([^`/\n]+_(?:剧情尾帧白描|剧情尾帧|全景尾帧)\.png)`", inbound)
+    uploaded = [Path(path).name for _,path,_ in rows]
+    for filename in set(frames):
+        if filename not in uploaded:
+            errors.append(f"未使用本组指定的 {filename}，请核对来源组与版本。")
+        if group and filename.startswith(group+"_"):
+            errors.append(f"{group} 不可引用自身尚未生成的尾帧。")
+    if re.search(r"出向不挂(?:站位)?尾镜",scope) and TAIL_KW_RE.search(detail):
+        errors.append("本组明确不挂站位尾镜。")
+    if kind in ("I2VA","FL2VA"):
+        if re.search(r"出向挂\s*3\s*秒(?:站位)?尾镜|(?m:^- 音色核对｜)",scope):
+            errors.append("关键帧模式不能漏掉上游的独立音色或项目站位尾镜，请复核模式。")
+        for label,path,usage in rows:
+            if label=="Picture 2" and ("_剧情尾帧." in path or "首帧" in usage):
+                errors.append("上一段剧情帧必须在 Picture 1，Picture 2 是目标落幅。")
+            if label=="Picture 1" and "目标尾帧" in usage:
+                errors.append("首尾帧上传用途颠倒。")
+    return errors
+
+
+def check_keyframes(kind, sections, rows):
+    errors = []
+    two = kind == "FL2VA"
+    expected = ["Picture 1", "Picture 2"] if two else ["Picture 1"]
+    if [label for label, _, _ in rows] != expected:
+        errors.append(f"{kind} 上传表应按顺序仅含 {expected}。")
+    if any("_全景尾帧." in path or "_剧情尾帧白描." in path for _, path, _ in rows):
+        errors.append("站位图和白描只能用于弱参考。")
+    summary = sections.get("summary", "").strip()
+    defs = sections.get("subject_definitions", "")
+    ret = sections.get("retention_analysis", "")
+    detail = sections.get("detailed_description", "")
+    shots = split_timeline_shots(detail)
+    if not summary.startswith("[keyframe completion]"):
+        errors.append(f"{kind} 摘要必须以 [keyframe completion] 开头。")
+    if set(re.findall(r"<((?:Picture|Video|Audio) \d+)>", "\n".join(sections.values()))) != set(expected):
+        errors.append(f"{kind} 包含缺失或越界的素材标签。")
+    for i, label in enumerate(expected):
+        frame = "last" if i else "first"
+        role = "(final frame)" if i else "([Shot 1] first frame)"
+        tag = f"<{label}>"
+        if tag not in summary or not re.search(rf"^{tag} is the {frame} frame of the target video, showing \S", defs, re.M|re.I):
+            errors.append(f"{label} 缺少摘要引用或独立帧画面定义。")
+        entries = [x for x in ret.splitlines() if x.startswith(tag)]
+        if len(entries)!=1 or not entries[0].startswith(f"{tag} {role}: fully_preserved - "):
+            errors.append(f"{label} 缺少唯一的 {role} 完整保留项。")
+        anchor = "the shot ends on" if i else "the shot begins from"
+        if not shots or (anchor+" "+tag).lower() not in detail[slice(*shots[-1 if i else 0][2:])].lower():
+            errors.append(f"{kind} 对应镜头缺少 {anchor} {tag}。")
+    if two and TAIL_KW_RE.search(detail):
+        errors.append("FL2VA 目标尾帧不能被站位记录尾镜替代。")
+    return errors
+
+
 def check_upload_assets_and_multiview(
     prompt_md: Path,
     full_text: str,
@@ -2024,12 +2309,12 @@ def check_upload_assets_and_multiview(
     malformed_labels: List[str] = []
     if outside_text:
         for m in re.finditer(
-            r"(?m)^\|\s*([^|\n]+?)\s*\|\s*`([^`]+)`\s*\|\s*([^|\n]*)\|",
+            r"(?m)^\|\s*([^|\n]+?)\s*\|\s*`([^`]+)`\s*\|(?:[ \t]*([^|\n]*)\|)?",
             outside_text,
         ):
             raw_lbl = m.group(1).strip()
             rel_path = m.group(2).strip()
-            usage = m.group(3).strip()
+            usage = (m.group(3) or "").strip()
             if rel_path.startswith("<") or "..." in rel_path:
                 continue
             # Canonical exact u08.py row: bare `Picture N` / `Audio N` / `Video N`
@@ -2059,13 +2344,37 @@ def check_upload_assets_and_multiview(
     pano_uploads = [(lbl, rel) for lbl, rel, _ in upload_rows if "_全景尾帧." in rel]
     story_uploads = [(lbl, rel) for lbl, rel, _ in upload_rows if "_剧情尾帧." in rel]
     group_scope = ""
-    if input_path and input_path.exists():
+    if input_path and group and input_path.exists():
         group_scope, found_group, _ = extract_group_block(input_path.read_text(encoding="utf-8"), group)
         if group and not found_group:
             group_scope = ""
     need_story, need_pano, primary = parse_inbound_tail_switches(group_scope)
     sketches = [(lbl, rel) for lbl, rel, _ in upload_rows if "_剧情尾帧白描." in rel]
     errors.extend(check_tail_cycle(primary, story_uploads, sketches, mode, sections))
+    if mode == "Ref2VA":
+        kind = generation_mode(outside_text, sections)
+        if group and group_scope:
+            from upload_manifest import TITLE, check
+            if TITLE not in group_scope and "上传表版本：1" in input_path.read_text(encoding="utf-8"):
+                errors.append("本组缺少 Prep 完整上传表。")
+            errors.extend(check(group_scope,input_path,prompt_md,upload_rows))
+            errors.extend(check_handoff(group_scope, kind, upload_rows, duration,
+                                        sections.get("detailed_description", ""), group))
+        if kind in ("I2VA", "FL2VA"):
+            errors.extend(check_keyframes(kind, sections, upload_rows))
+            mode = kind
+        elif sections.get("summary", "").strip().startswith("[keyframe completion]"):
+            errors.append("Ref2VA 不能只声明单独的关键帧任务。")
+    if mode == "Ref2VA":
+        ordered = [lbl for lbl, _, _ in upload_rows if lbl.startswith("Picture ")]
+        if ordered != [f"Picture {i+1}" for i in range(len(ordered))]:
+            errors.append("图片上传表请按 Picture 编号递增，避免表格顺序与提交顺序不同。")
+        expected = [lbl for lbl, _ in story_uploads + sketches + pano_uploads]
+        if story_uploads and len(upload_rows)==1:
+            errors.append("剧情帧是唯一输入，按 I2VA 单图首帧规范出词，或补齐实际独立参考。")
+        if expected and (ordered[-len(expected):] != expected or len(story_uploads + sketches)>1 or len(pano_uploads)>1):
+            errors.append("尾帧顺序应为资产图、剧情尾帧或白描、全景尾帧，按需各一张。")
+        errors.extend(check_fixed_templates(sections, duration, group_scope, story_uploads, pano_uploads, sketches))
 
     if need_story is True and not story_uploads:
         expected_story = "<前组>_剧情尾帧.png"
@@ -2123,7 +2432,7 @@ def check_upload_assets_and_multiview(
                         f"剧情尾帧 `{pic_tag}`（`{Path(rel).name}`）作 `[Shot 1]` 首帧时，`retention_analysis` 中必须明确标为 `fully_preserved`。"
                     )
                 # Template 2B texture-isolation check (prevent cross-clip blur/compression degradation)
-                ret_joined = "\n".join(ret_lines)
+                ret_joined = "\n".join(ret_lines + [ln for ln in sections.get("subject_definitions","").splitlines() if pic_tag in ln])
                 has_tex_iso = bool(
                     re.search(
                         r"不沿用[^。\n]{0,24}(?:模糊|压缩|质感|噪点|画质)|不继承[^。\n]{0,24}(?:模糊|压缩|质感|噪点|画质)|(?:仅|只)提供构图|(?:do\s+not|not)\s+inherit[^.\n]{0,30}(?:blur|compression|texture|artifacts)",
@@ -2133,7 +2442,7 @@ def check_upload_assets_and_multiview(
                 )
                 if not has_tex_iso:
                     errors.append(
-                        f"Ref2VA 绑定剧情尾帧 `{pic_tag}`（模板 2B）必须在 `retention_analysis` 该条目中显式写明质感隔离句（如「只提供构图和状态……不沿用 {pic_tag} 的模糊和压缩质感」），防止跨段画质劣化。"
+                        f"Ref2VA 绑定剧情尾帧 `{pic_tag}`（模板 2B）必须在定义或保留项中显式写明质感隔离句（如「只提供构图和状态……不沿用 {pic_tag} 的模糊和压缩质感」），防止跨段画质劣化。"
                     )
             if pic_tag not in shot1_text:
                 warnings.append(
@@ -2450,6 +2759,26 @@ def check_upload_assets_and_multiview(
     return errors, warnings
 
 
+def check_no_music(sections):
+    errors = []
+    if sections.get("non_diegetic_music", "").strip() != "N/A":
+        errors.append("禁止背景音乐，non_diegetic_music 必须只填 N/A。")
+    markers = ("全程禁止任何背景音乐。", "No background music throughout.")
+    sound = sections.get("overall_soundscape", "").strip()
+    if not sound.startswith(markers):
+        errors.append("overall_soundscape 缺少固定开头「全程禁止任何背景音乐。」或英文等效模板。")
+    for name, value in sections.items():
+        if name == "non_diegetic_music":
+            continue
+        if name == "overall_soundscape" and sound.startswith(markers):
+            value = sound.split(markers[0] if sound.startswith(markers[0]) else markers[1], 1)[1]
+        value = re.sub(r"<d>.*?</d>", "", value, flags=re.S)
+        value = re.sub(r"(?:无|禁止|不加|不含|没有)(?:任何)?(?:背景音乐|配乐|音乐|BGM)|\bno (?:background )?music\b", "", value, flags=re.I)
+        if re.search(r"背景音[乐樂]|配乐|音[乐樂](?!厅|家|老师|教室|学院)|钢琴声|琴声|弦乐|伴奏|乐曲|旋律|歌曲响起|婚礼进行曲|\b(?:bgm|music|soundtrack|musical score|piano notes|orchestral score)\b", value, re.I):
+            errors.append(f"{name} 含疑似音乐指令，禁止背景音乐，请核对声源并移除配乐描述。")
+    return errors
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Validate a MiniMax H3 prompt Markdown file.")
     parser.add_argument("prompt_md", type=Path, help="Path to the generated H3 prompt Markdown file.")
@@ -2457,7 +2786,7 @@ def main() -> int:
         "--input",
         type=Path,
         default=None,
-        help="Optional path to docs/场NN_H3分组与接戏卡.md or docs/场NN_H3分镜与写作输入.md (standalone check works without it).",
+        help="场NN_H3最终导演思考.md 路径，兼容旧接戏卡和分镜输入。单文件校验可省略。",
     )
     parser.add_argument(
         "--group",
@@ -2465,6 +2794,7 @@ def main() -> int:
         default=None,
         help="Target group id inside the input file (e.g. 02A, 02C-0, 02G2).",
     )
+    parser.add_argument("--previous", type=Path, help="紧邻前组的正式提示词，用于核对音色编号。")
     parser.add_argument("--assets", type=Path, default=None, help="Path to docs/资产信息.md (auto-discovered if omitted).")
     parser.add_argument("--check-submit", action="store_true", help="已知面板超时按错误处理")
     parser.add_argument(
@@ -2502,12 +2832,13 @@ def main() -> int:
     else:
         required = REF2VA_SECTIONS if mode == "Ref2VA" else BASE_SECTIONS
         sections, found_order = split_sections(body, required)
-        errors.extend(check_section_structure(mode, required, sections, found_order))
+        errors.extend(check_section_structure(generation_mode(header_before, sections) if mode == "Ref2VA" else mode, required, sections, found_order))
         timeline = sections.get(
             "detailed_description" if mode == "Ref2VA" else "integrated_multimodal_description",
             body,
         )
 
+    errors.extend(check_no_music(sections))
     warnings.extend(check_base_keyframe_header(body, mode))
 
     summary_for_dur = sections.get("summary", "") if mode == "Ref2VA" else body[:400]
@@ -2571,6 +2902,11 @@ def main() -> int:
         compat_legacy=args.compat_legacy,
         duration=duration,
     )
+    if mode == "Ref2VA":
+        voice_errors, voice_warnings = check_voice_files(
+            args.prompt_md, header_before, sections, args.input, args.group, args.previous)
+        errors.extend(voice_errors)
+        warnings.extend(voice_warnings)
     errors.extend(up_errors)
     warnings.extend(up_warnings)
 
@@ -2581,6 +2917,8 @@ def main() -> int:
         else "None (未传 --input，仅校验当前提示词文件)"
     )
     print(f"File: {args.prompt_md}")
+    if mode == "Ref2VA":
+        mode = generation_mode(header_before, sections)
     print(
         f"Mode: {mode or 'Unknown'} | Workflow: {args.workflow} | CopyBlock: {'Yes' if used_fence else 'FullText'} | Duration: {dur_str}"
     )

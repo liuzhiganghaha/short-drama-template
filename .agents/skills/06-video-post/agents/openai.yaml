@@ -1,0 +1,4 @@
+interface:
+  display_name: "视频后期与韩剧调色"
+  short_description: "为短剧成片制作韩剧四季调色、局部柔光、色彩匹配及动作特效预览"
+  default_prompt: "使用 $06-video-post 查看视频，先给我几个适合的后期方案，等我选择后再处理。"

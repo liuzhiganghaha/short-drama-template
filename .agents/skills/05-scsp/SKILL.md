@@ -258,6 +258,8 @@ macOS 上，若 seetacloud.com 子域解析到公网 IPv4，但系统到该地�
 
 ## 结果
 
+需要核片、排查穿帮或返修时，按[成片连续性排查](references/成片连续性排查.md)检查组内和跨视频接点。下载成功只确认文件到达。
+
 - 每次提交、拿到结果地址、下载完成，都追加一行到结果目录下 `u08_tasks.jsonl`（含 mode=comfy-direct、workflow_json、endpoint、prompt_id、5 个选项含实际种子、结果 URL、本地文件）。结果 URL 拿到就先记下再下载。
 - 版本号：账本里同名任务已记的最大 `version` 与提交次数（按 prompt_id 去重，失败、取消的也算）取大者，加 1 就是这次的 `-vN`，记进账本的 `version`、`title`。
 - 面板补写：直连 ComfyUI 的任务在面板里只有素材和输出。结果出来后脚本 `PATCH /api/tasks/<prompt_id>`，标题写成 `<集号> <md文件名>-vN`（如 `第17集 A组_镜头1-3_隔桌施压-v5`），并补上提示词、5 个选项、时长、步数、加速 LoRA、素材名，面板详情页才能看到。补写失败只提示，不影响下载。

@@ -89,5 +89,23 @@ class DialogueTests(unittest.TestCase):
         self.assertTrue(checker.check_turn_bindings(cue.replace("Audio 2", "Audio 1"), self.definitions)[0])
 
 
+class VoiceFileTests(unittest.TestCase):
+    def test_voice_swap(self):
+        with tempfile.TemporaryDirectory() as d:
+            folder = Path(d)
+            plan = folder / "场01_H3最终导演思考.md"
+            plan.write_text("### 生成组 01A｜两人对白\n"
+                            "- 音色核对｜林青｜S1｜A01｜`甲.mp3`\n"
+                            "- 音色核对｜沈舟｜S2｜A02｜`乙.mp3`\n", encoding="utf8")
+            header = "| Audio 1 | `乙.mp3` |\n| Audio 2 | `甲.mp3` |"
+            def errors(head=header, scene=DialogueTests.scene, defs=DialogueTests.definitions):
+                return checker.check_voice_files(folder/"01A.md", head,
+                    dict(defs, detailed_description=scene), plan, "01A")[0]
+            self.assertFalse(errors())
+            self.assertTrue(errors(header.replace("乙", "丙").replace("甲", "乙").replace("丙", "甲")))
+            self.assertTrue(errors(scene=DialogueTests.scene.replace("用 <Audio 2> 的音色", "")))
+            self.assertTrue(errors(defs={"subject_definitions": DialogueTests.definitions["subject_definitions"].replace("林青", "沈舟")}))
+
+
 if __name__ == "__main__":
     unittest.main()

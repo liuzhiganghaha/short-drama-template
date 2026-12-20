@@ -1,0 +1,4 @@
+interface:
+  display_name: "H3 英文六段式 Markdown"
+  short_description: "将全能参考、首帧或首尾帧要求改写为英文六段式 Markdown，保留原始台词与标签"
+  default_prompt: "使用 $h3-prompt-md 将我的素材与视频要求改写为英文六段式 Markdown 文件。"
