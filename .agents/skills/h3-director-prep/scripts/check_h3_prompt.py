@@ -2124,16 +2124,18 @@ def check_fixed_templates(sections, duration, scope, story, pano, sketches):
         return check_fixed(sections, duration, shots, declared or detected, story, pano, sketches)
     if declared or detected or (len(shots) > 1 and "全员全身与地面清晰入画" in tail):
         lines = tail.splitlines()
+        freeze = "正戏最后一帧的同一瞬间，只换观察机位。第一帧即为静态照片，整段重复这一帧。人物与地标的相对位置、朝向、接触点不变，无镜像、转身、眨眼、呼吸起伏、衣摆或镜头运动。"
+        photo = bool(lines and lines[0].endswith(freeze))
         opening = re.fullmatch(
             r"\[Shot (\d+)\] At 00:(\d{2})\.000, 干脆硬切到站位记录大全景（严格沿用 "
             r"(<(?:Picture|Subject) [1-9]\d*>) 的空间格局与陈设）。自[^。，\n]+高约 "
-            r"(\d+(?:\.\d+)?) 米朝[^。，\n]+固定高位斜俯拍，俯角约 (\d+(?:\.\d+)?)°，"
+            r"(\d+(?:\.\d+)?) 米朝[^。，\n]+固定高位斜俯拍，俯角(?:固定|约) (\d+(?:\.\d+)?)°，"
             r"24 毫米，约 84° 视场角，F5\.6，全员全身与地面清晰入画。",
-            lines[0] if lines else "")
+            lines[0].removesuffix(freeze) if lines else "")
         if not opening:
             errors.append("模板 1 固定开头不符。请按模板保留括号、标点、摄影参数并独立成行。")
         elif (int(opening[1]) != len(shots) or len(shots) < 2 or opening[3] not in defs
-              or not 2.5 <= float(opening[4]) <= 4 or not 20 <= float(opening[5]) <= 35
+              or not 2.5 <= float(opening[4]) <= 4 or not (("俯角固定 60°" in lines[0] and opening[5] == "60") if photo else (20 <= float(opening[5]) <= 35))
               or duration != int(opening[2]) + 3):
             errors.append("模板 1 镜号、起始时间、底图标签、高度或俯角有误。")
         ending = re.search(
@@ -2146,11 +2148,15 @@ def check_fixed_templates(sections, duration, scope, story, pano, sketches):
             errors.append("模板 1 尾镜须占最后 3 秒，停声时间需留足静默。")
         rows = [line.strip() for line in lines[1:] if line.strip().startswith("<Subject ")]
         ids = [line.split(">")[0] for line in rows]
+        if not photo and any("，胸口朝" in row and "，视线落在" in row for row in rows):
+            errors.append("新版模板 1 缺少首帧即定格的固定声明。")
         if len(ids) != len(set(ids)):
             errors.append("模板 1 同一人物只能有一条站位行。")
         for line in rows:
-            if not re.fullmatch(r"<Subject [1-9]\d*>位于[^。\n]+?，面朝[^。\n]+?，[^。\n]+。", line):
-                errors.append("模板 1 每人独立一行，按“<Subject N>位于…，面朝…，…。”填写。")
+            pattern = (r"<Subject [1-9]\d*>位于[^。]+，胸口朝[^。]+，面朝[^。]+，视线落在[^。]+，[^。]+，左手[^。]+，右手[^。]+。"
+                       if photo else r"<Subject [1-9]\d*>位于[^。]+，面朝[^。]+，[^。]+。")
+            if not re.fullmatch(pattern, line) or (photo and re.search(r"画面[左右]|慢慢|随后|继续|逐渐|正在", line)):
+                errors.append("模板 1 每人独立一行，按地标落点、胸口、面朝、视线、定格姿态、本人左右手填写。")
                 break
         if not rows and re.search(r"<Subject \d+>", "\n".join(lines[1:])):
             errors.append("模板 1 缺少独立人物行。")
@@ -2170,7 +2176,7 @@ def check_fixed_templates(sections, duration, scope, story, pano, sketches):
         match_line(defs, tag + r" 是上一段的高位站位参考图：.+，面朝.+。" + tag
                    + r" 仅作为站位参考，绝对不进入视频：任何镜头、任何一帧都不出现 " + tag
                    + r" 的画面、构图和机位，光影、色彩、色调和曝光都不借鉴，不沿用图中过重的反差和锐化，"
-                   r"一律以本片描述和场景参考为准，本片正戏没有高位俯拍和大全景，图中的.+都不出现。", "模板 2 站位声明")
+                   r"一律以本片描述和场景参考为准，(?:正戏机位和景别按各镜描述执行，不因站位图改成高位俯拍或大全景|本片正戏没有高位俯拍和大全景)，图中的.+都不出现。", "模板 2 站位声明")
         match_line(retention, tag + r": weak_reference - 仅取站位关系，绝对不进入视频，不取画面、构图、机位、距离、陈设、光影、色彩和色调。", "模板 2 保留项")
         if "自然的中等反差，无过度锐化" not in detail.partition("[Shot 1]")[0]:
             errors.append("模板 2 风格开头缺少“自然的中等反差，无过度锐化”。")

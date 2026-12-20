@@ -52,18 +52,34 @@ def check_fixed(sections, duration, shots, tail_required, story, pano, sketches)
         lines = detail[shots[-1][2]:].strip().splitlines()
         header, _, visibility = lines[0].partition("f/5.6. ")
         start = duration - 3
+        photo = lines[-1].startswith("Only the viewpoint changes")
+        if not photo:
+            header = re.sub(r"at an angle of (?:2[0-9]|3[0-5]) degrees", "at an angle of 60 degrees", header)
         data = match("tail", header+"f/5.6.", n=len(shots), start=f"{start:02d}")
         match("blocked" if visibility.startswith("Keep ") else "full", visibility)
-        if data and (data["scene"] not in defs or not 2.5 <= float(data["height"]) <= 4
-                     or not 20 <= float(data["angle"]) <= 35):
+        if data and (data["scene"] not in defs or not 2.5 <= float(data["height"]) <= 4):
             errors.append("站位底图、高度或俯角错误。")
-        end = match("end", lines[-1], begin=start, finish=duration)
+        ending = lines[-1]
+        if not photo:
+            ending = templates["end"].split("All dialogue")[0] + ending
+        end = match("end", ending, begin=start, finish=duration)
         if end and float(end["stop"]) > start - (1.5 if "<d>" in detail else .5):
             errors.append("尾镜前静默不足。")
         rows = lines[1:-1]
         if rows and rows[-1].startswith("Background "):
             match("extras", rows.pop())
-        people = [match("person", row).get("subject") for row in rows]
+        if photo:
+            people = [match("person", row).get("subject") for row in rows]
+            if any(re.search(r"screen[- ](?:left|right)|slowly|continues to|gradually", row, re.I) for row in rows):
+                errors.append("尾镜人物行须以地标定位，只填静态姿势。")
+        else:
+            people = []
+            for row in rows:
+                old = re.fullmatch(r"(<Subject [1-9]\d*>) is at .+, facing .+, .+\.", row)
+                if old:
+                    people.append(old[1])
+                else:
+                    errors.append("旧版尾镜人物行格式错误。")
         if not people or len(set(people)) != len(people) or "<d>" in "\n".join(lines):
             errors.append("尾镜人物行缺失、重复或出现对白。")
     for name, _ in story:
@@ -79,7 +95,11 @@ def check_fixed(sections, duration, shots, tail_required, story, pano, sketches)
             errors.append("剧情尾帧只能锚定第一镜，保留项唯一。")
     for name, _ in pano:
         pic = f"<{name}>"
-        match("pano", defs, pic=pic)
+        # 兼容旧稿，生成时只使用现行模板。
+        match("pano", defs.replace(
+            "No high-angle or extreme wide shots in the dramatic footage.",
+            "Follow each shot’s camera angle and shot size. Do not switch to a high angle or extreme wide shot because of the reference."
+        ), pic=pic)
         match("pano_keep", ret, pic=pic)
         if templates["contrast"] not in style or pic in detail+summary or ret.count(pic)!=1:
             errors.append("全景尾帧只能参考站位，检查风格句和引用范围。")

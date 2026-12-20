@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Deterministic validator for `docs/H3导演思考.md` and `docs/场NN_导演思考与核查.md` (v2) / `docs/tmp/场NN_导演案头思考.md` (v1 legacy).
 
-按场次识别版本。v3 表格与 v4 纵向卡片校验正式稿结构，无需知识库及核查稿。
+按场次识别版本。v3 表格与 v5、v4 纵向卡片校验正式稿结构，无需知识库及核查稿。
 - **v2 scenes** (marked with `<!-- director-plan: v2 -->` or paired with `docs/场NN_导演思考与核查.md`):
   1. Loads ALL 4 ground-truth reference libraries (`29 M / 48 Moves / 80 Compositions / 17 Q`) with duplicate/missing/extra checks.
   2. Parses ONLY exact 6- to 9-column director shot tables (header + separator verified, escaped `\|` supported) and stable beat IDs (`B01`, `B02`, ...).
@@ -1123,8 +1123,8 @@ def validate_plan(
             errors.append(f"[场{snum}] 缺少「本场已看图锁定资产白名单」区块。")
 
         versions = re.findall(r"<!--\s*director-plan:\s*(v\d+)\s*-->", sbody, re.I)
-        is_v4 = bool(MARK.search(sbody))
-        is_v3 = is_v4 or "v3" in {v.lower() for v in versions}
+        is_vertical = bool(MARK.search(sbody))
+        is_v3 = is_vertical or "v3" in {v.lower() for v in versions}
         if is_v3:
             if len(versions) != 1:
                 errors.append(f"[场{snum}] 同一场只能指定一个版本。")
@@ -1152,7 +1152,7 @@ def validate_plan(
         if is_v3:
             previous_frames = {}
             for shot in shots:
-                if is_v4:
+                if is_vertical:
                     frame = shot["visual"]
                     ident = f"[场{snum} 拍{shot['num_raw']}]"
                     if frame in previous_frames:
@@ -1176,7 +1176,7 @@ def validate_plan(
                     errors.append(f"[场{snum}] 拍号请使用 01、02 … 格式。")
                 for field, label in zip(("visual", "camera_comp", "movement", "sound", "acting"),
                                         ("画面", "机位", "运镜", "声音", "表演")):
-                    if is_v4 and field == "acting":
+                    if is_vertical and field == "acting":
                         continue
                     if not shot[field].strip():
                         errors.append(f"[场{snum}] 拍{shot['num_raw']} 缺少{label}。")
@@ -1465,7 +1465,8 @@ def main() -> int:
     )
     parser.add_argument("--check-execution", action="store_true", help="核对导演执行记录与正式拍号")
     parser.add_argument("--check-story", action="store_true", help="同时核对逐场剧情补充、取舍与拍号")
-    parser.add_argument("--script", type=Path, help="用同范围姓名冒号式原剧本核对 v4 对白原字、发声者与顺序")
+    parser.add_argument("--script", type=Path, help="用同范围姓名冒号式原剧本核对 v5、v4 对白原字、发声者与顺序")
+    parser.add_argument("--check-quality", action="store_true", help="检查 v5 内容压缩风险，命中时返回 2 待复核")
     args = parser.parse_args()
 
     if not args.plan_md.exists():
@@ -1491,6 +1492,18 @@ def main() -> int:
             errors.append(f"对白核对失败 {exc}")
     if args.check_execution or args.check_story:
         errors.extend(check_execution(args.plan_md.read_text(encoding="utf-8"), ref_dir, args.scene, check_story=args.check_story))
+    quality = []
+    if args.check_quality and not errors:
+        from director_cards import V5
+        from director_quality import review
+        scenes, _ = split_scenes(args.plan_md.read_text(encoding="utf-8"))
+        for n, _, body in scenes:
+            if args.scene and int(n) != int(args.scene.removeprefix("场")):
+                continue
+            if V5.search(body):
+                quality.extend(f"场{n} {msg}" for msg in review(read_cards(body)))
+            else:
+                quality.append(f"场{n} 非 v5 稿，需人工复核")
     print(f"File: {args.plan_md}")
     if scene_moves:
         summary = " | ".join(
@@ -1510,6 +1523,13 @@ def main() -> int:
     if errors:
         print("\nRESULT: FAIL")
         return 1
+    if quality:
+        print(f"内容预警 {len(quality)} 条，需逐条核实")
+        print("\n".join(quality))
+        print("RESULT: REVIEW")
+        return 2
+    if args.check_quality:
+        print("未命中压缩规则，仍需逐栏人工复核")
     print("\nRESULT: PASS")
     return 0
 

@@ -23,6 +23,10 @@ class English(unittest.TestCase):
         d["summary"] = render("{{goal_audio|12|1 shot|<Picture 2>}} A walks.")
         d["retention_analysis"] += render("\n{{pano_keep|<Picture 3>}}")
         d["detailed_description"] = render("{{contrast}}\n")+d["detailed_description"]
+        current = "Follow each shot’s camera angle and shot size. Do not switch to a high angle or extreme wide shot because of the reference."
+        self.assertIn(current, d["subject_definitions"])
+        legacy = dict(d, subject_definitions=d["subject_definitions"].replace(current, "No high-angle or extreme wide shots in the dramatic footage."))
+        self.assertEqual(verify(legacy,story=pic,pano=[("Picture 3","")]), [])
         for expected in [False,True]:
             self.assertEqual(bool(verify(d,story=pic,pano=[("Picture 3","")])),expected)
             d["detailed_description"] += " <Picture 3>"
@@ -32,10 +36,10 @@ class English(unittest.TestCase):
         self.assertEqual(verify(d,sketches=pic),[])
 
     def test_tail(self):
-        raw = "[Shot 1] A walks.\n{{tail|2|09|<Picture 1>|door|table|3|25}} {{full}}\n{{person|<Subject 1>|door|table|standing}}\n{{end|07|9|12}}"
+        raw = "[Shot 1] A walks.\n{{tail|2|09|<Picture 1>|door|table|3}} {{full}}\n{{person|<Subject 1>|door|table|window|tree|standing|on hip|on door}}\n{{end|07|9|12}}"
         def check(s):
             return verify(dict(summary="A short film.",subject_definitions="<Picture 1>",detailed_description=render(s)),scope="出向挂 3 秒尾镜")
         self.assertEqual(check(raw),[])
         self.assertEqual(check(raw.replace("{{full}}","{{blocked|the desk}}")),[])
-        for a,b in [("|25","|45"),("high-angle","wide"),("remain","stay"),("|09","|08")]:
+        for a,b in [("60 degrees","45 degrees"),("60 degrees","90 degrees"),("on hip","slowly moving"),("high-angle","wide"),("remain","stay"),("|09","|08")]:
             self.assertTrue(check(raw.replace(a,b) if "|" in a else render(raw).replace(a,b)))

@@ -1,12 +1,57 @@
 """读取一场纵向导演卡。原话仅在画面演变中按顺序登记。"""
 import re
 
-MARK = re.compile(r"<!--\s*director-plan:\s*v4\s*-->", re.I)
+MARK = re.compile(r"<!--\s*director-plan:\s*v[45]\s*-->", re.I)
 TITLE = re.compile(r"^### 镜头[ \t　]+(\d{2,})[ \t　]+(.+)$", re.M)
 SECTIONS = ["第一帧画面", "画面演变", "摄影与灯光", "声音", "剪辑切点"]
 CAMERA = ["景别", "机位与角度", "构图与焦点", "光影", "运镜"]
 DIALOGUE = re.compile(r"^>\s*([^：:\s]+?)(?:（画外）)?[：:](.+)$")
 CODE = re.compile(r"(?<![A-Za-z0-9])[A-Z]\d{2,}(?![A-Za-z0-9])")
+
+
+V5 = re.compile(r"<!--\s*director-plan:\s*v5\s*-->", re.I)
+PERSON = ("造型与站位", "动作与持物", "情绪与表情")
+BLOCKS = {
+    "人物": PERSON,
+    "面部特写": PERSON,
+    "局部": ("局部位置", "动作与接触"),
+    "道具": ("位置与外观", "状态与接触"),
+    "群演": ("位置与动势",),
+}
+
+
+def check_frame(frame, number):
+    lines = [line.strip() for line in frame.splitlines() if line.strip()]
+    prefix = f"镜头 {number} 第一帧"
+
+    def field(line, key, subject=""):
+        label = ("- " if subject else "") + f"**{key}：**"
+        value = line[len(label):].strip()
+        if not line.startswith(label) or value.strip("…。. ") in {
+            "", "同上", "同前镜", "略", "正常", "无", "不适用", "待补", "待填", "xxx"
+        }:
+            raise ValueError(f"{prefix}{subject}缺少或未按格式填写{key}")
+        return value
+
+    overview = field(lines[0] if lines else "", "整体画面")
+    field(lines[-1], "环境与光影")
+    if len(lines) == 2 and "空镜" not in overview:
+        raise ValueError(f"{prefix}缺少主体，空镜请在整体画面中注明")
+    i = 1
+    while i < len(lines) - 1:
+        title = re.fullmatch(r"\*\*([^*（）]+)（(画[左中右][^，（）]*)(?:，([^（）]+))?）\*\*", lines[i])
+        if not title or not title[1].strip():
+            raise ValueError(f"{prefix}请按 **姓名（画左/画中/画右）** 标明主体和位置，检查重复字段")
+        name, _, kind = title.groups()
+        kind = kind or "人物"
+        if kind not in BLOCKS:
+            raise ValueError(f"{prefix}{name}未知主体类型 {kind}")
+        i += 1
+        for key in BLOCKS[kind]:
+            if kind == "面部特写" and key == "动作与持物" and not lines[i].startswith("- **动作与持物"):
+                continue
+            field(lines[i], key, name)
+            i += 1
 
 
 def spoken(text):
@@ -22,11 +67,12 @@ def spoken(text):
 
 def read_cards(scene):
     scene = re.sub(r"(?ms)^`{3}[^\n]*\n.*?^`{3}[^\n]*", "", scene)
+    structured = bool(V5.search(scene))
     titles = list(TITLE.finditer(scene))
     if not titles or len(titles) != len(re.findall(r"^### 镜头", scene, re.M)):
         raise ValueError("请使用 ### 镜头 01　镜名")
     if re.search(r"^\|\s*编号\s*\|\s*自然预估时长", scene, re.M):
-        raise ValueError("同场不能混用 v3 表格和 v4 卡片")
+        raise ValueError("同场不能混用 v3 表格和纵向卡片")
     intro = scene[:titles[0].start()]
     whitelist = re.search(r"(?ms)^### [^\n]*资产白名单[^\n]*\n(.*?)(?=^#|\Z)", intro)
     if not whitelist:
@@ -50,6 +96,8 @@ def read_cards(scene):
         if meta[2] != "无" and (not ids or ids.difference(defined)):
             raise ValueError(f"镜头 {number} 素材编号不在白名单或格式异常 {sorted(ids.difference(defined))}")
         row = dict(zip(SECTIONS, (p.strip() for p in parts[2::2])))
+        if structured:
+            check_frame(row["第一帧画面"], number)
         camera = re.split(r"(?m)^- \*\*([^*\n]+)\*\*", row.pop("摄影与灯光"))
         if camera[0].strip() or camera[1::2] != CAMERA:
             raise ValueError(f"镜头 {number} 摄影与灯光必须依次包含 {'、'.join(CAMERA)}")

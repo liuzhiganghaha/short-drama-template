@@ -47,3 +47,54 @@ class CardTest(unittest.TestCase):
                            ("林秋：等等，","等等，"),("固定","同上")]:
             with self.subTest(src=src), self.assertRaises(ValueError):
                 list(read_cards(CARD.replace(src,target)))
+
+
+class FrameTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from pathlib import Path
+        template = (Path(__file__).resolve().parents[1] / "references/导演思考正式稿模板.md").read_text()
+        import re
+        cls.example, closeup = re.findall(r"```markdown\n(.*?)```", template, re.S)
+        cls.notes = template.split("## 首帧按可见内容选字段", 1)[1]
+        cls.closeup_scene = CARD.split("### 镜头")[0].replace("v4", "v5") + "- C01 景\n" + closeup
+        cls.scene = CARD.split("### 镜头")[0].replace("v4", "v5") + "- C01 景\n- R02 人\n- D01 物\n" + cls.example
+
+    def test_template(self):
+        _, shots, errors = parse_scene_beats_and_shots(self.scene, "01", False)
+        self.assertEqual(errors, [])
+        self.assertEqual(len(shots), 1)
+        self.assertEqual(dialogue_errors([self.scene], "林秋：你还回来吗？"), [])
+
+    def test_closeup_template(self):
+        _, shots, errors = parse_scene_beats_and_shots(self.closeup_scene, "01", False)
+        self.assertEqual(errors, [])
+        self.assertEqual(len(shots), 1)
+        row = next(read_cards(self.closeup_scene))
+        self.assertEqual(spoken(row["画面演变"]), [])
+        self.assertNotIn("**动作与持物：**", row["第一帧画面"])
+
+    def test_variants(self):
+        import re
+        for title in ("林秋", "夏宁", "戒盒", "来宾", "空镜"):
+            block = ""
+            if title != "空镜":
+                start = self.notes.index("**" + title + "（")
+                heading, fields, _ = self.notes[start:].split("\n\n", 2)
+                block = heading + "\n\n" + fields
+            frame = "**整体画面：** " + title + "近景，侧看过道。\n" + block + "\n**环境与光影：** 窗光照亮花瓣。"
+            scene = re.sub(r"(?s)\*\*整体画面.*?(?=#### 二)", frame+"\n", self.scene)
+            with self.subTest(title=title):
+                self.assertEqual(next(read_cards(scene))["第一帧画面"], frame)
+
+    def test_missing(self):
+        for label in ("整体画面", "（画右）", "造型与站位", "动作与持物", "情绪与表情", "环境与光影"):
+            with self.subTest(label=label), self.assertRaisesRegex(ValueError, "镜头 01 第一帧"):
+                list(read_cards(self.scene.replace(label, "", 1)))
+        with self.assertRaises(ValueError):
+            list(read_cards(CARD.replace("v4", "v5")))
+
+    def test_wrong_fields_and_placeholders(self):
+        for old, new in [("（画左）", "（画左，局部）"), (self.example.split("- **动作与持物：** ", 1)[1].splitlines()[0], "待填")]:
+            with self.subTest(new=new), self.assertRaises(ValueError):
+                list(read_cards(self.scene.replace(old, new)))
