@@ -639,7 +639,7 @@ def run_tests() -> int:
         p_5drama = ep / "h3_提示词/01G_5正戏.md"
         p_5drama.write_text(canonical_ref2va_md(duration=15, detail_shots=five_drama), encoding="utf-8")
         rc, out = run_cli(CHECK_H3_PATH, [str(p_5drama)])
-        check("5 个正戏镜头首轮放行（仅密度 WARN，不伪协议硬拦）", rc == 0 and "超过常见 2–4 镜密度" in out, out)
+        check("5 个正戏镜头直接放行（不报超 4 镜密度 WARN）", rc == 0 and "超过常见 2–4 镜密度" not in out, out)
 
         # First-pass 360-degree closed orbit + mixed L1/L2 passes both check_h3_prompt.py and untouched u08.py
         p_orbit = ep / "h3_提示词/01G2_首轮360环绕与L2.md"

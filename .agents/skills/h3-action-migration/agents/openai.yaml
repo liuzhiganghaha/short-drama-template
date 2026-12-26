@@ -1,0 +1,7 @@
+interface:
+  display_name: "H3 动作迁移"
+  short_description: "把参考图角色替换进参考视频，保留原动作与音频的简洁 H3 提示词"
+  default_prompt: "使用 $h3-action-migration 把 <Picture 1> 的角色替换进 <Video 1>，保留原动作与音频。"
+
+policy:
+  allow_implicit_invocation: false

@@ -24,8 +24,10 @@ import numpy as np
 
 def clip_name(path):
     name = os.path.splitext(os.path.basename(path))[0]
-    name = re.sub(r"^comfyui-第\d+集\s*", "", name)
-    return re.sub(r"_\d+x\d+$", "", name)
+    name = re.sub(r"^comfyui-(?:第[\d-]+集\s*)?", "", name)
+    name = re.sub(r"^第[\d-]+集\s+(?=\d+[A-Z]+\d*-V\d+ U)", "", name)
+    name = re.sub(r"[_-]\d+x\d+(_\d+)?$", r"\1", name)
+    return name
 
 
 def match_frame(video, image_path):
