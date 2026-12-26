@@ -6,6 +6,8 @@
 .env.*
 !.env.example
 tokens.json
+api-key.txt
+api-keys.txt
 当前端点.json
 
 # Python

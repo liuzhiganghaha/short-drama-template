@@ -40,6 +40,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import fcntl
 import time
 import urllib.error
 import urllib.parse
@@ -102,7 +103,7 @@ MAX_IMAGES = 9
 MAX_AUDIOS = 3
 DATA_URI_LIMIT = 50 * 1024 * 1024  # 约 50MB，超过就先上传
 LEDGER_NAME = "u08_tasks.jsonl"
-FILE_PREFIX = "comfyui-"  # 下载的视频文件名前缀，和 AutoDL、官方 API 出的片区分开
+FILE_PREFIX = "comfyui-"  # 旧版及无标题下载
 
 
 def log(*a):
@@ -596,7 +597,8 @@ def tag_resolution(path):
     if not found:
         return path
     stem, ext = os.path.splitext(path)
-    tag = f"_{found[0][0]}x{found[0][1]}"
+    sep = "-" if compact_title(os.path.basename(stem)) else "_"
+    tag = f"{sep}{found[0][0]}x{found[0][1]}"
     if stem.endswith(tag):
         return path
     new, k = stem + tag + ext, 2
@@ -618,7 +620,7 @@ def download(url, out_dir, prefix, as_name=None):
         dest = os.path.join(out_dir, as_name + os.path.splitext(fname)[1])
     else:
         dest = os.path.join(out_dir, f"{prefix}_{fname}" if prefix else fname)
-    if not os.path.basename(dest).startswith(FILE_PREFIX):
+    if not compact_title(as_name or "") and not os.path.basename(dest).startswith(FILE_PREFIX):
         dest = os.path.join(out_dir, FILE_PREFIX + os.path.basename(dest))
     base, ext = os.path.splitext(dest)
     k = 2
@@ -650,31 +652,56 @@ def download(url, out_dir, prefix, as_name=None):
     return tag_resolution(dest)
 
 
-def append_ledger(out_dir, rec):
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, LEDGER_NAME), "a", encoding="utf-8") as f:
-        f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+def group_code(name):
+    m = re.match(r"^(\d+[A-Za-z]+\d*)(?=_|\s|$)", name)
+    return m[1].upper() if m and not re.search(r"-(插帧x[\d.]+|去字幕)$", name) else None
 
 
-def next_version(out_dir, name):
-    """这次的版本号：账本里同名任务已记的最大 version 与提交次数（按 prompt_id 去重，失败、取消的也算）取大者，再加 1。"""
-    pids, top = set(), 0
+def compact_title(title):
+    return re.match(r"^(?:第[\d-]+集 )?\d+[A-Z]+\d*-V\d+ U[A-Z0-9]+(?=$|[-_])", title)
+
+
+def ledger_rows(out_dir):
     try:
         with open(os.path.join(out_dir, LEDGER_NAME), encoding="utf-8") as f:
             for line in f:
-                r = json.loads(line)
-                if r.get("name") == name and r.get("prompt_id"):
-                    pids.add(r["prompt_id"])
-                    top = max(top, int(r.get("version") or 0))
+                if line.strip():
+                    yield json.loads(line)
     except FileNotFoundError:
-        pass
+        return
+
+
+def next_version(out_dir, name):
+    key = group_code(name) or name
+    pids, top = set(), 0
+    for r in ledger_rows(out_dir):
+        old = r.get("name") or ""
+        if (group_code(old) or old) == key and r.get("prompt_id"):
+            pids.add(r["prompt_id"])
+            top = max(top, int(r.get("version") or 0))
     return max(top, len(pids)) + 1
 
 
-def panel_title(out_dir, name, version):
-    """面板任务标题：<集号> <组名>-vN，集号取结果目录上一级（如 第17集_你在就行 → 第17集）。"""
+def panel_title(out_dir, name, version, tag="-U06"):
     m = re.match(r"(第[\d-]+集)", os.path.basename(os.path.dirname(os.path.abspath(out_dir))))
-    return f"{m.group(1) + ' ' if m else ''}{name}-v{version}"
+    episode = m[1] + " " if m else ""
+    code = group_code(name)
+    if code and tag:
+        return f"{episode}{code}-V{version} {tag.lstrip('-')}"
+    return f"{episode}{name}{tag}-v{version}"
+
+
+def append_ledger(out_dir, rec, tag=None):
+    """收到任务编号后，在同一把文件锁内分配版本并登记，避免并发重号。"""
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, LEDGER_NAME), "a", encoding="utf-8") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        if tag is not None:
+            version = next_version(out_dir, rec["name"])
+            rec.update(version=version, title=panel_title(out_dir, rec["name"], version, tag))
+        f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+        f.flush()
+    return rec.get("title")
 
 
 def panel_annotate(ep, pid, title, prompt, args):
@@ -725,19 +752,18 @@ def run_one(ep, job, args):
     args = argparse.Namespace(**{**vars(args), "out": out})
     log(f"[{name}] U06 直连 ComfyUI → {ep}  图{len(images)} 音频{len(audios)}")
     wf = build_workflow(ep, prompt, images, audios, args)
-    version = next_version(args.out, name)
     key = workflow_key(None, args)
     free_if_switched(ep, key, args)
     pid = submit(ep, wf, args)
     remember_workflow(ep, key)
-    title = panel_title(args.out, name, version)
-    rec = {"name": name, "version": version, "title": title, "mode": "comfy-direct",
+    rec = {"name": name, "mode": "comfy-direct",
            "workflow_json": os.path.basename(args.workflow_json),
            "endpoint": ep, "prompt_id": pid, "submitted_at": time.strftime("%F %T"),
            "images": images, "audios": audios, "duration": args.duration,
            "options": getattr(args, "u06_choices", None)}
-    append_ledger(args.out, rec)
+    title = append_ledger(args.out, rec, "-U06")
     log(f"[{name}] 已入队 prompt_id={pid}")
+    panel_set_title(ep, pid, title)
     files = poll(ep, pid, args.interval)
     rec.update({"result_urls": files, "finished_at": time.strftime("%F %T")})
     append_ledger(args.out, rec)  # 先存地址再下载
@@ -769,7 +795,9 @@ def panel_media(ep, src, dry=False):
 def video_job(src, w, args):
     """插帧、去字幕的任务：name 取自源视频，去掉前缀、集号和分辨率，避免文件名重复。"""
     stem = os.path.splitext(os.path.basename(src))[0]
-    stem = re.sub(r"_\d+x\d+$", "", re.sub(r"^comfyui-(第[\d-]+集\s*)?", "", stem))
+    stem = re.sub(r"^comfyui-(?:第[\d-]+集\s*)?", "", stem)
+    stem = re.sub(r"^第[\d-]+集\s+(?=\d+[A-Z]+\d*-V\d+ U)", "", stem)
+    stem = re.sub(r"[_-]\d+x\d+(_\d+)?$", r"\1", stem)
     out = args.out or os.path.dirname(os.path.abspath(src))
     return (args.name or f"{stem}-{pw.video_tag(w, args)}"), "", [], [], out, src
 
@@ -940,24 +968,22 @@ def run_panel(ep, w, job, args):
     args = argparse.Namespace(**{**vars(args), "out": out})
     log(f"[{name}] {w['id']} → {ep}  图{len(images)} 音频{len(audios)} 视频{1 if video else 0}")
     values = build_panel_inputs(ep, w, job, args)
-    version = next_version(out, name)
     free_if_switched(ep, w["id"], args)
     log(f"[{name}] 素材就绪，准备提交，等待远端返回任务编号")
     sub_res = submit_panel(ep, w, values)
     remember_workflow(ep, w["id"])
     pid = sub_res["prompt_id"]
-    title = panel_title(out, name + w["tag"], version)
-    rec = {"name": name, "version": version, "title": title, "mode": "panel-api", "workflow_id": w["id"],
+    rec = {"name": name, "mode": "panel-api", "workflow_id": w["id"],
            "endpoint": ep, "prompt_id": pid, "submitted_at": time.strftime("%F %T"),
            "images": images, "audios": audios, "video": video, "duration": args.duration,
            "input_values": {k: v for k, v in values.items() if k != "prompt"},
            "resolved_inputs": sub_res["resolved_inputs"]}
-    append_ledger(out, rec)
+    title = append_ledger(out, rec, w["tag"])
     log(f"[{name}] 已入队 prompt_id={pid}")
+    panel_set_title(ep, pid, title)
     files = poll_panel(ep, pid, args.interval)
     rec.update({"result_urls": files, "finished_at": time.strftime("%F %T")})
     append_ledger(out, rec)  # 先存地址再下载
-    panel_set_title(ep, pid, title)
     saved = []
     if not args.no_download:
         for u in files:
@@ -1129,24 +1155,22 @@ def run_template(ep, w, job, args):
     args = argparse.Namespace(**{**vars(args), "out": out})
     log(f"[{name}] {w['id']} 模板提交 → {ep}  图{len(images)} 音频{len(audios)} 视频{1 if video else 0}")
     wf = build_u0x_workflow(ep, w, prompt, images, audios, video, args)
-    version = next_version(out, name)
     free_if_switched(ep, w["id"], args)
     sub_res = submit_template(ep, wf)
     remember_workflow(ep, w["id"])
     if sub_res.get("dials_skipped") and getattr(args, "u0x_options", None):
         args.u0x_options["dials_skipped"] = True
     pid = sub_res["prompt_id"]
-    title = panel_title(out, name + w["tag"], version)
-    rec = {"name": name, "version": version, "title": title, "mode": "panel-template",
+    rec = {"name": name, "mode": "panel-template",
            "workflow_id": w["id"], "template": w["template"], "endpoint": ep, "prompt_id": pid,
            "submitted_at": time.strftime("%F %T"), "images": images, "audios": audios, "video": video,
            "duration": args.duration, "options": getattr(args, "u0x_options", None)}
-    append_ledger(out, rec)
+    title = append_ledger(out, rec, w["tag"])
     log(f"[{name}] 已入队 prompt_id={pid}")
+    panel_set_title(ep, pid, title)
     files = poll_panel(ep, pid, args.interval)
     rec.update({"result_urls": files, "finished_at": time.strftime("%F %T")})
     append_ledger(out, rec)  # 先存地址再下载
-    panel_set_title(ep, pid, title)
     saved = []
     if not args.no_download:
         for u in files:
@@ -1260,7 +1284,9 @@ def main():
         pj({e: check_panel(e) for e in eps})
     elif args.cmd == "poll":
         files = (poll_panel if args.panel else poll)(ep, args.prompt_id, args.interval)
-        saved = [] if args.no_download else [download(u, args.out, args.name) for u in files]
+        title = next((r["title"] for r in ledger_rows(args.out)
+                      if r.get("prompt_id") == args.prompt_id and r.get("title")), None)
+        saved = [] if args.no_download else [download(u, args.out, args.name, as_name=title) for u in files]
         pj({"prompt_id": args.prompt_id, "result_urls": files, "saved": saved})
     elif args.cmd in ("submit", "run"):
         w = pw.find_workflow(args.workflow)
@@ -1294,7 +1320,7 @@ def main():
                     show = {k: (v[:80] + "…" if isinstance(v, str) and len(v) > 80 else v)
                             for k, v in n.items() if not isinstance(v, list) or k.startswith("ref_")}
                     pj({"name": j[0], "out": j[4], "workflow_id": w["id"], "template": w["template"],
-                        "title": panel_title(j[4], j[0] + w["tag"], next_version(j[4], j[0])),
+                        "title": panel_title(j[4], j[0], next_version(j[4], j[0]), w["tag"]),
                         "nodes": len(wf), "inputs": show,
                         "seed": wf[U0X_SAMPLER]["inputs"]["seed"],
                         "steps": wf[U0X_SCHEDULER]["inputs"]["steps"],
@@ -1305,7 +1331,7 @@ def main():
                     a.out = j[4]
                     values = build_panel_inputs(ep, w, j, a, dry=True)
                     show = {k: (v[:80] + "…" if isinstance(v, str) and len(v) > 80 else v) for k, v in values.items()}
-                    pj({"name": j[0], "out": j[4], "title": panel_title(j[4], j[0] + w["tag"], next_version(j[4], j[0])),
+                    pj({"name": j[0], "out": j[4], "title": panel_title(j[4], j[0], next_version(j[4], j[0]), w["tag"]),
                         "workflow_id": w["id"], "input_values": show})
                     continue
                 wf = build_workflow(ep, j[1], j[2], j[3], a, dry=True)
@@ -1313,7 +1339,7 @@ def main():
                               for k, v in wf[nid]["inputs"].items() if not isinstance(v, list) or k.startswith("ref_")}
                         for nid in [H3_NODE, *IMAGE_NODES, *[a_ for a_, _ in AUDIO_NODES], PROMPT_NODE,
                                     DURATION_NODE, "620", "128", "665", "142", "668"] if nid in wf}
-                pj({"name": j[0], "out": j[4], "workflow_json": a.workflow_json, "nodes": len(wf),
+                pj({"name": j[0], "out": j[4], "title": panel_title(j[4], j[0], next_version(j[4], j[0])), "workflow_json": a.workflow_json, "nodes": len(wf),
                     "options": a.u06_choices, "inputs": show})
             return
         if args.cmd == "submit":
@@ -1323,11 +1349,12 @@ def main():
                 free_if_switched(ep, w["id"], args)
                 sub_res = submit_template(ep, wf)
                 remember_workflow(ep, w["id"])
-                append_ledger(args.out, {"name": name, "mode": "panel-template", "workflow_id": w["id"],
+                title = append_ledger(args.out, {"name": name, "mode": "panel-template", "workflow_id": w["id"],
                                          "template": w["template"], "endpoint": ep,
                                          "prompt_id": sub_res["prompt_id"], "submitted_at": time.strftime("%F %T"),
-                                         "options": getattr(args, "u0x_options", None)})
-                pj({"prompt_id": sub_res["prompt_id"]})
+                                         "options": getattr(args, "u0x_options", None)}, w["tag"])
+                panel_set_title(ep, sub_res["prompt_id"], title)
+                pj({"title": title, "prompt_id": sub_res["prompt_id"]})
                 return
             if w:
                 values = build_panel_inputs(ep, w, jobs[0], args)
@@ -1335,21 +1362,23 @@ def main():
                 log(f"[{name}] 素材就绪，准备提交，等待远端返回任务编号")
                 sub_res = submit_panel(ep, w, values)
                 remember_workflow(ep, w["id"])
-                append_ledger(args.out, {"name": name, "mode": "panel-api", "workflow_id": w["id"], "endpoint": ep,
+                title = append_ledger(args.out, {"name": name, "mode": "panel-api", "workflow_id": w["id"], "endpoint": ep,
                                          "prompt_id": sub_res["prompt_id"], "submitted_at": time.strftime("%F %T"),
                                          "input_values": {k: v for k, v in values.items() if k != "prompt"},
-                                         "resolved_inputs": sub_res["resolved_inputs"]})
-                pj({"prompt_id": sub_res["prompt_id"], "resolved_inputs": sub_res["resolved_inputs"]})
+                                         "resolved_inputs": sub_res["resolved_inputs"]}, w["tag"])
+                panel_set_title(ep, sub_res["prompt_id"], title)
+                pj({"title": title, "prompt_id": sub_res["prompt_id"], "resolved_inputs": sub_res["resolved_inputs"]})
                 return
             wf = build_workflow(ep, prompt, images, audios, args)
             key = workflow_key(None, args)
             free_if_switched(ep, key, args)
             pid = submit(ep, wf, args)
             remember_workflow(ep, key)
-            append_ledger(args.out, {"name": name, "mode": "comfy-direct", "endpoint": ep, "prompt_id": pid,
+            title = append_ledger(args.out, {"name": name, "mode": "comfy-direct", "endpoint": ep, "prompt_id": pid,
                                      "options": getattr(args, "u06_choices", None),
-                                     "submitted_at": time.strftime("%F %T")})
-            pj({"prompt_id": pid})
+                                     "submitted_at": time.strftime("%F %T")}, "-U06")
+            panel_set_title(ep, pid, title)
+            pj({"title": title, "prompt_id": pid})
             return
         # run：按端点列表分配；同一台机器上的任务串行，不同机器并发
         buckets = {e: [] for e in eps}

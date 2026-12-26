@@ -130,10 +130,10 @@ N/A
 
 - 画面内角色互相说话、问候、问答时，默认开口对白，不要改成画外音或闭口思维配音。正确：<Subject 1> (S1) says, <d>[Chinese] 师姐，我们就快要到了。</d>
 - 禁止把用户没写「画外音 / 旁白 / 解说 / 内心独白 / 思维配音 / off-screen」的对白，一律写成 says in an off-screen voiceover, while their lips remain completely closed。
-- 只有以下情况才写画外音：用户原文写了画外音/旁白/解说/narrator/off-screen；说话人当时不在画面内；用户点了男性/女性画外音；或台词本身是说书/旁白（如「故事就从这里开始」「欲知后事如何」）。
-- 角色在画外说话：保持 <Subject N> (Sx)，并标注 off-screen。正确：<Subject 1> (S1) says off-screen, <d>[Chinese] 师姐，我们就快要到了。</d>
-- 对不上已定义主体的旁白：a male narrator (S4) says in an off-screen voiceover, <d>[Chinese] 故事就从这里开始，欲知后事如何，请听下回讲解。</d>
-- 仅当用户明确要求内心独白 / 思维配音 / 闭口配音时，才用：<Subject N> (Sx) says in an off-screen voiceover, while their lips remain completely closed, <d>[Language] 台词。</d>
+- 电话、电视、广播、录音、系统语音、独立旁白解说、回忆、传音和整组只闻其声的人物，按[纯声音主体示范](H3各栏填写参考范例.md#纯声音主体填写示范)分配声源。设备与说话者分开。无词提示音只作音效。
+- 已定义的现场人物暂时离画仍用本人 <Subject N> (Sx) says off-screen；反打、跨镜续句保留原发声绑定和声音延续。
+- 独立旁白使用纯声音主体及其 (Sx) says in an off-screen voiceover，保留指定音色。
+- 明确的内心独白、心声或表达人物思想的闭口配音，使用[纯声音主体写法](H3各栏填写参考范例.md#内心独白填写示范)。实际人物只演当下反应，心声由另一个无实体的 Subject 发出。仅画面切走、背对或嘴被遮挡时，不据此改成心声。
 - 语气、音量、情绪写在 <d> 外、动词之后（says in a low whisper / says, raising her voice / says with a trembling tone），保留用户写的情绪，不要删。用户明确写「喊 / 吼」时可用 shouts。只有闭口思维配音模式才禁止 shouts / yells / screams 等张嘴动词。不要给开口对白加 lips remain completely closed。
 - (Sx) 按成片里实际发声顺序从 (S1) 起编，同一发声源全程复用；不要在 retention_analysis 里写 (Sx)。
 
@@ -146,7 +146,7 @@ N/A
 - 齐声同样用 say, <d>…</d>；用户写了「一起喊」时可用 shout together。
 - (S1,S2) 里的编号必须是各人第一次单独发声时已经分好的号，这次只复用，不新分配；同一句只写一个 <d>。
 - 先后对白仍各自写 <Subject N> (Sx) says, <d>…</d>。
-- 对不上已定义主体的旁白，用稳定音色描述 + (Sx)，例如 a male narrator (S4) says in an off-screen voiceover, <d>[Chinese] 故事就从这里开始。</d>
+- 不同旁白各用自己的声音主体和编号，同一旁白反复出现时复用。
 - 只有直接复用的 BGM/完整音轨里的唱词才用 <Audio N> 当声源，不要再编一个 (Sx)。
 - 生成类任务按 350-500 英文词的信息量来写（中文输出时保持同等细节，不要因为换语言而变短）。对白密集时优先把台词时间线写完整，宁可按分镜反推拉长总时长，也不要为凑 5 秒或省事删对白、删分镜；自然语速大约每秒 2.5 个英文词，不要把时长塞满对白。
 - detailed_description 本模式额外要求：
