@@ -89,9 +89,9 @@ def read_cards(scene):
         parts = re.split(r"(?m)^####[ \t]+([^\n]+)", body)
         if [v.strip() for v in parts[1::2]] != [a+"、"+b for a,b in zip("一二三四五", SECTIONS)]:
             raise ValueError(f"镜头 {number} 正文必须依次为五节，原话和演法写在画面演变中")
-        meta = re.fullmatch(r"\s*\*\*自然预估时长\*\*\s*约?(\d+(?:\.\d+)?)\s*秒\s+\*\*使用素材\*\*\s*(.+?)\s*", parts[0])
-        if not meta or float(meta[1]) <= 0:
-            raise ValueError(f"镜头 {number} 缺少正数秒时长或使用素材")
+        meta = re.fullmatch(r"\s*(?:\*\*自然预估时长\*\*\s*约?(\d+(?:\.\d+)?)\s*秒\s+)?\*\*使用素材\*\*\s*(.+?)\s*", parts[0])
+        if not meta or (meta[1] and float(meta[1]) <= 0):
+            raise ValueError(f"镜头 {number} 缺少使用素材或旧稿时长无效")
         ids = set(CODE.findall(meta[2]))
         if meta[2] != "无" and (not ids or ids.difference(defined)):
             raise ValueError(f"镜头 {number} 素材编号不在白名单或格式异常 {sorted(ids.difference(defined))}")
@@ -113,7 +113,7 @@ def read_cards(scene):
             raise ValueError(f"镜头 {number} {exc}") from exc
         if not re.sub(r"(?m)^\s*>.*$", "", row["画面演变"]).strip():
             raise ValueError(f"镜头 {number} 画面演变不能只有对白")
-        row.update(编号=number, 自然预估时长=meta[1]+"秒", 使用素材=meta[2])
+        row.update(编号=number, 自然预估时长=(meta[1]+"秒" if meta[1] else ""), 使用素材=meta[2])
         yield row
 
 

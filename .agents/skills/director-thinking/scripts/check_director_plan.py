@@ -380,7 +380,7 @@ def parse_scene_beats_and_shots(
                 num = row["编号"]
                 shots.append(dict(
                     num_raw=num, num=int(num), beat_id="",
-                    duration_seconds=float(row["自然预估时长"][:-1]), materials=row["使用素材"],
+                    duration_seconds=float(row["自然预估时长"][:-1]) if row["自然预估时长"] else None, materials=row["使用素材"],
                     visual=row["第一帧画面"], evolution=row["画面演变"],
                     shot_size=row["景别"], camera_angle=row["机位与角度"],
                     composition_focus=row["构图与焦点"], lighting=row["光影"],
@@ -1463,8 +1463,8 @@ def main() -> int:
         action="store_true",
         help="Skip legacy v1 docs/tmp/ draft check (blocked on explicit v2 scenes)",
     )
-    parser.add_argument("--check-execution", action="store_true", help="核对导演执行记录与正式拍号")
-    parser.add_argument("--check-story", action="store_true", help="同时核对逐场剧情补充、取舍与拍号")
+    parser.add_argument("--check-execution", action="store_true", help="仅限带执行记录的旧稿，核对记录与正式拍号")
+    parser.add_argument("--check-story", action="store_true", help="仅限带执行记录的旧稿，同时核对剧情补充、取舍与拍号")
     parser.add_argument("--script", type=Path, help="用同范围姓名冒号式原剧本核对 v5、v4 对白原字、发声者与顺序")
     parser.add_argument("--check-quality", action="store_true", help="检查 v5 内容压缩风险，命中时返回 2 待复核")
     args = parser.parse_args()
@@ -1495,15 +1495,20 @@ def main() -> int:
     quality = []
     if args.check_quality and not errors:
         from director_cards import V5
-        from director_quality import review
+        from director_quality import review, review_episode, review_references
+        selected_v5 = []
         scenes, _ = split_scenes(args.plan_md.read_text(encoding="utf-8"))
         for n, _, body in scenes:
             if args.scene and int(n) != int(args.scene.removeprefix("场")):
                 continue
             if V5.search(body):
-                quality.extend(f"场{n} {msg}" for msg in review(read_cards(body)))
+                cards = list(read_cards(body))
+                quality.extend(f"场{n} {msg}" for msg in review(cards))
+                quality.extend(f"场{n} {msg}" for msg in review_references(body))
+                selected_v5.append((n, cards))
             else:
                 quality.append(f"场{n} 非 v5 稿，需人工复核")
+        quality.extend(review_episode(selected_v5))
     print(f"File: {args.plan_md}")
     if scene_moves:
         summary = " | ".join(

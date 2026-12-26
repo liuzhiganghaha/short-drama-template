@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="330" viewBox="0 0 900 330" role="img" aria-label="同一窗光下，比较亮背景与收暗背景对手和票据轮廓的影响">
+<rect width="900" height="330" fill="#f6f4ec"/>
+<defs><g id="hand"><path d="M0 140L100 105L168 105L240 130L230 150L160 140L102 165L0 200Z" fill="#bb8862"/><rect x="214" y="72" width="96" height="78" fill="#f1e9d7"/><path d="M149 108L235 105Q260 119 235 127L176 132Z" fill="#dcaa7e"/></g></defs>
+<g fill="#163c40" font-family="PingFang SC,sans-serif" font-size="18">
+<text x="30" y="38" font-size="24" font-weight="bold">02　窗口交接　/　同光向，换背景亮度</text>
+<rect x="30" y="60" width="400" height="205" fill="#e9e4d7"/><rect x="470" y="60" width="400" height="205" fill="#465356"/>
+<use href="#hand" x="30" y="60"/><use href="#hand" x="470" y="60"/>
+<text x="30" y="301">甲　亮底吞掉纸边，先看见手势</text><text x="470" y="301">乙　暗底托出纸边，交接更早被发现</text>
+</g></svg>
