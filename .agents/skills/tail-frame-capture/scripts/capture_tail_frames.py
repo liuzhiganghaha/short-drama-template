@@ -8,7 +8,7 @@
   # 单帧模式（源片确认无 3 秒站位尾镜，仅需正戏最后一帧作同机位首帧续拍）：只截剧情尾帧
   python3 capture_tail_frames.py <视频路径> --plot-only [--out 目录] [--record-only]
 
-默认存到视频上一级的 参考帧/，文件名取自视频名，如 片段4_要手续-v2_剧情尾帧.png。
+项目使用 --group 07A --out "<本集>/参考帧/v2" 按组保存且不覆盖。独立使用默认存到视频上一级的 参考帧/，文件名取自视频名，如 片段4_要手续-v2_剧情尾帧.png。
 每次都会往输出目录的 尾帧记录.jsonl 追加一行：截出的图各取的是第几帧、第几秒。
 --record-only：只补写记录，不保存、不覆盖已有的图片。
 """
@@ -79,6 +79,7 @@ def save_image(path, frame):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("video")
+    p.add_argument("--group", type=str.upper, help="来源组号，如 07A。按组命名并保护已有帧")
     p.add_argument("--out", help="输出目录，默认视频上一级的 参考帧/")
     p.add_argument(
         "--tail",
@@ -94,6 +95,8 @@ def main():
     p.add_argument("--record-only", action="store_true", help="只补写 尾帧记录.jsonl，不保存、不覆盖图片")
     args = p.parse_args()
 
+    if args.group is not None and not re.fullmatch(r"[0-9]{2}[A-Z]+", args.group):
+        p.error("来源组号应为两位场号加字母，如 07A")
     cap = cv2.VideoCapture(args.video)
     if not cap.isOpened():
         raise SystemExit(f"打不开视频：{args.video}")
@@ -105,9 +108,13 @@ def main():
 
     out = args.out or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(args.video))), "参考帧")
     os.makedirs(out, exist_ok=True)
-    name = clip_name(args.video)
+    name = args.group or clip_name(args.video)
     plot = os.path.join(out, f"{name}_剧情尾帧.png")
     wide = os.path.join(out, f"{name}_全景尾帧.png")
+
+    if args.group and not args.record_only and any(os.path.lexists(f) for f in (plot, wide)):
+        cap.release()
+        p.error("本组已有参考帧，请按采用版本或剪点另选 --out 目录，补记用 --record-only")
 
     if args.plot_only:
         # 仅取最后一个完整解码帧（单帧视频允许取第 0 帧）
@@ -141,6 +148,7 @@ def main():
 
         record = {
             "视频": os.path.basename(args.video),
+            **({"来源组": args.group, "源片路径": os.path.abspath(args.video)} if args.group else {}),
             "模式": "plot-only",
             "总帧数": total,
             "fps": round(fps, 3),
@@ -207,6 +215,7 @@ def main():
 
     record = {
         "视频": os.path.basename(args.video),
+        **({"来源组": args.group, "源片路径": os.path.abspath(args.video)} if args.group else {}),
         "模式": "dual",
         "总帧数": total,
         "fps": round(fps, 3),

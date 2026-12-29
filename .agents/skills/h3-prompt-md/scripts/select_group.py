@@ -1,6 +1,7 @@
 """按场稿总览顺序只读筛选。就绪只是候选，实际采用状态由出词入口复核。"""
 import argparse
 import re
+import sys
 from pathlib import Path
 
 
@@ -28,26 +29,76 @@ def groups(plan):
             rows[key] = row
     if len(heads)!=len(blocks) or not rows or set(rows)!=set(blocks):
         raise ValueError("总览和组标题不匹配，请按原稿人工核对")
-    result = []
-    for key,row in rows.items():
-        status = row["交付状态"]
-        path = re.search(r"`(h3_提示词/[^\n`]+\.md)`", blocks[key])
-        exists = bool(path and (plan.parent.parent/path[1]).is_file())
-        done = status in ("已写待联核","已复核","已写","已定稿") and exists
-        conflict = not path or (exists and not done) or (not exists and status.startswith("已"))
-        state = "交付记录与路径待核" if conflict else row["出词状态"]
-        if state=="就绪" and not done:
-            if any(not value or re.search("待核|待截|未核|已作废|待确认",value)
-                   for name,value in row.items() if name.startswith(("入向","其他实际接戏"))):
-                state="依赖待核"
-            inbound=blocks[key].split("出向",1)[0]
-            for rel in re.findall(r"`(?:\.\./)*(参考帧/[^/`\n]+\.png)`",inbound):
-                frame=plan.parent.parent/rel
-                if not frame.is_file() or not frame.stat().st_size:
-                    state="缺少"+rel
-                    break
-        result.append((key,state,status,done))
-    return result
+    return [group_status(plan,key,row,blocks[key]) for key,row in rows.items()]
+
+
+PENDING = re.compile("待核|待截|未核|待确认|作废|待生成|待补|等待|未确认|未采用|待采用|未验收|缺失")
+FRAME = re.compile(r"`(?:\.\./)*(参考帧/[^`\n]+\.png)`")
+
+
+def dependency_issues(plan, key, row, block):
+    """未写组逐项核实声明、帧版本和上传表，不能用上组已出词代替实片。"""
+    for name, value in row.items():
+        if name.startswith(("入向", "其他实际接戏")) and (not value or PENDING.search(value)):
+            yield name + " " + (value or "未标明")
+    inbound = block.split("出向", 1)[0]
+    frames = set(FRAME.findall(inbound))
+    switch = re.search(r"入向尾帧开关[：:]([^\n]*)", inbound)
+    mode = switch[1] if switch else ""
+    if PENDING.search(mode):
+        yield mode
+    for slot, activated, suffix in (
+        ("A", re.search("剧情尾帧|白描|双帧并存", mode), "剧情尾帧白描" if "白描" in mode else "剧情尾帧"),
+        ("B", re.search("全景尾帧|双帧并存", mode), "全景尾帧"),
+    ):
+        source = row.get("入向 " + slot + " 来源及版本")
+        used = [rel for rel in frames if rel.endswith("_" + suffix + ".png")]
+        if source is not None and switch and bool(activated) != (source != "无"):
+            yield "入向 " + slot + " 开关与总览不符"
+        if activated or (source and source != "无"):
+            if len(used) != 1:
+                yield "需核对" + (source or "前组") + "的" + suffix + "路径"
+            elif source:
+                origin = re.fullmatch(r"(\d{2}[A-Z]+)_.+", Path(used[0]).name)
+                if origin and (origin[1] == key or not re.search(r"(?<![A-Z0-9])" + origin[1] + r"(?![A-Z0-9])", source)):
+                    yield suffix + "来源与总览不符"
+                version = re.search(r"(?i)(?<![a-z0-9])v([0-9]+)(?![0-9])", source)
+                folder = re.fullmatch(r"(?i)v([0-9]+)(?:-.*)?", Path(used[0]).parent.name)
+                if version and folder and int(version[1]) != int(folder[1]):
+                    yield suffix + "目录版本与总览不符"
+    paths = {plan.parent.parent / rel for rel in frames}
+    if "#### 本组完整上传素材表" in block:
+        scripts = str(Path(__file__).resolve().parents[2] / "ai-video-continuity-director/scripts")
+        if scripts not in sys.path:
+            sys.path.insert(0, scripts)
+        from upload_manifest import check, read
+        errors = check(block, plan)
+        if errors:
+            yield from errors
+            return
+        for label, _, rel, _, origin in read(block):
+            if PENDING.search(origin):
+                yield label + " " + origin
+            paths.add((plan.parent / rel).resolve())
+    for path in sorted(paths):
+        if not path.is_file() or not path.stat().st_size:
+            yield "缺少或为空 " + str(path)
+
+
+def group_status(plan,key,row,block):
+    """装配时复用已解析的总览与分组，出词时按最新文件重新判断。"""
+    status = row["交付状态"]
+    match = re.search(r"`(h3_提示词/[^\n`]+\.md)`", block)
+    path = plan.parent.parent / match[1] if match else None
+    exists = bool(path and path.is_file())
+    done = status in ("已写待联核","已复核","已写","已定稿") and exists and path.stat().st_size > 0
+    conflict = not path or (exists and not done) or (not exists and status.startswith("已"))
+    state = "交付记录与路径待核" if conflict else row["出词状态"]
+    if state == "就绪" and not done:
+        issues = list(dict.fromkeys(dependency_issues(plan, key, row, block)))
+        if issues:
+            state = "等待 " + "、".join(issues)
+    return key,state,status,done
 
 
 def select(items, after=None, ready=False):
@@ -66,13 +117,16 @@ if __name__ == "__main__":
     parser.add_argument("--after",type=str.upper)
     parser.add_argument("--ready",action="store_true")
     parser.add_argument("--all",action="store_true")
+    parser.add_argument("--status",action="store_true",help="列出整场各组的出词和交付状态，含已写组")
     args = parser.parse_args()
+    if args.status and (args.after or args.ready):
+        parser.error("--status 查看整场，不能同时筛选 --after 或 --ready")
     try:
         items = groups(args.plan)
-        result = select(items,args.after,args.ready)
+        result = items if args.status else select(items,args.after,args.ready)
     except (OSError,ValueError) as error:
         parser.error(str(error))
-    for key,state,status,_ in (result if args.all else result[:1]):
+    for key,state,status,_ in (result if args.all or args.status else result[:1]):
         print(key,state,status)
     if not result:
         print("本场无匹配候选，核对实际依赖及场界。")

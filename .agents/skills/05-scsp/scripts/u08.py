@@ -372,19 +372,27 @@ def parse_prompt_md(md_path):
 
 
 def resolve_path(p, md_path):
-    if re.match(r"^(https?://|data:)", p) or os.path.exists(p):
+    if re.match(r"^(https?://|data:)", p):
         return p
-    # 相对路径：先按项目根（md 往上找含 AGENTS.md 的目录），再按 md 所在目录
-    d = os.path.dirname(os.path.abspath(md_path))
-    cands = [os.path.join(d, p)]
-    while d != "/":
-        if os.path.exists(os.path.join(d, "AGENTS.md")):
-            cands.insert(0, os.path.join(d, p))
-            break
-        d = os.path.dirname(d)
-    for c in cands:
-        if os.path.exists(c):
-            return c
+    # 上传表以提示词为基准。显式相对路径缺失时不能借用别集同名素材。
+    directory = os.path.dirname(os.path.abspath(md_path))
+    local = os.path.normpath(os.path.join(directory, p))
+    if os.path.isfile(local):
+        return local
+    if not os.path.isabs(p) and not p.startswith(("./", "../")):
+        # 兼容旧稿按项目根或运行目录书写的路径。
+        while True:
+            if os.path.isfile(os.path.join(directory, "AGENTS.md")):
+                legacy = os.path.join(directory, p)
+                if os.path.isfile(legacy):
+                    return legacy
+                break
+            parent = os.path.dirname(directory)
+            if directory == parent:
+                break
+            directory = parent
+        if os.path.isfile(p):
+            return os.path.abspath(p)
     raise SystemExit(f"找不到素材文件：{p}")
 
 

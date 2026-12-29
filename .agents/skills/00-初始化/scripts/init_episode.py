@@ -10,8 +10,10 @@ from pathlib import Path
 
 
 DIRECTORIES = (
-    "可拍剧情", "资产", "资产/人物", "资产/场景", "资产/道具", "资产说明",
+    "可拍剧情", "可拍剧情/分场原稿", "可拍剧情/最终稿", "可拍剧情/分组稿",
+    "资产", "资产/人物", "资产/场景", "资产/道具", "资产说明",
     "docs", "参考帧", "图片", "seedance_提示词", "h3_提示词", "视频",
+    "后期增强", "后期增强/预览", "后期增强/正式",
 )
 
 # 全剧共用，位于项目根目录；只检查存在性，不创建、不修改。
@@ -53,21 +55,23 @@ def resolve_target(root, episode, title=None):
     if not root.is_dir():
         raise ValueError("项目根路径不是目录")
     candidates = []
+    titles = {}
     for item in root.iterdir():
         if item.name.endswith(ARCHIVE_SUFFIX) or item.name.endswith(ARCHIVE_SUFFIX + ".zip"):
             continue
         match = re.fullmatch(r"第(\d+)集(?:_(.+))?", item.name)
         if match and int(match[1]) == episode:
             candidates.append(item)
+            titles[item] = match[2]
     candidates.sort(key=lambda p: p.name)
     if len(candidates) > 1:
-        selected = [p for p in candidates if title and p.name == f"第{episode}集_{title}"]
+        selected = [p for p in candidates if title and titles[p] == title]
         if len(selected) != 1:
             raise ValueError("同集数存在多个候选目录，请明确选择：" + "、".join(p.name for p in candidates))
         target = selected[0]
     elif candidates:
         target = candidates[0]
-        if title and target.name != f"第{episode}集_{title}":
+        if title and titles[target] != title:
             raise ValueError(f"已有集目录 {target.name} 与提供的剧名不同，请明确使用哪个目录；不会另建或更名")
     else:
         target = root / (f"第{episode}集_{title}" if title else f"第{episode}集")

@@ -217,7 +217,7 @@ S=.agents/skills/05-scsp/scripts/u08.py
 python3 $S --endpoint "$endpoint" status
 
 # 2. 先 dry-run 看改过的节点值（不上传、不提交）
-python3 $S --endpoint "$endpoint" run --md "剧集/第13集_随你/h3_提示词/A组_镜头1-3_xx.md" --dry-run
+python3 $S --endpoint "$endpoint" run --md "第13集_随你/h3_提示词/01A_示例.md" --dry-run
 
 # 3. 正式跑：检查 running → 上传素材 → 提交 ComfyUI → 每 1 分钟查一次 history（`--interval` 秒，默认 60） → 下载到本集 视频/
 python3 $S --endpoint "$endpoint" run --md "<提示词md>"
@@ -227,7 +227,7 @@ python3 $S --endpoint "$endpoint" run --md "<提示词md>"
 
 ### 输入方式
 
-- `--md <提示词文件>`：项目 `h3_提示词/*.md`。脚本读 `## 提示词` 下的 ```text 代码块作为 prompt（本项目正文为中文），并按"上传顺序"表把 `Picture N` → 第 N 个 LoadImage、`Audio N` → 第 N 个 LoadAudio。表里路径按项目根解析。只认带"上传顺序"表和"## 提示词"代码块的 H3 格式；旧集的"块"文件（一个文件多段）会报错，这时把要跑的那段提示词存成 txt，改用下一种方式。
+- `--md <提示词文件>`：项目 `h3_提示词/*.md`。脚本读 `## 提示词` 下的 ```text 代码块作为 prompt（正文语言沿用已确认提示词），并按"上传顺序"表把 `Picture N` → 第 N 个 LoadImage、`Audio N` → 第 N 个 LoadAudio。按[项目产出目录规范](../../../项目产出目录规范.md)，素材路径先按提示词文件所在目录解析。新稿使用 `../资产/…` 和 `../参考帧/vN/…`。旧稿的普通相对路径才回查项目根及运行目录。只处理已核准的实际稿件，不按组号补齐缺号。只认带"上传顺序"表和"## 提示词"代码块的 H3 格式；旧集的"块"文件（一个文件多段）会报错，这时把要跑的那段提示词存成 txt，改用下一种方式。
 - 或 `--prompt-file <txt>` + 按顺序重复 `--image 图1 --image 图2 …`、`--audio 音频1 …`。值是本地路径，或已上传到 ComfyUI input 的 name（不收公网 URL、data URI）。本地文件一律先上传。
 - 其他：`--workflow-json`（默认 `references/U06-workflow-api.json`）、`--duration`（秒 → `value`；不传就读提示词 summary 里的 "N seconds"，与本组已确认提示词及生成与剪辑顺序表的总时长一致，不要求独立分镜表）、`--out`（结果目录，默认 md 所在集的 `视频/`）、`--name`（文件名前缀，默认取 md 文件名）。
 
