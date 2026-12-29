@@ -1,0 +1,6 @@
+interface:
+  display_name: "自主创作型 AI 导演"
+  short_description: "亲看人物与场景原图，从原始剧情或可拍剧本独立创作五节分镜并衔接 H3"
+  default_prompt: "请用 $ai-director-free 承接本集可拍剧本，亲看人物图、场景图后独立创作，完成五节分镜和 H3 Prep。"
+policy:
+  allow_implicit_invocation: false

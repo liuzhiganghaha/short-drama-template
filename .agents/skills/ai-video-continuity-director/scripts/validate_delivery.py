@@ -24,7 +24,7 @@ except ImportError as exc:
     raise SystemExit(f"缺项目校验模块 {exc}，无法自动验收。请按规范人工核对。")
 
 
-def inspect(path, *, scene=None, source=None, draft=False, preview=False, script=None):
+def inspect(path, *, scene=None, source=None, draft=False, preview=False, script=None, story_path=None):
     # 上传表从 docs 定位上级集目录。仅传文件名时也须保留真实的父级。
     path = path.resolve()
     text = path.read_text(encoding="utf-8")
@@ -58,7 +58,7 @@ def inspect(path, *, scene=None, source=None, draft=False, preview=False, script
         issues += [error("H3", "场" + scene, msg) for msg in errors]
         issues += [warn("TIMING", "场" + scene, msg) for msg in reminders]
         if not errors:
-            for group, state, _, _ in groups(path):
+            for group, state, _, _ in groups(path, story_path):
                 if state == "交付记录与路径待核":
                     issues.append(warn("PATH", group, state))
             issues.extend(continuity(text, cards, path))
@@ -118,7 +118,8 @@ def state_checks(text, path, items):
                 f"{group}/{shot} 对照本镜起态，逐次查运镜、遮挡或走位后入画的对象，"
                 f"核对落幅。变化顺序：{events}。引本镜演变、拍法或切点，再引同一对象同一项目的起落。"
             )
-    return checks, fingerprint(source)
+    from space_gate import sheet
+    return checks, fingerprint(source + sheet(text, path))
 
 
 def review_title(text, state_version=""):
@@ -239,6 +240,7 @@ def main():
             draft=args.draft,
             preview=args.preview,
             script=script,
+            story_path=args.story,
         )
         # 预览和草稿也不得把客观缺项报成通过。
         for n, msg in blockers(cards):
@@ -289,7 +291,7 @@ def main():
         )
         result = "已核复核记录" if args.review else "仅预检，未核复核记录"
         if args.review and not args.preview and not args.draft:
-            result += "，四阶段 18 个维度与逐镜首帧、逐句说听、逐段三案比选、反事实检验、逐镜起落均有可定位记录"
+            result += "，四阶段 18 个维度与逐镜首帧、表演覆盖、逐句说听、逐段三案比选、反事实检验、逐镜起落均有可定位记录"
         elif args.review:
             result += "，未验四阶段记录"
         if not args.draft:

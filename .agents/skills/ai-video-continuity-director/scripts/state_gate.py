@@ -180,6 +180,9 @@ def validate_state(plan, path):
     scene = read_scene(source)
     check_plan(scene, plan)
     problems = list(state_errors(source, scene, plan))
+    import space_gate
+    cards = {c["编号"]: c for c in read_cards(BLOCK.sub("", plan))}
+    problems.extend(space_gate.validate(space_gate.sheet(plan, path), plan, cards, scene))
     if problems:
         raise ValueError("人物状态表退回重写\n" + "\n".join(problems))
     return source, scene

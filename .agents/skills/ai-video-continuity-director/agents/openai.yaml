@@ -1,4 +1,4 @@
 interface:
   display_name: "AI 视频连续性导演"
   short_description: "可选 Orca 双导演协作，设计 H3 五节分镜、时长分组与跨段接戏"
-  default_prompt: "请用 $ai-video-continuity-director 为这场戏做导演设计。若我还没选模式，先问是否开启双导演协作。交付分镜、时长、分组、接点和待核素材，先不写提示词。"
+  default_prompt: "请用 $ai-video-continuity-director 为这场戏做导演设计。先问是否开启双导演协作，再问有没有想借鉴的导演或作品，已明确的选择跳过。如果我说没有，请读剧情后列出几位导演、对应作品和推荐理由供我选择。交付分镜、时长、分组、接点和待核素材，先不写提示词。"

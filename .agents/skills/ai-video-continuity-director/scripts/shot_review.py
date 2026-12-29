@@ -214,6 +214,105 @@ def digest(text):
     return hashlib.sha256(text.encode()).hexdigest()
 
 
+# 原稿先于镜头。每个转折独立核对，避免一条握手证据同时顶替脸上的反应。
+# 自动列出常见明确动作。未匹配的表演由导演在同一清单补行。
+BEATS = {
+    "收笑": (r"笑(?:意|容)?(?:已经|渐渐|慢慢|一下子|一下)?(?:收|没了|褪|消失|僵|凝住|淡去)|收(?:起|住|了)?笑",
+             r"脸|眼|嘴|唇|笑|颊", r"收|落|敛|合|抿|褪|消|僵|凝|淡|停|压|平"),
+    "手劲": (r"(?:握紧|攥紧|松开|松了)(?=.{0,8}(?:手|指))", r"手|指|掌|拳", r"扣|握|攥|拢|压|紧|松|放|滑|开"),
+    "愣怔": (r"怔了|愣了|一怔|一愣", r"目光|脸|眼|眉|嘴|唇|神情", r"停|凝|滞|僵|愣|怔|顿"),
+    "摇头": (r"摇头", r"头|脸|眼|下颌", r"摇|摆|甩"),
+    "落泪": (r"(?:眼泪|泪珠|泪水).{0,6}(?:掉|滚|落|滑|流)", r"眼|脸|泪|颊|下颌", r"落|掉|滑|滚|流"),
+}
+
+
+def acting_cues(story):
+    for line in story.splitlines():
+        if line.startswith("#") or re.match(r"^[^：:]{1,16}[：:]\s*“", line):
+            continue
+        for phrase in re.split(r"[，。！？；]", line):
+            for kind, (pattern, _, _) in BEATS.items():
+                if re.search(pattern, phrase):
+                    yield kind, phrase.strip()
+
+
+def acting_errors(cards, story, report):
+    pending = list(acting_cues(story))
+    prior, used = (0, 0), set()
+    names = {name for card in cards.values() for name, _ in TITLE.findall(card["第一帧画面"])}
+    for line in report.splitlines():
+        if not re.match(r"^- \[.\] 表演｜", line):
+            continue
+        fields = [x.strip() for x in line[6:].split("｜")[1:]]
+        if len(fields) != 10 or not line.startswith("- [x] ") or any(
+                not x or PLACEHOLDER.fullmatch(x) for x in fields):
+            yield "表演核验缺项或未签收"
+            continue
+        kind, fact, actor, trigger, n, span, start, change, focus, result = fields
+        key = f"{actor}「{fact}」镜{n}"
+        cue = (kind, fact)
+        if cue in pending:
+            if cue != pending[0]:
+                yield key + " 未按原剧情次序核验"
+            pending.remove(cue)
+            named = max((x for x in names if fact.startswith(x)), key=len, default="")
+            if named and named != actor:
+                yield key + " 表演主体应为" + named
+        elif kind != "补录" or len(fact) < 2 or fact not in story:
+            yield key + " 原剧情表演依据重复或错位"
+            continue
+        card = cards.get(n)
+        times = re.fullmatch(r"(\d+(?:\.\d+)?)-(\d+(?:\.\d+)?)", span)
+        if not card or not times:
+            yield key + " 缺有效正戏镜号或镜内秒区间"
+            continue
+        a, b = map(float, times.groups())
+        if not 0 <= a < b <= float(card["自然预估时长"].removesuffix("秒")):
+            yield key + " 表演区间超出本镜"
+        if kind != "补录":
+            if (int(n), a) < prior:
+                yield key + " 表演先后颠倒，核对触发顺序"
+            prior = int(n), a
+        action = narration(card)
+        frame = card["第一帧画面"]
+        if (n, change) in used or len(change) < 4 or change not in action or not performance(change):
+            yield key + " 缺独立画面演变过程，不能借用另一项表演"
+        used.add((n, change))
+        before = card["画面演变"].partition(change)[0]
+        if len(trigger) < 2 or trigger not in before:
+            yield key + " 触发证据缺失或晚于反应"
+        if len(start) < 2 or (start not in frame and start not in action.partition(change)[0]):
+            yield key + " 缺变化前的起态"
+        if len(focus) < 3 or (focus not in card["构图与焦点"] and
+                             (focus not in action or not FOCUS.search(focus))):
+            yield key + " 无法定位焦点或景深"
+        if result.startswith("替代·"):
+            contrast = result.split("·")[1:]
+            if len(contrast) != 3 or len(set(contrast)) != 3 or not all(art_result(x, story) for x in contrast):
+                yield key + " 留白须对照直接拍法、损失和替代收益"
+            continue
+        if len(result) < 2 or result not in action[action.find(change):] or result == start:
+            yield key + " 缺可见落态"
+        person = dict(frame_fields(card)[1]).get(actor, [])
+        visible = "".join(v for _, v in person)
+        lead = action.partition(change)[0].split("。")[-1]
+        if actor not in lead + change or not (person or actor in action.partition(change)[0]):
+            yield key + " 须定位本人及其动作"
+        if kind in BEATS:
+            _, part, motion = BEATS[kind]
+            if (not re.search(part, visible + lead)
+                    or not re.search(part, change) or not re.search(motion, change)
+                    or re.search(r"画外|框外|看不见|已(?:经)?(?:收|没|握|松|攥)|早就|始终没", change)
+                    or (kind == "收笑" and re.search(r"手部特写|只拍手", card["景别"])
+                        and not re.search(r"上摇|移到脸|拉远|入画", action))
+                    or (kind == "手劲" and not re.search(
+                        r"松|放|开|滑" if "松" in fact else r"扣|握|攥|拢|压|紧", change))
+                    or re.search(r"虚掉|退虚|焦外|失焦|模糊|遮住", focus)):
+                yield key + " 身体部位不可辨或只有结果，重写镜内表演"
+    for kind, fact in pending:
+        yield f"缺原剧情表演「{fact}」的{kind}过程与可见性核验"
+
+
 def sheet(body, story, scene):
     cards = list(read_cards(body))
     title = f"# 场{scene} 逐镜核验 {digest(body.strip())} {digest(story.strip())}"
@@ -226,6 +325,9 @@ def sheet(body, story, scene):
     lines.append("逐句核对。引开口前具体演法和发声后的反应或有意不应，可接下一镜首拍。")
     for key, actor, words, _, _ in dialogue_windows(cards):
         lines.append(f"- [ ] {key}｜{actor}｜〈说〉｜〈听〉")
+    lines.append("按原剧情逐项核表演。类别｜原句短引｜角色｜触发短引｜镜号｜镜内起止秒｜起态｜本人变化｜焦点｜落态。漏检另加补录行。")
+    for kind, phrase in acting_cues(story):
+        lines.append(f"- [ ] 表演｜{kind}｜{phrase}" + "｜" * 8)
     lines.extend(["按戏剧节拍增加行，按序覆盖全场。起镜-止镜｜剧情事实｜起镜设计｜止镜兑现｜观众体验｜定案编号｜镜号·定案声画原文｜撤去后改拍什么｜具体损失",
                   "- [ ] 导演选择" + "｜" * 9])
     return "\n".join(lines) + "\n"
@@ -260,6 +362,8 @@ def verify(body, story, scene, report, choices=None):
     todo = {c["编号"]: c for c in cards}
     speeches = {key: (actor, before, response) for key, actor, _, before, response in dialogue_windows(cards)}
     all_shots = todo.copy()
+    for problem in acting_errors(all_shots, story, report):
+        yield "分镜 表演退回重写：" + problem
     results = set()
     next_shot, decisions = 1, set()
     beat = 0
@@ -267,6 +371,8 @@ def verify(body, story, scene, report, choices=None):
         if not line.startswith("- ["):
             continue
         n, *fields = (v.strip() for v in line[6:].split("｜"))
+        if n == "表演":
+            continue
         if n.startswith("说听"):
             ref = speeches.pop(n, None)
             if (not ref or not line.startswith("- [x] ") or len(fields) != 3

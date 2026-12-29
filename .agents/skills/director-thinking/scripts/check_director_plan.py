@@ -1377,8 +1377,8 @@ def check_execution(text: str, ref_dir: Path, scene=None, check_story=False):
     report = header[1].strip()
     rows = [line.strip() for line in report.splitlines() if line.strip()]
     complete = "模式：完整创作" in rows
-    if not complete and "模式：局部调整" not in rows:
-        issues.append("未标明创作模式")
+    if sum(r in {"模式：完整创作", "模式：局部调整"} for r in rows) != 1:
+        issues.append("需标明唯一创作模式")
     scopes = set(re.findall(r"场(\d+)", next((r for r in rows if r.startswith("范围：")), "")))
     scenes = {n: body for n, _, body in split_scenes(text)[0]}
     if not scopes or scopes - scenes.keys():
@@ -1386,24 +1386,42 @@ def check_execution(text: str, ref_dir: Path, scene=None, check_story=False):
     if scene and f"{int(re.sub('[^0-9]', '', scene)):02d}" not in scopes:
         issues.append("记录未覆盖指定场次")
     active = set()
-    for i in range(1, 9):
-        found = [r.split("｜", 2) for r in rows if r.startswith(f"{i:02} ")]
-        if len(found) != 1 or len(found[0]) != 3 or not found[0][2].strip():
-            issues.append(f"模块{i:02} 缺项、重复或缺少结果")
-            continue
-        state = found[0][1]
-        if state == "已执行":
-            active.add(i)
-        elif complete or i == 8 or state != "未涉及":
-            issues.append(f"模块{i:02} 未完成")
-    if not active - {8} and not complete:
-        issues.append("局部调整缺少实际参与的专业模块")
+    by_scene = "记录：按场" in rows
+    if by_scene:
+        if any(re.match(r"0[1-8] ", row) for row in rows):
+            issues.append("按场记录不能混用八项记录")
+    else:
+        # 旧稿仍按原有八项签署结果检查。
+        for i in range(1, 9):
+            found = [r.split("｜", 2) for r in rows if r.startswith(f"{i:02} ")]
+            if len(found) != 1 or len(found[0]) != 3 or not found[0][2].strip():
+                issues.append(f"模块{i:02} 缺项、重复或缺少结果")
+                continue
+            state = found[0][1]
+            if state == "已执行":
+                active.add(i)
+            elif complete or i == 8 or state != "未涉及":
+                issues.append(f"模块{i:02} 未完成")
+        if not active - {8} and not complete:
+            issues.append("局部调整缺少实际参与的专业模块")
+    # 引用可以省略，写出的每条仍须可追溯。
+    for row in rows:
+        if row.startswith(("手法参考｜", "导演取舍｜", "剧情补充｜")):
+            location = re.fullmatch(r"场(\d+)拍\d+", row.split("｜")[1])
+            if not location or location[1] not in scopes:
+                issues.append(f"记录位置无效或超出范围：{row}")
     for n in scopes & scenes.keys():
         shots = {int(x) for x in re.findall(r"^\s*\|\s*(\d+)\s*\|", scenes[n], re.M)}
         if MARK.search(scenes[n]):
             shots = {int(match[1]) for match in TITLE.finditer(scenes[n])}
-        required = (["二度创作", "增镜取舍"] if 4 in active else [])
-        if check_story and 4 in active:
+        has_story = any(row.startswith(f"剧情补充｜场{n}拍") for row in rows)
+        if by_scene:
+            required = ["导演取舍"]
+            review_story = complete or has_story
+        else:
+            required = ["二度创作", "增镜取舍"] if 4 in active else []
+            review_story = 4 in active
+        if check_story and review_story:
             required.append("剧情补充")
             states = set()
             for row in rows:
@@ -1416,7 +1434,7 @@ def check_execution(text: str, ref_dir: Path, scene=None, check_story=False):
                     states.add(fields[2])
             if len(states & {"新增", "未新增"}) != 1:
                 issues.append(f"场{n} 需明确本次新增内容或未新增的理由，两者不可同时出现")
-        if active & {4, 5}:
+        if any(row.startswith(f"手法参考｜场{n}拍") for row in rows):
             required.append("手法参考")
         for name in required:
             entries = [r.split("｜") for r in rows if r.startswith(name + "｜场" + n)

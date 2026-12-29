@@ -72,6 +72,14 @@ if __name__ == "__main__":
     if problems:
         p.error("不能组装，先修原镜并复验：" + "；".join(problems))
     plan = compose(source, a.scene, a.additions.read_text(encoding="utf-8"))
+    from group_story import verify, scene_story
+    story = a.story or scene_story(a.output, a.scene)
+    if not a.story and not story.is_file():
+        story = (a.work or a.additions.parent) / f"场{a.scene:02d}-采用剧情.md"
+    try:
+        verify(plan, story.read_text(encoding="utf-8"))
+    except (ValueError, OSError) as exc:
+        p.error("不能组装，请按生成组核对最终原文：" + str(exc))
     from design_review import leaked_records
     if leaked_records(plan):
         p.error("禁止组装含内部三案或反事实记录的交付稿")

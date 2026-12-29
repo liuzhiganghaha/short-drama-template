@@ -73,6 +73,8 @@ def audit(source, plan, scene):
         additions = "\n\n".join(BLOCK.findall(plan))
         if not vertical or compose(source, scene, additions) != plan:
             errors.append("导演原文、格式或执行块位置改变，请恢复原稿，必要修订写入执行块")
+    from group_story import execution_only
+    plan = execution_only(plan)
     source_map = {r["编号"]:r for r in original}
     if len(source_map)!=len(original):
         errors.append("导演稿镜号重复")
@@ -149,6 +151,7 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("plan",type=Path)
     parser.add_argument("--source",type=Path)
+    parser.add_argument("--story",type=Path,help="默认核对本集最终稿")
     args=parser.parse_args()
     try:
         scene=re.search(r"场(\d+)",args.plan.name)
@@ -158,6 +161,8 @@ if __name__=="__main__":
         from upload_manifest import check_plan
         text=args.plan.read_bytes().decode("utf-8")
         errors,review,counts=audit(source.read_bytes().decode("utf-8"),text,scene[1])
+        from group_story import check_project
+        check_project(text, args.plan, args.story)
         errors.extend(check_plan(text,args.plan))
     except (KeyError,ValueError,OSError,ArithmeticError) as err:
         parser.error(str(err))

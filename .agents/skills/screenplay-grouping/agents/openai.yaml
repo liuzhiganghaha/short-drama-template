@@ -1,0 +1,4 @@
+interface:
+  display_name: "剧情分组与接点"
+  short_description: "按自然接点划分可拍剧情，估算每组表演时间，保留原文并写清前后组如何接戏。"
+  default_prompt: "用 $screenplay-grouping 把这份可拍剧情按自然接点分组，逐组估时，原文不动，写清每个交界处留下什么、下组怎么接。"

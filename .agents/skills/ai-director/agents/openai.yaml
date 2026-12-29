@@ -1,0 +1,6 @@
+interface:
+  display_name: "全能 AI 导演"
+  short_description: "单集导演思考、导演版可拍剧本、五节分镜与剪辑切点"
+  default_prompt: "用 $ai-director 完成本集导演思考。按节拍查武器库并保留选择依据，首帧逐人定站位、视线和可见表情，逐镜核能否独立生图。直接继承未改的站位、神态、演法与读法。交付导演稿和记录位置后结束。"
+policy:
+  allow_implicit_invocation: false

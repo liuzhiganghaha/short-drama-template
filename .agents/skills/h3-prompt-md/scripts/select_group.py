@@ -5,8 +5,16 @@ import sys
 from pathlib import Path
 
 
-def groups(plan):
+DIRECTOR = str(Path(__file__).resolve().parents[2] / "ai-video-continuity-director/scripts")
+if DIRECTOR not in sys.path:
+    sys.path.insert(0, DIRECTOR)
+from group_story import check_project, context, execution_only
+
+
+def groups(plan, story_path=None):
     text = plan.read_text(encoding="utf-8")
+    check_project(text, plan, story_path)
+    text = execution_only(text)
     heads = list(re.finditer(r"(?m)^#{2,5}\s+生成组\s+(\d{2}[A-Z]+)\b", text))
     blocks = {h[1]: text[h.end():heads[i+1].start() if i+1<len(heads) else None]
               for i,h in enumerate(heads)}
@@ -68,9 +76,6 @@ def dependency_issues(plan, key, row, block):
                     yield suffix + "目录版本与总览不符"
     paths = {plan.parent.parent / rel for rel in frames}
     if "#### 本组完整上传素材表" in block:
-        scripts = str(Path(__file__).resolve().parents[2] / "ai-video-continuity-director/scripts")
-        if scripts not in sys.path:
-            sys.path.insert(0, scripts)
         from upload_manifest import check, read
         errors = check(block, plan)
         if errors:
@@ -114,6 +119,8 @@ def select(items, after=None, ready=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("plan",type=Path)
+    parser.add_argument("--context", type=str.upper, help="只展开该组最终原文、执行信息及对应五节原镜")
+    parser.add_argument("--story", type=Path, help="指定正式采用稿，默认本集最终稿")
     parser.add_argument("--after",type=str.upper)
     parser.add_argument("--ready",action="store_true")
     parser.add_argument("--all",action="store_true")
@@ -122,7 +129,12 @@ if __name__ == "__main__":
     if args.status and (args.after or args.ready):
         parser.error("--status 查看整场，不能同时筛选 --after 或 --ready")
     try:
-        items = groups(args.plan)
+        if args.context:
+            if args.after or args.ready or args.all or args.status:
+                parser.error("--context 单独使用，不能同时筛选")
+            print(context(args.plan, args.context, args.story))
+            raise SystemExit(0)
+        items = groups(args.plan, args.story)
         result = items if args.status else select(items,args.after,args.ready)
     except (OSError,ValueError) as error:
         parser.error(str(error))

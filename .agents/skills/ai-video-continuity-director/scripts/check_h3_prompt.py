@@ -1686,6 +1686,8 @@ def extract_group_block(input_text: str, group: Optional[str]) -> Tuple[str, boo
     `02G` vs `02G2` vs `02G-0`. Preserves child subheadings inside the matched card.
     Returns (scope_text, found, has_duplicates).
     """
+    from group_story import execution_only
+    input_text = execution_only(input_text)
     if not group:
         return input_text, True, False
     lines = input_text.splitlines(keepends=True)
@@ -2800,6 +2802,7 @@ def main() -> int:
         default=None,
         help="Target group id inside the input file (e.g. 02A, 02C-0, 02G2).",
     )
+    parser.add_argument("--story", type=Path, help="指定采用剧情，默认核对本集最终稿")
     parser.add_argument("--previous", type=Path, help="紧邻前组的正式提示词，用于核对音色编号。")
     parser.add_argument("--assets", type=Path, default=None, help="Path to docs/资产信息.md (auto-discovered if omitted).")
     parser.add_argument("--check-submit", action="store_true", help="已知面板超时按错误处理")
@@ -2889,6 +2892,17 @@ def main() -> int:
     errors.extend(ph_errors)
     warnings.extend(ph_warnings)
 
+    if args.input and args.input.is_file():
+        from group_story import check_project, check_prompt_story
+        try:
+            checked = check_project(args.input.read_text(encoding="utf-8"), args.input, args.story)
+            if checked and args.group not in checked:
+                raise ValueError("请用 --group 指定有最终原文的生成组")
+            if checked:
+                check_prompt_story(full_text, _remarks_after, checked[args.group])
+        except (ValueError, OSError) as exc:
+            print("ERROR 最终原文核对失败，退回分组：" + str(exc))
+            return 1
     if args.input:
         errors.extend(check_fixed_dialogue_blocks(timeline, args.input, args.group))
 

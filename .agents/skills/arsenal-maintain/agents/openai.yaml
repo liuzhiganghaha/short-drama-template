@@ -1,0 +1,5 @@
+interface:
+  display_name: "导演武器库维护"
+  short_description: "增补专业知识、核对原卡与镜次条件、重建索引并复验导演检索"
+policy:
+  allow_implicit_invocation: false

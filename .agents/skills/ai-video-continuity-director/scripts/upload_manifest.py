@@ -34,7 +34,7 @@ def project(rows,plan,prompt):
             for label,_,path,usage,_ in rows]
 
 
-def check(scope,plan,prompt=None,actual=None,assets=None):
+def check(scope,plan,prompt=None,actual=None,assets=None,group=None):
     try:
         rows=read(scope)
     except ValueError as exc:
@@ -71,6 +71,14 @@ def check(scope,plan,prompt=None,actual=None,assets=None):
         if frame:
             role=frame[1]
             frame_order.append((label,role))
+            pending = re.search("待截|待核|待确认", origin)
+            if role == "全景尾帧" and not pending and (group or (plan.is_file() and "上传表版本：1" in plan.read_text(encoding="utf-8"))):
+                from take_review import verify_reference
+                target = re.search(r"(?:生成组\s+|h3_提示词/)(\d{2}[A-Z]+)(?:_|\b)", scope)
+                try:
+                    verify_reference(plan, resolved, group or (target and target[1]), usage, origin)
+                except (OSError, ValueError, TypeError, KeyError) as exc:
+                    errors.append(label + " 站位引用退回 " + str(exc))
             word={"剧情尾帧":"首帧","剧情尾帧白描":"白描","全景尾帧":"站位"}[role]
             if word not in usage:
                 errors.append(label+" 动态帧用途须标明"+word)
@@ -117,6 +125,8 @@ def check(scope,plan,prompt=None,actual=None,assets=None):
 
 def check_plan(text,plan):
     from check_handoff import table
+    from group_story import execution_only
+    text = execution_only(text)
     assets={row["编号"]:(plan.parent/row["相对路径或无图描述"].strip("`")).resolve()
             for row in table(text,"编号") if "相对路径或无图描述" in row and not row["相对路径或无图描述"].startswith("无图")}
     parts=re.split(r"(?m)^###\s+生成组\s+(\d+[A-Z]+)\b",text)
@@ -126,7 +136,7 @@ def check_plan(text,plan):
             if TITLE in text or "上传表版本：1" in text:
                 errors.append(group+" 缺少完整上传表")
             continue
-        errors.extend(group+" "+msg for msg in check(scope,plan,assets=assets))
+        errors.extend(group+" "+msg for msg in check(scope,plan,assets=assets,group=group))
     return errors
 
 
