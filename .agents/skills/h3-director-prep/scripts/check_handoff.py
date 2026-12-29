@@ -79,11 +79,21 @@ def audit(source, plan, scene):
     parts = re.split(r"(?m)^###\s+生成组\s+(\d+[A-Z]+)\b",plan)
     if [r["组号"] for r in overview]!=parts[1::2] or len(set(parts[1::2]))!=len(overview):
         errors.append("总览与生成组标题顺序、数量或唯一性不符")
+    from lint_director import VERSION
+    from check_director_plan import ASSET
+    from upload_manifest import read
+    guarded = VERSION in matches[0]
+    if guarded and not copied:
+        errors.append("新版导演稿必须按原文复制并插入执行块")
+    bound = {r["编号"] for r in table(matches[0], "编号")
+             if r.get("相对路径或无图描述","").startswith("`") and "仅勘景" not in r.get("用途与适用范围","")}
     seen, seconds = [], {}
+    checks = []
     speeches = {key: [] for key in source_map}
     for entry,scope in zip(overview, parts[2::2]):
         group=entry["组号"]
         rows=timeline(scope)
+        checks.append((group, scope, rows))
         if copied and "执行镜号" not in scope:
             errors.append(group+" 缺执行时间表")
         if not rows:
@@ -99,6 +109,14 @@ def audit(source, plan, scene):
         if not re.search(r"(?m)^[- *]*(?:生成模式[：:]\s*)?(?:Ref2VA|I2VA|FL2VA)\b",scope):
             review.append(group+" 需确认出词模式")
         ids=[row["源镜号"] for _,_,row in rows]
+        if guarded and re.search(r"(?m)^[- *]*(?:生成模式[：:]\s*)?Ref2VA\b",scope):
+            uploaded = {code for _, codes, *_ in read(scope) for code in codes.split("、")}
+            need = {code for key in ids if key in source_map
+                    for code in ASSET.findall(source_map[key]["使用素材"]) if code in bound}
+            if need - uploaded:
+                errors.append(group+" 完整源镜漏挂素材 "+"、".join(sorted(need-uploaded)))
+        elif guarded and not re.search(r"(?m)^[- *]*(?:生成模式[：:]\s*)?(?:I2VA|FL2VA)\b",scope):
+            errors.append(group+" 未声明有效模式")
         listed=re.findall(r"(?<![\d.])\d{2,}[a-z]?",re.sub(r"[（(].*?[）)]","",entry["源镜及区间"]))
         if ids!=listed:
             review.append(group+" 核对总览源镜区间与逐镜表 "+str(ids))
@@ -128,6 +146,8 @@ def audit(source, plan, scene):
             changed=[k for k in compare if re.sub(r"\s+|<br\s*/?>", "", row[k]) != re.sub(r"\s+|<br\s*/?>", "", source_map[base][k])]
             if changed:
                 review.append(group+" "+key+(" 拆镜" if base!=key else " 改动")+"待对照 "+"/".join(changed))
+    from performance import prep
+    prep(matches[0], checks, errors, review)
     expected=[]
     for key,row in source_map.items():
         count=sum(bool(re.fullmatch(re.escape(key)+"[a-z]?",x)) for x in seen)
@@ -149,6 +169,7 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("plan",type=Path)
     parser.add_argument("--source",type=Path)
+    parser.add_argument("--script",type=Path)
     args=parser.parse_args()
     try:
         scene=re.search(r"场(\d+)",args.plan.name)
@@ -157,7 +178,10 @@ if __name__=="__main__":
         source=args.source or args.plan.with_name("H3导演思考.md")
         from upload_manifest import check_plan
         text=args.plan.read_bytes().decode("utf-8")
-        errors,review,counts=audit(source.read_bytes().decode("utf-8"),text,scene[1])
+        from copy_scene import prepare_source
+        script=args.script.read_text(encoding="utf-8-sig") if args.script else None
+        source_text=prepare_source(source,scene[1],args.plan,script)
+        errors,review,counts=audit(source_text,text,scene[1])
         errors.extend(check_plan(text,args.plan))
     except (KeyError,ValueError,OSError,ArithmeticError) as err:
         parser.error(str(err))

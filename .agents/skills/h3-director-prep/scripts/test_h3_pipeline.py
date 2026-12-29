@@ -24,7 +24,7 @@ REPO_ROOT = Path(__file__).resolve().parents[4]
 CHECK_H3_PATH = REPO_ROOT / ".agents/skills/h3-director-prep/scripts/check_h3_prompt.py"
 CHECK_PLAN_PATH = REPO_ROOT / ".agents/skills/director-thinking/scripts/check_director_plan.py"
 U08_PATH = REPO_ROOT / ".agents/skills/05-scsp/scripts/u08.py"
-DIRECTOR_REF_DIR = REPO_ROOT / ".agents/skills/director-thinking/references"
+DIRECTOR_REF_DIR = REPO_ROOT / ".agents/skills/director-thinking/data/共享"
 EP24_DIR = REPO_ROOT / "第24集"
 
 

@@ -1368,6 +1368,16 @@ def check_upload_assets_and_multiview(
         group_scope, found_group, _ = extract_group_block(input_path.read_text(encoding="utf-8"), group)
         if not found_group:
             group_scope = ""
+    if group_scope and input_path and "执行镜号" in group_scope:
+        from check_handoff import timeline
+        from performance import prompt
+        detail = sections.get("detailed_description", "")
+        shots = {n:detail[a:b] for n,_,a,b in split_timeline_shots(detail)}
+        try:
+            errors.extend(prompt(input_path.read_text(encoding="utf-8"), group_scope,
+                                 timeline(group_scope), shots, outside_text, sections))
+        except (ValueError,KeyError) as exc:
+            errors.append("HP502 执行时间表错误 "+str(exc))
     need_story, need_pano, primary = parse_inbound_tail_switches(group_scope)
     errors.extend(check_tail_cycle(primary, story_uploads, sketches, mode, sections))
 
