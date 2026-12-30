@@ -8,9 +8,11 @@
 
 ## 项目输入
 
-项目出词直接读取本集 `docs/场NN_H3最终导演思考.md` 的场头、素材白名单、总览、目标组完整分镜及前后接点，核对该组实际参考图、音色和所需采用版尾帧。按场稿指定路径交付英文六段式 Markdown，保留原语台词和项目禁配乐要求。缺必需素材时说明缺项，不猜写。
+从导演口述出词时，先走[口述入口](../SKILL.md#先判断是否从导演口述出词)。没有场稿时用口述中的剧情、素材、拍法和衔接直接转写。有场稿时仍按场稿校对。按[共享口述规则](../../h3-prompt-writing/references/导演口述识别与转写.md)使用 Prep 的固定槽位及口述渲染脚本，保留本规范的六段式 Markdown 与项目校验。此路径只渲染一次，不再运行下方的场稿渲染命令。
 
-项目 Ref2VA 只在命中出向站位尾镜、入向全景图、剧情首帧或白描时读取[固定模板及英文槽位](../../ai-video-continuity-director/references/分镜与交接模板.md)，分别使用模板 1、模板 2、模板 2B 或白描规则。按最终导演思考开关和采用图填写临时稿，在 `h3-prompt-md` 目录运行 `python3 ../ai-video-continuity-director/scripts/render_fixed.py 临时稿.md 新稿.md`，再按[交付要求](../SKILL.md)用 `../ai-video-continuity-director/scripts/check_h3_prompt.py` 校验，修正并复验。固定句不得自由翻译或因篇幅省略。原剧情尾帧作首帧时，模板 2B 的任务前缀、摘要引用和首镜开头优先于下文通用规则。白描和站位图均不得当首帧。其余镜头按原规则写。
+常规场稿出词直接读取本集 `docs/场NN_H3最终导演思考.md` 的场头、素材白名单、总览、目标组完整分镜及前后接点，核对该组实际参考图、音色和所需采用版尾帧。按场稿指定路径交付英文六段式 Markdown，保留原语台词和项目禁配乐要求。缺必需素材时说明缺项，不猜写。
+
+常规场稿 Ref2VA 只在命中出向站位尾镜、入向全景图、剧情首帧或白描时读取[固定模板及英文槽位](../../ai-video-continuity-director/references/分镜与交接模板.md)，分别使用模板 1、模板 2、模板 2B 或白描规则。按最终导演思考开关和采用图填写临时稿，在 `h3-prompt-md` 目录运行 `python3 ../ai-video-continuity-director/scripts/render_fixed.py 临时稿.md 新稿.md`，再按[交付要求](../SKILL.md)用 `../ai-video-continuity-director/scripts/check_h3_prompt.py` 校验，修正并复验。固定句不得自由翻译或因篇幅省略。原剧情尾帧作首帧时，模板 2B 的任务前缀、摘要引用和首镜开头优先于下文通用规则。白描和站位图均不得当首帧。其余镜头按原规则写。
 
 ## 交付格式
 

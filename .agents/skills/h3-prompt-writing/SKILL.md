@@ -1,11 +1,17 @@
 ---
 name: h3-prompt-writing
-description: Write MiniMax H3 video generation prompts for T2VA, I2VA, FL2VA, L2VA, and Ref2VA. Use when rewriting multimodal requests into H3 prompt structures, composing integrated_multimodal_description, overall_soundscape, and non_diegetic_music, aligning keyframes, or defining reference labels for images, videos, and audio.
+description: 将分组导演口述转为 H3 提示词，按语义识别剧情首帧、全景站位参考和另拍站位尾镜，自动套用项目固定模板。也适用于 MiniMax H3 的 T2VA、I2VA、FL2VA、L2VA、Ref2VA 提示词编写、多模态参考标签、关键帧对齐和声音设计。
 metadata:
-  compatibility: Portable to any agent that can read local files — no external API calls, MiniMax Hub tools, or proprietary runtime required. The agents/openai.yaml file only adds optional ChatGPT/Codex UI metadata; it does not restrict the skill to OpenAI agents.
+  compatibility: 普通改写可独立使用。项目口述自动渲染和校验需 Python 3 及同级 h3-director-prep，无需外部 API。
 ---
 
 # H3 Prompt Writing
+
+## 项目导演口述入口
+
+收到分组口述、接戏要求、剧情尾帧或站位图时，先读[导演口述识别与转写](references/导演口述识别与转写.md)。通读本组与相邻衔接说明，按共享规则保留台词读法、肢体细节、听者反应与触发时机，分清导演指令和角色发言。主动识别意图并完成固定模板的选用、填充、渲染与校验。无需用户点名模板或重复说明。项目内与 Prep 共享固定文本。普通独立请求仍走原有模式。
+
+独立口述直接按共享规则转写英文六段式，不要求另建场稿。口述渲染仅执行一次。已有正式场稿时同时核对下文项目要求与采用版本。
 
 新版五节原镜的 Ref2VA 场稿须先核来源和本组依赖。只给执行块“对白核对”逐句分配新对白与音色。遇“后期核对”，屏显原字保留在画面或后期贴字，复听留出回贴时点且人物不重说。不要复制来源标记进提示词，也不能漏掉同镜其余新台词。
 
@@ -77,7 +83,7 @@ Read `references/ref-en.txt` for label rules, retention analysis, and complete e
 - Avoid plot summaries, unresolved reference labels, and timing that does not match the requested duration.
 - 整组总时长（文件头与 `summary:` 换行后的第一行）一律写整数秒并向上取整，例如 13.4 秒写成 14 秒；内部关键时码可保留小数，但不得超过总时长。Ref2VA 须保持 `summary:` 单独成行后再换行写时长，输出成项目 `h3_提示词/*.md` 时上传顺序表写裸标签 `Picture 1` / `Audio 1` 与相对路径 `../资产/...` 以兼容 `05-scsp/scripts/u08.py`。
 ## Tips for Better Results
-- Always match the total duration of the description to the requested video length (4–15 integer seconds; up to 18 integer seconds when the active workflow supports 18s and the clip ends with a 3-second static high-angle wide staging tail shot; stay within 15s on 15s-capped workflows).
+- 正戏按 4–15 秒规划。仅在另拍 3 秒站位尾镜时，总时长可达 18 秒，并核对目标提交端上限。
 - Keep reference labels consistent (e.g. `<Picture 1>`, `<Video 1>`, `<Audio 1>`) across every section.
 - Prefer concrete visual and audio details over abstract words like "cinematic" or "beautiful".
 - When using keyframes (I2VA / FL2VA / L2VA), clearly state how the first and/or last frame connects to the timeline.
