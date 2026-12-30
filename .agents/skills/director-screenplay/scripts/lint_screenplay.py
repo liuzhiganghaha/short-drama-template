@@ -3,14 +3,16 @@
 
 import argparse
 import json
-import math
 import os
 import re
 import sys
 import tempfile
 from pathlib import Path
 
-GROUP = re.compile(r"### 第([0-9]{2,})组")
+GROUP_TITLE = re.compile(
+    r"^(?:#{1,6}\s*)?[*_【\[]*\s*第\s*[0-9零〇一二三四五六七八九十百]+\s*组"
+    r"(?:[甲乙丙丁A-Za-z])?(?:$|[\s｜|·:：、（(】\]*_—-])"
+)
 QUOTE = re.compile(r'([^：:“”"\n]+?)[：:]\s*[“"](.+)[”"]')
 NUMBER = r"[0-9零〇一两二三四五六七八九十百半]+(?:\.\d+)?"
 DURATION = rf"{NUMBER}\s*(?:秒钟?|分钟|[sS](?![a-zA-Z]))"
@@ -84,10 +86,10 @@ def split_opening(body, marker, reject):
     return [], []
 
 
-def validate(source, draft, review, start=1):
+def validate(source, draft, review):
     issues = []
-    expected, actual, groups = [], [], []
-    src = [x.strip() for x in source.splitlines() if x.strip()]
+    expected, actual, body = [], [], []
+    src = [x.strip() for x in source.splitlines() if x.strip() and not GROUP_TITLE.match(x.strip())]
     lines = [(i, x.strip()) for i, x in enumerate(draft.splitlines(), 1) if x.strip()]
     if not src:
         issues.append("原稿为空")
@@ -115,23 +117,15 @@ def validate(source, draft, review, start=1):
     original_sides = set(LIMB.findall("\n".join(x for x in src if not speech(x))))
     story_sides = set()
     for n, line in lines:
-        match = GROUP.fullmatch(line)
-        if match:
-            key = f"第{start + len(groups):02d}组"
-            if line != f"### {key}":
-                issues.append(f"行{n} 组号应为{key}")
-            groups.append((key, []))
+        if GROUP_TITLE.match(line):
+            issues.append(f"行{n} 去掉组号，按场连续写正文")
             continue
-        if not groups:
-            issues.append(f"行{n} 正文须从纯组号标题开始，不显示估时")
-            continue
-        key, body = groups[-1]
         item = speech(line)
         body.append((n, line, item))
         if item:
-            actual.append((key, n, item))
+            actual.append((n, item))
             if not re.fullmatch(r'[^：:”“"]+：“.+”', line):
-                issues.append(f"{key} 行{n} 对白用中文冒号、双引号，独立成行")
+                issues.append(f"行{n} 对白用中文冒号、双引号，独立成行")
         else:
             clean = re.sub(r"[\s>*_#\-【】\[\]`]", "", line)
             story_times.extend(timings(line))
@@ -141,183 +135,169 @@ def validate(source, draft, review, start=1):
                 or LABEL.match(clean)
                 or (line not in src and ESTIMATE.search(clean))
             ):
-                issues.append(f"{key} 行{n} 去掉估时、栏目或技术标记，保留连续正文")
+                issues.append(f"行{n} 去掉估时、栏目或技术标记，保留连续正文")
             if re.search(r'[：:]\s*[“"]', line):
-                issues.append(f"{key} 行{n} 疑似对白未独立成行")
-    if not groups:
-        issues.append("缺少分组正文")
+                issues.append(f"行{n} 疑似对白未独立成行")
+    if not body:
+        issues.append("缺少本场正文")
+        return issues
     if original_times != story_times:
         issues.append("核对原戏中的计时、等待与停顿，勿增删或显示制作估时")
     if original_sides - story_sides:
         issues.append("缺少原稿指定的身体部位：" + "、".join(sorted(original_sides - story_sides)))
     for i in range(max(len(expected), len(actual))):
         want = expected[i] if i < len(expected) else None
-        key, n, got = actual[i] if i < len(actual) else ("末组", "末", None)
+        n, got = actual[i] if i < len(actual) else ("末", None)
         if want != got:
-            issues.append(f"{key} 行{n} 第{i + 1}句说者、原词、标点或声源不符，原稿{want}，候选{got}")
+            issues.append(f"行{n} 第{i + 1}句说者、原词、标点或声源不符，原稿{want}，候选{got}")
             break
-    if not isinstance(review, list) or len(review) != len(groups):
-        issues.append("缺少逐组复核证据，须按顺序每组一条")
+    if not isinstance(review, dict):
+        issues.append("每场须提供一个复核对象")
         return issues
+    if "估时" in review or "接续" in review:
+        issues.append("本场复核无需分组估时或组间接续，请移除旧字段")
 
-    previous = {}
-    previous_prose = []
-    previous_body = []
-    for (key, body), record in zip(groups, review):
+    reject = issues.append
+    prose = [(n, text) for n, text, item in body if not item]
+    dialogue = [(n, item) for n, _, item in body if item]
+    if not prose:
+        reject("缺少可见位置与表演")
+    for no, paragraph in prose:
+        # 对白另行逐字校验，句内引用的原词也不是站位指令。
+        narration = re.sub(r'“[^”]*”|"[^"]*"', " ", paragraph)
+        ambiguous = UNCLEAR_DISTANCE.search(narration)
+        if ambiguous:
+            reject(f"行{no}「{ambiguous[0]}」用模糊步数定位，"
+                   "请用固定参照写清左右和前后，保留原戏走动")
 
-        def reject(message):
-            issues.append(f"{key} {message}")
+    def evidence(value, label, rows=prose):
+        if isinstance(value, str) and len(value.strip()) >= 2:
+            for no, text in rows:
+                if value in text:
+                    return no
+        reject(f"{label}缺正文原句依据「{value}」")
+        return -1
 
-        if not isinstance(record, dict) or not body:
-            reject("空组或复核格式错误")
+    actors = review.get("人物")
+    if not isinstance(actors, dict):
+        reject("人物必须逐人登记")
+        return issues
+    if not actors:
+        evidence(review.get("空景"), "无人场景")
+    contacts = review.get("手物", [])
+    if not isinstance(contacts, list) or not all(isinstance(q, str) for q in contacts):
+        reject("手物证据须为动作引文列表")
+        contacts = []
+    for quote in contacts:
+        evidence(quote, "手物接触")
+    # 同一个部位可在定位、表演或另录的接触动作中核实，不要求重复摘录。
+    cited = contacts + [
+        q
+        for fields in actors.values()
+        if isinstance(fields, list)
+        for q in fields
+        if isinstance(q, str)
+    ]
+    sides = set(LIMB.findall("\n".join(t for _, t in prose)))
+    missing = sides - set(LIMB.findall("\n".join(cited)))
+    if missing:
+        reject("缺手物或受力证据：" + "、".join(sorted(missing)))
+    voices = review.get("画外", {})
+    if not isinstance(voices, dict):
+        reject("画外须逐人给出声源")
+        voices = {}
+    for name, quote in voices.items():
+        evidence(
+            quote, name + "声源", [(n, t.split("：")[0] if item else t) for n, t, item in body]
+        )
+    tones = review.get("语气", [])
+    if not isinstance(tones, list) or len(tones) != len(dialogue):
+        reject("须按发声顺序逐句提供语气或复用依据")
+        tones = []
+    for index, (no, (name, _, _)) in enumerate(dialogue):
+        if name not in actors and name not in voices:
+            reject(f"行{no} {name}缺站位和表演，画外声须核声源")
+        if index < len(tones):
+            before = dialogue[index - 1][0] if index else 0
+            after = dialogue[index + 1][0] if index + 1 < len(dialogue) else body[-1][0] + 1
+            local = [(n, t) for n, t in prose if before < n < after]
+            local.append((no, next(t for n, t, _ in body if n == no).split("：")[0][len(name) :]))
+            evidence(tones[index], f"行{no} {name}语气", local)
+    opening, rest = split_opening(body, review.get("开头到"), reject)
+    later = review.get("后入", {})
+    if not isinstance(later, dict):
+        reject("后入须逐人摘录首次进场或显露的正文")
+        later = {}
+    entry = [(n, t) for n, t in rest if not speech(t)]
+    for name, cue in later.items():
+        if name not in actors or any(name in t for _, t in opening):
+            reject(f"{name}未登记或开场已经在场，不能标作后入")
+        evidence(cue, name + "后入", [(n, t) for n, t in entry if name in t])
+
+    def ordered(quotes, label, rows):
+        """按原文查找，允许同一段连续经过多个落点。"""
+        offset = 0
+        for quote in quotes:
+            if not isinstance(quote, str) or len(quote.strip()) < 2:
+                reject(f"{label}缺少正文引文")
+                return
+            pos = rows.find(quote, offset)
+            if pos < 0:
+                reject(f"{label}引文缺失或顺序不符「{quote}」")
+                return
+            offset = pos + len(quote)
+
+    narration = "\n".join(t for _, t in prose)
+    for field in ("转场", "再入"):
+        cues = review.get(field, [])
+        if not isinstance(cues, list):
+            reject(f"{field}须为引文列表")
             continue
-        prose = [(n, text) for n, text, item in body if not item]
-        dialogue = [(n, item) for n, _, item in body if item]
-        if not prose:
-            reject("缺少可见位置与表演")
-        for no, paragraph in prose:
-            # 对白另行逐字校验，句内引用的原词也不是站位指令。
-            narration = re.sub(r'“[^”]*”|"[^"]*"', " ", paragraph)
-            ambiguous = UNCLEAR_DISTANCE.search(narration)
-            if ambiguous:
-                reject(f"行{no}「{ambiguous[0]}」用模糊步数定位，"
-                       "请用固定参照写清左右和前后，保留原戏走动")
-
-        def evidence(value, label, rows=prose):
-            if isinstance(value, str) and len(value.strip()) >= 2:
-                for no, text in rows:
-                    if value in text:
-                        return no
-            reject(f"{label}缺正文原句依据「{value}」")
-            return -1
-
-        duration = record.get("估时")
-        if type(duration) not in (int, float) or not math.isfinite(duration) or not 0 < duration <= 15:
-            reject("内部估时缺失或超出单组容量，重选切点")
-        actors = record.get("人物")
-        if not isinstance(actors, dict):
-            reject("人物必须逐人登记")
-            continue
-        if not actors:
-            evidence(record.get("空景"), "无人场景")
-        contacts = record.get("手物", [])
-        if not isinstance(contacts, list) or not all(isinstance(q, str) for q in contacts):
-            reject("手物证据须为动作引文列表")
-            contacts = []
-        for quote in contacts:
-            evidence(quote, "手物接触")
-        # 同一个部位可在定位、表演或另录的接触动作中核实，不要求重复摘录。
-        cited = contacts + [
-            q
-            for fields in actors.values()
-            if isinstance(fields, list)
-            for q in fields
-            if isinstance(q, str)
-        ]
-        sides = set(LIMB.findall("\n".join(t for _, t in prose)))
-        missing = sides - set(LIMB.findall("\n".join(cited)))
-        if missing:
-            reject("缺手物或受力证据：" + "、".join(sorted(missing)))
-        voices = record.get("画外", {})
-        if not isinstance(voices, dict):
-            reject("画外须逐人给出声源")
-            voices = {}
-        for name, quote in voices.items():
-            evidence(
-                quote, name + "声源", [(n, t.split("：")[0] if item else t) for n, t, item in body]
-            )
-        tones = record.get("语气", [])
-        if not isinstance(tones, list) or len(tones) != len(dialogue):
-            reject("须按发声顺序逐句提供语气或复用依据")
-            tones = []
-        for index, (no, (name, _, _)) in enumerate(dialogue):
-            if name not in actors and name not in voices:
-                reject(f"行{no} {name}缺站位和表演，画外声须核声源")
-            if index < len(tones):
-                before = dialogue[index - 1][0] if index else 0
-                after = dialogue[index + 1][0] if index + 1 < len(dialogue) else body[-1][0] + 1
-                local = [(n, t) for n, t in prose if before < n < after]
-                local.append((no, next(t for n, t, _ in body if n == no).split("：")[0][len(name) :]))
-                evidence(tones[index], f"行{no} {name}语气", local)
-        for name in set(previous) | {s[0] for s in expected}:
-            if name not in actors and name not in voices and any(name in t for _, t in prose):
-                reject(f"{name}在叙述中出现但未核对，检查沉默者或画外人物")
-        jump = record.get("转场")
-        opening, rest = split_opening(body, record.get("开头到"), reject)
-        later = record.get("后入", {})
-        if not isinstance(later, dict):
-            reject("后入须逐人摘录首次进场或显露的正文")
-            later = {}
-        exits = record.get("离场", {})
-        if not isinstance(exits, dict):
-            reject("离场须逐人指出依据")
-            exits = {}
-        entry = [(n, t) for n, t in rest if not speech(t)]
-        for name, cue in later.items():
-            if name not in actors or (not jump and name in previous and name not in exits):
-                reject(f"{name}未登记或上组已经在场，不能标作后入")
-            if not jump and name in previous and name in exits:
-                evidence(exits[name], name + "再次入场前已离开或被遮挡", previous_prose)
-            evidence(cue, name + "后入", [(n, t) for n, t in entry if name in t])
-        if jump:
-            evidence(jump, "转场", opening)
-            evidence(jump, "原稿转场", list(enumerate(src, 1)))
+        if field == "转场":
+            ordered(cues, "原稿转场", "\n".join(src))
+            ordered(cues, "正文转场", narration)
         else:
-            if previous_body:
-                link = record.get("接续")
-                if not isinstance(link, list) or len(link) != 3:
-                    reject("缺接续证据，须摘录前组结果、本组开头承接和首个新变化")
+            for pair in cues:
+                if not isinstance(pair, list) or len(pair) != 2:
+                    reject("再入须提供离场和返回的引文")
                 else:
-                    result, carried, change = link
-                    evidence(result, "前组结果", previous_body)
-                    evidence(carried, "本组开头承接", opening)
-                    evidence(change, "首个新变化", rest[:1])
-                    if change in (result, carried):
-                        reject("首个新变化与接续状态重复，检查是否重演")
-            for name in previous.keys() - actors.keys():
-                evidence(exits.get(name), name + "离开现场或被遮挡", previous_prose + prose)
-        current = {}
-        for name, fields in actors.items():
-            if (
-                not name.strip()
-                or not isinstance(fields, list)
-                or len(fields) not in (2, 4)
-                or not all(isinstance(f, str) for f in fields)
-            ):
-                reject(f"{name}须提供位置、表现，移位时另给动作和落点")
-                continue
-            place, acting = fields[:2]
-            initial = entry if name in later else opening
-            at = evidence(place, name + "位置", initial)
-            evidence(acting, name + "表演")
-            mentions = [(n, t) for n, t in (entry if name in later else prose) if name in t]
-            if name not in later and (at < 0 or not any(name in t for _, t in opening)):
-                reject(f"{name}须在本组开头写明姓名和具体站位")
-            if not mentions:
-                reject(f"叙述中找不到{name}，请用正文的称呼")
-            if at > 0 and mentions and at > mentions[0][0] + 1:
-                reject(f"{name}首次出现时就要定位")
-            if vague_position(place) or place == acting or name in (place, acting):
-                reject(f"{name}地标含混或表演证据与位置混用")
-            if not jump and name not in later and name in previous and previous[name] != place:
-                reject(f"{name}上组在「{previous[name]}」，本组却从「{place}」开始，核对移位或统一地标")
-            current[name] = place
-            if len(fields) == 4:
-                movement, end = fields[2:]
-                motion = evidence(movement, name + "移动")
-                evidence(
-                    end,
-                    name + "落点",
-                    [(n, t[t.find(movement) :] if n == motion else t) for n, t in prose if n >= motion],
-                )
-                if at > motion or movement == end or vague_position(end):
-                    reject(f"{name}检查移动先后与具体落点")
-                current[name] = end
-            elif any(MOVE.match(t.split(name, 1)[1]) for _, t in mentions):
-                reject(f"{name}有走位，须核对过程和移动后的落点")
-        previous = current
-        previous_prose = prose
-        previous_body = [(n, t) for n, t, _ in body]
+                    ordered(pair, "离场和返回", narration)
+
+    for name, fields in actors.items():
+        if (
+            not name.strip()
+            or not isinstance(fields, list)
+            or len(fields) < 2 or len(fields) % 2
+            or not all(isinstance(f, str) for f in fields)
+        ):
+            reject(f"{name}须提供位置、表现，移位时另给动作和落点")
+            continue
+        place, acting = fields[:2]
+        initial = entry if name in later else opening
+        at = evidence(place, name + "位置", initial)
+        evidence(acting, name + "表演")
+        mentions = [(n, t) for n, t in (entry if name in later else prose) if name in t]
+        if name not in later and (at < 0 or not any(name in t for _, t in opening)):
+            reject(f"{name}须在开场写明姓名和具体站位")
+        if not mentions:
+            reject(f"叙述中找不到{name}，请用正文的称呼")
+        if at > 0 and mentions and at > mentions[0][0] + 1:
+            reject(f"{name}首次出现时就要定位")
+        if vague_position(place) or place == acting or name in (place, acting):
+            reject(f"{name}地标含混或表演证据与位置混用")
+        if len(fields) > 2:
+            # 移动和落点可位于同一句，落点也可以是移动引文的后半句。
+            offset = narration.find(place) if at > 0 else 0
+            for movement, end in zip(fields[2::2], fields[3::2]):
+                motion = narration.find(movement, offset)
+                landing = narration.find(end, max(0, motion))
+                if (min(len(movement.strip()), len(end.strip())) < 2 or motion < 0
+                        or landing < 0 or movement == end or vague_position(end)):
+                    reject(f"{name}检查移动先后与具体落点「{movement}」「{end}」")
+                    break
+                offset = landing + len(end)
+        elif any(MOVE.match(t.split(name, 1)[1]) for _, t in mentions):
+            reject(f"{name}有走位，须核对过程和移动后的落点")
     return issues
 
 
@@ -339,18 +319,14 @@ def main():
     parser.add_argument("source", type=Path)
     parser.add_argument("draft", type=Path)
     parser.add_argument("--review", required=True, type=Path)
-    parser.add_argument("--start", type=int, default=1)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     try:
-        if args.start < 1:
-            raise ValueError("组号从正整数开始")
         data = args.draft.read_bytes()
         issues = validate(
             args.source.read_text(encoding="utf-8-sig"),
             data.decode("utf-8-sig"),
             json.loads(args.review.read_text(encoding="utf-8-sig")),
-            args.start,
         )
         if issues:
             print("打回重写，修正后整场复验：", *issues, sep="\n", file=sys.stderr)

@@ -1,0 +1,112 @@
+id: COLOR_006
+name: 局部强调色
+english_name: Accent Color
+category: 色彩
+subcategory: 色彩叙事
+
+# 1. 技巧定义
+definition: >
+  保留一个面积受控的鲜明色彩区域，同时降低周边颜色的竞争程度，使目光落在指定主体上。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 强调区域彩度高于周边
+    - 视觉重点可随色块移动
+    - 色物边缘与材质连续可辨
+  psychological:
+    - 降低寻找目标的负担
+    - 让细小变化更易被察觉
+    - 引导观众追踪同一对象
+
+# 3. 导演意图
+intentions:
+  - 引导第一眼
+  - 突出证据
+  - 跟踪群体中的人物
+  - 控制线索出现时机
+  - 强化跨镜识别
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 好奇
+    - 警觉
+
+  narrative:
+    - 线索
+    - 信息揭示
+
+  psychology:
+    - 怀疑
+    - 专注
+
+  relationship:
+    - 调查
+    - 追赶
+
+  rhythm:
+    - 短促
+    - 递进
+
+  style:
+    - 悬疑
+    - 风格化
+
+  scene:
+    - 人群
+    - 观察
+
+  emotional_arc:
+    - 未知到发现
+    - 遮蔽到显露
+
+# 5. 执行参数
+parameters:
+  direction: 沿主体运动方向跟随唯一醒目色块
+  speed: 随主体同速移动，在主体停下时减速
+  stability: 稳定强调色的色相与边缘，保持周围低彩度
+  start_shot: 中景，强调色与周围颜色清楚分开
+  end_shot: 中景，鲜明色块仍在视觉重心附近
+  focal_length: 按色块实际大小选取焦距，保留材质和边缘细节
+  duration_reference: 3-5秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 原有主体具有可辨色彩
+    - 周围环境允许控制彩度
+    - 移动时能维持色物归属
+
+  avoid:
+    - 强调色提前泄露秘密
+    - 同一画面存在过多鲜艳竞争物
+    - 局部选色边缘随运动闪烁
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 低饱和
+    - 特写
+    - 前景遮挡
+    - 跟焦
+
+  alternatives:
+    - 互补色
+    - 移焦
+    - 引导线
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    适度压低周围环境的饱和度，
+    保留主体上已有的一处鲜明色彩作为视觉重点。
+    随主体移动保持这处颜色的色相、材质纹理和边缘一致，
+    其他区域不出现竞争性色块。
+
+  en: >
+    Gently mute the surroundings and retain one vivid existing
+    accent on the subject. Keep its hue, material texture and
+    edges consistent through the motion, avoiding competing
+    patches of strong color elsewhere.

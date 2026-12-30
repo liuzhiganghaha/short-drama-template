@@ -1,0 +1,113 @@
+id: SOUND_005
+name: 声画对位
+english_name: Audiovisual Counterpoint
+category: 声音设计
+subcategory: 声画关系
+
+# 1. 技巧定义
+definition: >
+  让声轨传递的情绪或意义与可见行动构成有意的反差，同时保持两者各自的逻辑。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 画面与声音指向不同情绪
+    - 声音持续覆盖相反的动作
+    - 两层信息在同一时刻可被感知
+  psychological:
+    - 引发反讽感
+    - 加强人物孤立感
+    - 促使观众重新判断表象
+
+# 3. 导演意图
+intentions:
+  - 呈现人群中的孤独
+  - 表现内外反差
+  - 产生黑色幽默
+  - 强化处境错位
+  - 揭示表面秩序下的冲突
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 荒诞
+    - 孤独
+
+  narrative:
+    - 对比
+    - 掩饰
+
+  psychology:
+    - 强撑
+    - 疏远
+    - 无人理解
+
+  relationship:
+    - 群体
+    - 孤立
+
+  rhythm:
+    - 延续
+    - 错拍
+
+  style:
+    - 黑色喜剧
+    - 剧情
+
+  scene:
+    - 群戏
+    - 独处
+
+  emotional_arc:
+    - 热闹到冷清
+    - 假笑到失落
+
+# 5. 执行参数
+parameters:
+  direction: 从热闹人群转向前景沉默的人，听点留在原处
+  speed: 背景声按原节奏延续，人物动作逐渐收住
+  stability: 保持周围声源的方向、距离感和响度
+  start_shot: 中景同框交代人物与热闹的人群
+  end_shot: 近景落在人物压住的反应上，后景仍有人活动
+  focal_length: 从标准焦段切到中长焦，保留后景轮廓
+  duration_reference: 4-6秒，完整覆盖一次反应
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 现场存在相反的情绪层
+    - 两层信息能被分别识别
+    - 反差与人物处境有关
+
+  avoid:
+    - 反差依赖新增剧情事实
+    - 声场强到遮住必要对白
+    - 场面基调不容许讽刺误读
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 独立单人镜头
+    - 反应镜头
+    - 声音延续
+    - 前后景调度
+
+  alternatives:
+    - 平行剪辑
+    - 声音抽离
+    - 静默
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    保留现场原有的热烈声场，
+    画面转向情绪低落、动作克制的人物。
+    保持声源的方向、距离与音量，
+    让周围的热闹持续覆盖人物独自沉默的整个反应过程。
+
+  en: >
+    Keep the established lively soundscape as the picture turns to
+    a subdued character whose movements are restrained. Preserve
+    the sources’ direction, distance and level throughout the
+    character’s silent reaction.

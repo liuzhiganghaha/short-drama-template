@@ -1,0 +1,119 @@
+id: CAM_MOV_001
+name: 缓慢推镜
+english_name: Slow Dolly In
+category: 运镜
+subcategory: 推拉类
+
+# 1. 技巧定义
+definition: >
+  摄影机沿拍摄方向缓慢向主体移动，
+  使主体在画面中的占比逐渐增加。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 主体逐渐放大
+    - 环境信息逐渐减少
+    - 前后景透视关系发生变化
+  psychological:
+    - 缩短观众与人物的心理距离
+    - 逐渐强化注意力
+    - 产生情绪积累
+
+# 3. 导演意图
+intentions:
+  - 进入人物内心
+  - 强化心理压力
+  - 强调关键信息
+  - 表现认知变化
+  - 蓄积情绪
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 紧张
+    - 恐惧
+    - 悲伤
+    - 压抑
+
+  narrative:
+    - 真相揭露
+    - 察觉异常
+    - 做出决定
+
+  psychology:
+    - 怀疑
+    - 顿悟
+    - 犹豫
+
+  relationship:
+    - 对峙
+    - 信任破裂
+
+  rhythm:
+    - 缓慢
+    - 递进
+    - 蓄力
+
+  style:
+    - 写实
+    - 悬疑
+    - 心理惊悚
+
+  scene:
+    - 对话
+    - 独处
+    - 观察
+
+  emotional_arc:
+    - 平静到不安
+    - 怀疑到确认
+
+# 5. 执行参数
+parameters:
+  direction: 向前
+  speed: 缓慢
+  stability: 稳定
+  start_shot: 中景
+  end_shot: 近景
+  focal_length: 焦距保持不变
+  duration_reference: 4-8秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 人物心理正在发生变化
+    - 重要信息即将揭露
+    - 情绪逐渐积累
+
+  avoid:
+    - 需要保持客观疏离感
+    - 缺乏明确的运动动机
+    - 连续多个镜头重复推进
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 浅景深
+    - 环境音逐渐减弱
+    - 微表情表演
+    - 低调照明
+
+  alternatives:
+    - 固定特写
+    - 景别逐级切换
+    - 焦点转移
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    摄影机以极其平稳缓慢的速度向人物推进，
+    从中景逐渐过渡至近景，保持焦距不变，
+    焦点始终锁定人物眼睛。
+
+  en: >
+    A slow, steady dolly-in toward the subject,
+    gradually moving from a medium shot to a
+    close-up, maintaining a constant focal length
+    and keeping the subject's eyes in focus.

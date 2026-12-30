@@ -1,0 +1,113 @@
+id: POV_002
+name: 客观镜头
+english_name: Objective View
+category: 视角
+subcategory: 视点归属
+
+# 1. 技巧定义
+definition: >
+  从独立于人物双眼的机位观察行动，按所选范围呈现人物和环境。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 演员与环境可以同时入画
+    - 取景不必随角色转头
+    - 观众可见人物视野以外的行动
+  psychological:
+    - 旁观位置鼓励比较不同立场
+    - 额外信息可带来担心
+    - 持续距离让反应有自主解读空间
+
+# 3. 导演意图
+intentions:
+  - 建立空间全貌
+  - 制造知情差
+  - 比较双方反应
+  - 保留环境行动
+  - 维持旁观距离
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 担心
+    - 平静
+
+  narrative:
+    - 知情差
+    - 观察
+
+  psychology:
+    - 警觉
+    - 观望
+
+  relationship:
+    - 保护
+    - 监视
+
+  rhythm:
+    - 持续
+    - 平稳
+
+  style:
+    - 纪实
+    - 写实
+
+  scene:
+    - 室内
+    - 群戏
+
+  emotional_arc:
+    - 安静到紧张
+    - 未知到确认
+
+# 5. 执行参数
+parameters:
+  direction: 从人物动线之外平视行动区域
+  speed: 人物按自然节奏活动，机位不跟转
+  stability: 稳定旁观，持续保留周围空间
+  start_shot: 全景，主体和行动方向同时可见
+  end_shot: 全景，人物转头后环境仍可辨
+  focal_length: 35mm定焦，景深覆盖主要行动区
+  duration_reference: 5-9秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 多方关系需要同框
+    - 观众应比人物早知
+    - 环境变化具有独立意义
+
+  avoid:
+    - 严格限制角色视野
+    - 画面会提前泄密
+    - 旁观距离丢失关键表情
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 远景
+    - 深景深
+    - 前后景调度
+    - 固定镜头
+
+  alternatives:
+    - 主观镜头
+    - 过肩镜头
+    - 独立单人镜头
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    从人物动线之外的独立机位平视拍摄，
+    同时保留主体、周围环境和行动方向。
+    摄影机稳定旁观，
+    人物转头时维持原有朝向，
+    让动作与环境中的变化同时可见。
+
+  en: >
+    Observe at eye level from a position outside the performers'
+    paths, including the subject, the setting and the direction of
+    movement. Hold the viewing angle as the subject turns, keeping
+    the action and surrounding changes visible together.

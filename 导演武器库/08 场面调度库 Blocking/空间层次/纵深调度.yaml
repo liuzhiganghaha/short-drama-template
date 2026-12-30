@@ -1,0 +1,114 @@
+id: BLOCK_002
+name: 纵深调度
+english_name: Depth Staging
+category: 场面调度
+subcategory: 空间层次
+
+# 1. 技巧定义
+definition: >
+  让人物沿远近方向改变站位，以相对尺度、距离和遮挡的变化推进关系。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 接近镜头时占幅增加
+    - 后退时人与人间隙扩展
+    - 近处身体可能遮住远处目标
+  psychological:
+    - 距离变化让亲疏可感
+    - 迎面靠近会增加临场压力
+    - 渐远的身影可延长告别体验
+
+# 3. 导演意图
+intentions:
+  - 表现接近与离开
+  - 展示空间深度
+  - 调整人物主次
+  - 引导视点转移
+  - 建立追赶距离
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 惆怅
+    - 紧张
+
+  narrative:
+    - 接近
+    - 告别
+
+  psychology:
+    - 留恋
+    - 警觉
+
+  relationship:
+    - 分离
+    - 追赶
+
+  rhythm:
+    - 缓慢
+    - 递进
+
+  style:
+    - 剧情
+    - 动作
+
+  scene:
+    - 走廊
+    - 行走
+
+  emotional_arc:
+    - 相聚到离散
+    - 远到近
+
+# 5. 执行参数
+parameters:
+  direction: 一人从近处向画面深处走，另一人原位停留
+  speed: 自然步速逐渐拉开距离
+  stability: 机位固定，保留沿途地标与近处人物
+  start_shot: 双人全景，前后位置略错开
+  end_shot: 全景，近处人物尺度不变，远处身形自然缩小
+  focal_length: 28mm定焦，近远人物均可辨
+  duration_reference: 5-9秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 现场纵深足够
+    - 远近变化承载关系
+    - 两个距离都有参照
+
+  avoid:
+    - 人物重叠遮住关键行为
+    - 远端表情小到不可读
+    - 通路受阻仍连续后退
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 广角
+    - 深景深
+    - 跟焦
+    - 引导线
+
+  alternatives:
+    - 拉开距离
+    - 前后景调度
+    - 侧面跟拍
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    沿镜头纵深安排人物的行进路线，
+    让一人留在近处，
+    另一人沿通路走向远处。
+    保持焦距和视点不变，
+    保留两人之间逐渐拉开的距离与远处人物自然缩小的身形。
+
+  en: >
+    Stage movement along the depth axis. Keep one figure near the
+    camera while the other walks farther into the setting.
+    Maintain a fixed viewpoint and focal length, showing the
+    widening gap and the natural reduction in the distant figure's
+    scale.

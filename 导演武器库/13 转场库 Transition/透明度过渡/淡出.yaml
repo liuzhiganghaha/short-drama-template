@@ -1,0 +1,112 @@
+id: TRANS_008
+name: 淡出
+english_name: Fade Out
+category: 转场
+subcategory: 透明度过渡
+
+# 1. 技巧定义
+definition: >
+  让当前画面逐渐消失到统一底色，在保留底色或进入下一段之前结束可见信息。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 画面整体逐步变暗
+    - 轮廓依次消失
+    - 最终留下均匀底色
+  psychological:
+    - 提示段落结束
+    - 给观众整理情绪的时间
+    - 降低下一次切换的紧迫感
+
+# 3. 导演意图
+intentions:
+  - 结束叙事段落
+  - 延长告别
+  - 标记时间间隔
+  - 保留最后一个声音
+  - 让场景静下来
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 惆怅
+    - 平静
+
+  narrative:
+    - 结束一段叙事
+    - 告别
+
+  psychology:
+    - 释然
+    - 留恋
+
+  relationship:
+    - 分离
+    - 失去
+
+  rhythm:
+    - 缓慢
+    - 停留
+
+  style:
+    - 抒情
+    - 文艺
+
+  scene:
+    - 尾声
+    - 独处
+
+  emotional_arc:
+    - 激烈到平静
+    - 相聚到离散
+
+# 5. 执行参数
+parameters:
+  direction: 保持原观察方向，整幅画面逐渐退至纯黑
+  speed: 主要动作结束后均匀淡出，黑场短停
+  stability: 锁住构图，亮度平滑下降至最后一处轮廓消失
+  start_shot: 中远景，人物与环境轮廓仍可分辨
+  end_shot: 全幅纯黑
+  focal_length: 沿用淡出前的焦距，过渡期间不改变取景
+  duration_reference: 淡出1-2秒，黑场停留0.5-1秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 关键动作已经结束
+    - 段落需要明确句点
+    - 最后声响可以独立延续
+
+  avoid:
+    - 暗部仍有必须辨认的线索
+    - 场间动作要求紧接
+    - 反复淡出打断连续叙事
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 延长停留
+    - 定格
+    - 声音延续
+    - 静默
+
+  alternatives:
+    - 叠化
+    - 硬切
+    - 时间跳跃
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    在主要动作结束后保持构图稳定，
+    让整幅画面逐渐、均匀地淡至纯黑。
+    高光与暗部连续退去，
+    人物和环境的最后一丝轮廓消失后短暂保持黑场。
+
+  en: >
+    Hold the framing steady after the main action ends and fade
+    the entire image smoothly and evenly to black. Let highlights
+    and shadows recede continuously, then hold briefly on black
+    after the last outlines disappear.

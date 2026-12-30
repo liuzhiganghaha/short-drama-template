@@ -1,0 +1,92 @@
+id: CAM_MOV_030
+name: 跟摇
+english_name: Following Pan
+category: 运镜
+subcategory: 摇摄类
+
+# 1. 技巧定义
+definition: >
+  机位留在原地，以移动主体在画内的位置控制水平摇摄的起停和转速，让人物经过不同地标仍留在同一取景区域。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 背景依次向反方向滑过
+    - 人物靠近机位时占幅自然变大
+    - 人物离开后占幅回落，背景转速放慢
+  psychological:
+    - 观众可以连续认出同一名跑者
+    - 路标滑过的速度帮助感受提速
+    - 停步后镜头仍转会暗示前路更重要
+
+# 3. 导演意图
+intentions:
+  - 连续跟住横穿的人
+  - 让加速在背景上可见
+  - 连接出发点和终点
+  - 保留身后传来的叫喊
+  - 让人物先停镜头跟停
+
+# 4. 多维度检索标签
+tags:
+  emotion: []
+
+  narrative:
+    - 赶路
+
+  psychology:
+    - 专注
+
+  relationship: []
+
+  rhythm:
+    - 连续
+
+  style:
+    - 运动
+
+  scene:
+    - 行走
+
+  emotional_arc: []
+
+# 5. 执行参数
+parameters:
+  direction: 固定观察点，由左向右随人转向
+  speed: 按胸口在画中的偏移调节，最近处转得最快
+  stability: 地平线平直，不向前走
+  start_shot: 操场边全景，红衣跑者从左边白柱起跑，右侧跑道空着
+  end_shot: 跑者到蓝柱停下，画框也停住
+  focal_length: 固定焦距，按起幅边界确定视角
+  duration_reference: 红衣跑者越过白柱才起摇，跑到蓝柱收步时收摇。落幅留一拍。
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 主体横向经过观察点
+    - 路径上有固定参照
+    - 主体在转向范围内始终可见
+  avoid:
+    - 需要与人一直等距
+    - 人物迎面直冲镜头
+    - 路线被连续实墙隔断
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 全景
+    - 运动留白
+    - 声音透视
+    - 动作停顿
+  alternatives:
+    - 水平摇摄
+    - 侧面跟拍
+    - 固定镜头
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    操场边全景，红衣跑者自左侧白柱向右跑。脚步一起，机位原地向右跟摇，红衣始终在画面偏左，背景从右向左掠过。跑到蓝柱停下，摇镜和脚声一起收住，稳一拍切。
+
+  en: >
+    In a wide trackside shot a runner in red runs right from a white post. On the first footfall pan right from a fixed point. Keep the runner left of center as the background passes left. Stop the pan and footsteps together at the blue post. Hold one beat and cut.

@@ -1,0 +1,262 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "导演采用单",
+  "description": "可选的最终拍法核对。运行时还会依检索单验证命中、原文、可用性、信息时点与逐镜路径。",
+  "type": "object",
+  "required": [
+    "版本",
+    "请求编号",
+    "候选比较",
+    "导演采用稿"
+  ],
+  "properties": {
+    "版本": {
+      "const": "1.0"
+    },
+    "请求编号": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "候选比较": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "用法",
+          "判断",
+          "理由"
+        ],
+        "properties": {
+          "用法": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "判断": {
+            "enum": [
+              "采用",
+              "舍弃"
+            ]
+          },
+          "理由": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "原文摘录": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "依据": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          },
+          "所用步骤": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "镜次",
+                "选用"
+              ],
+              "properties": {
+                "镜次": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "选用": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              },
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "用法摘录": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "判断": {
+                  "const": "采用"
+                },
+                "用法": {
+                  "not": {
+                    "const": "直拍"
+                  }
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "原文摘录"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "判断": {
+                  "const": "采用"
+                },
+                "用法": {
+                  "pattern": "^SEQ_"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "所用步骤"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "用法": {
+                  "pattern": "^(?!.*@(默认|单项|镜序)$).+@.+$"
+                },
+                "判断": {
+                  "const": "采用"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "用法摘录"
+              ]
+            }
+          }
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "导演采用稿": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "节拍",
+          "声画",
+          "衔接"
+        ],
+        "properties": {
+          "节拍": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "声画": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "衔接": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "选用": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "信息核对": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "事实",
+          "节拍",
+          "可辨依据"
+        ],
+        "properties": {
+          "事实": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "策略": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "节拍": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "可辨依据": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "此前逐拍": {
+            "type": "array",
+            "description": "按声画顺序填全部前拍和同拍在可辨依据之前的完整文字。改稿后须重新复查。",
+            "items": {
+              "type": "object",
+              "properties": {
+                "节拍": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "原句": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "状态": {
+                  "enum": [
+                    "未发生",
+                    "不可辨",
+                    "只有线索",
+                    "已可辨",
+                    "待核"
+                  ]
+                },
+                "说明": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "节拍",
+                "原句",
+                "状态",
+                "说明"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "留待验证": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    }
+  },
+  "additionalProperties": false
+}

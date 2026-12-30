@@ -1,0 +1,116 @@
+id: COMP_001
+name: 对称构图
+english_name: Symmetry
+category: 构图
+subcategory: 结构
+
+# 1. 技巧定义
+definition: >
+  围绕明确中轴安排两侧相近的形体、明暗与视觉分量。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 画面中线成为稳定参照
+    - 相对位置容易比较
+    - 细小偏离会打破平衡
+  psychological:
+    - 秩序容易产生庄重感
+    - 过分整齐可能引起不安
+    - 偏离中轴的人会显得格外特殊
+
+# 3. 导演意图
+intentions:
+  - 建立秩序
+  - 制造仪式感
+  - 突出规则破坏
+  - 对照双方立场
+  - 放大细小异常
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 肃穆
+    - 诡异
+
+  narrative:
+    - 仪式
+    - 察觉异常
+
+  psychology:
+    - 克制
+    - 警觉
+
+  relationship:
+    - 等级
+    - 群体
+
+  rhythm:
+    - 平稳
+    - 停顿
+
+  style:
+    - 古典
+    - 悬疑
+
+  scene:
+    - 厅堂
+    - 群戏
+    - 群体活动
+
+  emotional_arc:
+    - 秩序到破裂
+    - 日常到异常
+
+# 5. 执行参数
+parameters:
+  direction: 沿场景中轴正面取景
+  speed: 人物沿中轴匀速接近
+  stability: 锁定机位，左右边界与明暗均衡
+  start_shot: 远景，人物居于中轴深处
+  end_shot: 全景，人物居中，两侧结构依然对称
+  focal_length: 28mm定焦，随接近调整焦点
+  duration_reference: 5-8秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 场景有清楚中轴
+    - 两侧关系值得比较
+    - 人物将偏离原位
+
+  avoid:
+    - 环境缺少对照结构
+    - 偏斜机位造成意外失衡
+    - 对称布局压制必要动线
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 固定镜头
+    - 群体调度
+    - 平面化构图
+    - 纵深调度
+
+  alternatives:
+    - 三角构图
+    - 三分法
+    - 分割构图
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    将机位对准场景中轴，
+    保持水平与垂直线端正，
+    让左右两侧的结构和明暗分量均衡。
+    人物沿中轴接近镜头，
+    摄影机固定，
+    主体始终居中，
+    两侧边界保持对称。
+
+  en: >
+    Align the camera with the central axis, level the frame and
+    balance the architecture and light on both sides. Lock off the
+    camera as the figure approaches along the axis, staying
+    centered between symmetrical edges.

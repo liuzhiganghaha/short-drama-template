@@ -1,0 +1,113 @@
+id: VIS_008
+name: 视觉误导
+english_name: Visual Misdirection
+category: 视觉叙事
+subcategory: 信息次序
+
+# 1. 技巧定义
+definition: >
+  只呈现真实事件的一部分，引导观众形成暂时推断，再补入能修正判断的空间或动作信息。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 初始画框提供局部证据
+    - 扩大视野后原事实仍然成立
+    - 真实动作落点与初判不同
+  psychological:
+    - 观众倾向于完成未完动作
+    - 新信息使原有预期落空
+    - 重新解释前一刻可产生意外或喜感
+
+# 3. 导演意图
+intentions:
+  - 形成合理误会
+  - 设计反转笑点
+  - 隐藏真实目标
+  - 引导错误归因
+  - 改变观众立场
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 好奇
+    - 惊讶
+
+  narrative:
+    - 误判
+    - 反转
+
+  psychology:
+    - 猜测
+    - 顿悟
+
+  relationship:
+    - 试探
+    - 隐瞒
+
+  rhythm:
+    - 递进
+    - 突变
+
+  style:
+    - 喜剧
+    - 悬疑
+
+  scene:
+    - 交接
+    - 双人
+
+  emotional_arc:
+    - 误判到确认
+    - 平静到意外
+
+# 5. 执行参数
+parameters:
+  direction: 沿原拍摄轴线后退，让真正落点从画边进入
+  speed: 保持动作方向和速度连续，后退与动作同步
+  stability: 沿轴平稳后移，动作落定时停稳
+  start_shot: 紧凑近景只见动作前半段和一个可能的落点
+  end_shot: 展开至中景，真实落点和人物关系同时可见
+  focal_length: 固定焦距，随退距跟焦关键动作
+  duration_reference: 3-5秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 同一动作允许两种理解
+    - 真相与先前事实相容
+    - 补足画面能解释误判
+
+  avoid:
+    - 前后动作相互矛盾
+    - 靠道具无故变形成立
+    - 观众应从一开始知情
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 近景
+    - 缓慢拉远
+    - 视线匹配
+    - 反应镜头
+
+  alternatives:
+    - 知情差
+    - 延迟揭示
+    - 画外隐藏
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    以紧凑近景呈现真实动作的前半段，
+    让画框暂时排除实际目标。
+    保持动作方向和速度连续，
+    沿原轴后移逐步纳入完整空间，
+    显出真实落点并停稳。
+
+  en: >
+    Frame the first part of the action tightly, excluding its true
+    target. Maintain the direction and speed of the action while
+    dollying back on axis to reveal the full spatial relationship.
+    Settle on the actual endpoint.

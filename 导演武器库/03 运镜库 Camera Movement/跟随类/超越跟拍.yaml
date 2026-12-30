@@ -1,0 +1,93 @@
+id: CAM_MOV_031
+name: 超越跟拍
+english_name: Overtaking Tracking Shot
+category: 运镜
+subcategory: 跟随类
+
+# 1. 技巧定义
+definition: >
+  机位从移动人物的侧后方沿平行路线赶到侧前方，持续调整朝向，人物不必转头就能从背影过渡到可读的脸。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 开始先看见背面衣色
+    - 并行时轮廓变成侧脸
+    - 超前后近眼和表情进入画面
+  psychological:
+    - 人物没有主动展示情绪
+    - 观众比同行者更早看到他的表情
+    - 连续的衣色和步态能减少换人误判
+
+# 3. 导演意图
+intentions:
+  - 从背影自然过渡到侧脸
+  - 保住同一步态
+  - 让人物不用回头就显出表情
+  - 交代镜头为何走到前面
+  - 延后看清情绪
+
+# 4. 多维度检索标签
+tags:
+  emotion:
+    - 好奇
+
+  narrative:
+    - 观察
+
+  psychology: []
+
+  relationship:
+    - 同行
+
+  rhythm:
+    - 流动
+
+  style: []
+
+  scene:
+    - 行走
+
+  emotional_arc:
+    - 遮蔽到显露
+
+# 5. 执行参数
+parameters:
+  direction: 沿人物左侧同向前行，从左后赶到左前，视线始终朝人物
+  speed: 先略快，并肩后平顺超前，再降至同速
+  stability: 保留左肩衣缝，路径不穿过人体
+  start_shot: 河堤中景，黄衣女子向前走，镜头在左后，背包带清楚
+  end_shot: 镜头来到左前，女子仍直走，露出抿紧的嘴角
+  focal_length: 固定焦距，按起幅边界确定视角
+  duration_reference: 第二步落地时机位超过肩线，首次看见她忍住的笑。落幅留一拍。
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 人物持续同向行走
+    - 一侧存在连续可视区域
+    - 同一肩头有醒目的辨认标记
+  avoid:
+    - 要求始终看不见正脸
+    - 必须穿过人群或柱列重认
+    - 人物已停止移动
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 前侧机位
+    - 中景
+    - 跟焦
+    - 声音桥
+  alternatives:
+    - 侧面跟拍
+    - 背面跟拍
+    - 动作匹配
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    河堤中景，从黄衣女子左后方跟她向前走，左肩黑色背包带始终可见。摄影机沿左侧平行路线加快，第二声脚步时超过她，缓转朝她，落在左前同速。她不回头，抿住笑才切。
+
+  en: >
+    Track a walking woman in yellow from her left rear in a medium shot by the river. Keep her black left shoulder strap visible. Speed up on a parallel path to her left, pass her on the second footfall and pan gently to stay with her. Match speed at front left. Cut as she hides a smile without turning.

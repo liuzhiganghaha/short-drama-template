@@ -1,0 +1,116 @@
+id: FOCUS_003
+name: 移焦
+english_name: Rack Focus
+category: 焦点景深
+subcategory: 焦点调度
+
+# 1. 技巧定义
+definition: >
+  在同一镜头内平滑改变对焦距离，将清晰重点从一个纵深层次转交给另一个层次。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 原主体逐渐变虚
+    - 新主体由虚变实
+    - 视点可以保持连续
+  psychological:
+    - 清晰变化牵引注意力
+    - 信息逐渐显露带来顿悟
+    - 焦点交接暗示关系主次改变
+
+# 3. 导演意图
+intentions:
+  - 引出第二主体
+  - 转交对话重心
+  - 揭示隐蔽线索
+  - 连接物件与反应
+  - 表现认知改变
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 惊讶
+    - 紧张
+    - 心动
+
+  narrative:
+    - 察觉异常
+    - 真相揭露
+
+  psychology:
+    - 怀疑
+    - 顿悟
+    - 认出
+
+  relationship:
+    - 隐瞒
+    - 试探
+
+  rhythm:
+    - 递进
+    - 渐进
+
+  style:
+    - 悬疑
+    - 剧情
+
+  scene:
+    - 观察
+    - 对话
+
+  emotional_arc:
+    - 怀疑到确认
+    - 遮蔽到显露
+
+# 5. 执行参数
+parameters:
+  direction: 机位固定，焦点由前景主体转向后景人物双眼
+  speed: 平滑连续转移，抵达目标后停留
+  stability: 画面边界稳定，尽量减小呼吸效应
+  start_shot: 纵深双层构图，前景清晰，后景虚化
+  end_shot: 同一构图，前景柔化，后景人物眼睛清晰
+  focal_length: 全画幅等效50-85毫米，焦距保持不变
+  duration_reference: 2-5秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 目标分处不同距离
+    - 清晰交接有动作依据
+    - 两层目标同框可见
+
+  avoid:
+    - 两目标位于同一焦平面
+    - 镜头呼吸干扰构图
+    - 必须同时读清两层信息
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 双人同框
+    - 纵深分层
+    - 视线调度
+    - 固定镜头
+
+  alternatives:
+    - 视线匹配
+    - 深景深
+    - 分焦镜
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    摄影机固定不动，
+    起幅时前景主体清晰，
+    后景人物柔和虚化。
+    将焦点平稳地从前景移至后景人物的眼睛，
+    让前景逐渐虚化，
+    保持画面边界与主体占幅稳定。
+
+  en: >
+    Lock off the camera with a sharp foreground subject and a
+    softly blurred figure behind. Rack focus smoothly to the
+    background figure’s eyes as the foreground softens, keeping
+    the framing and apparent subject size steady.

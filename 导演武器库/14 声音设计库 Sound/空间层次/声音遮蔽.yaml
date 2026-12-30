@@ -1,0 +1,113 @@
+id: SOUND_010
+name: 声音遮蔽
+english_name: Sound Masking
+category: 声音设计
+subcategory: 空间层次
+
+# 1. 技巧定义
+definition: >
+  利用同一听觉空间中较强的声音，短暂降低与其频段和时间重叠的另一声音的可辨度。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 干扰声与目标声重叠
+    - 被盖住的音节仍有对应口型
+    - 干扰减弱后清晰度回升
+  psychological:
+    - 制造未听清的焦虑
+    - 促使观众猜测缺失信息
+    - 产生双方理解不一致的压力
+
+# 3. 导演意图
+intentions:
+  - 建立知情差
+  - 掩盖局部字词
+  - 制造误听
+  - 打断交流
+  - 区分不同听点能获得的信息
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 疑惑
+    - 焦急
+
+  narrative:
+    - 知情差
+    - 误判
+
+  psychology:
+    - 猜测
+    - 怀疑
+
+  relationship:
+    - 错过
+    - 隐瞒
+    - 隔阂
+
+  rhythm:
+    - 突变
+    - 断续
+
+  style:
+    - 悬疑
+    - 写实
+
+  scene:
+    - 站台
+    - 对话
+
+  emotional_arc:
+    - 确认到怀疑
+    - 平静到不安
+
+# 5. 执行参数
+parameters:
+  direction: 让已交代的干扰声从原方位盖住部分对白
+  speed: 逐渐增强，在峰值遮住目标音节后自然退去
+  stability: 原对白语速、音色和口型同步不变
+  start_shot: 中景同时交代说话者和另一层的声源
+  end_shot: 保持中景，干扰声回落后对白重新清楚
+  focal_length: 固定标准焦距，保留口型和声源位置
+  duration_reference: 全段3-5秒，遮住的部分以必要音节为限
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 干扰源已被建立
+    - 遮蔽范围符合时空关系
+    - 原戏允许部分信息听不清
+
+  avoid:
+    - 必须听清剧情关键原词
+    - 角色随后准确复述漏听内容
+    - 没有可造成遮蔽的实际声源
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 声音透视
+    - 反应镜头
+    - 知情差
+    - 画外声
+
+  alternatives:
+    - 声音抽离
+    - 主观声音
+    - 信息隐藏
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    让已建立的干扰声逐渐增强，
+    在它最响时短暂盖过与其频段重叠的部分对白。
+    保持说话人口型和语速连续，
+    等干扰声自然退去后恢复对白清晰度。
+
+  en: >
+    Build up the established competing sound until its peak
+    briefly masks the overlapping frequencies of the dialogue.
+    Keep the speaker’s lip movement and delivery continuous. Let
+    speech clarity return as the interfering sound recedes.

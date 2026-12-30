@@ -1,0 +1,117 @@
+id: COMP_006
+name: 前景遮挡
+english_name: Foreground Occlusion
+category: 构图
+subcategory: 遮挡
+
+# 1. 技巧定义
+definition: >
+  借近处物体或人物截断部分视线，控制后方主体的首次可辨时刻。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 近处轮廓覆盖部分画面
+    - 横向位移产生前后视差
+    - 遮挡边缘经过目标时信息显露
+  psychological:
+    - 有限视野诱发猜测
+    - 观众会等待关键部分显露
+    - 不同揭示时机会改变对行动的判断
+
+# 3. 导演意图
+intentions:
+  - 延迟信息揭示
+  - 控制身份暴露
+  - 建立潜伏视点
+  - 分离拥挤人群
+  - 引导视觉重心转移
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 疑惑
+    - 紧张
+    - 孤独
+
+  narrative:
+    - 信息隐藏
+    - 发现
+
+  psychology:
+    - 猜测
+    - 怀疑
+
+  relationship:
+    - 隐瞒
+    - 监视
+    - 隔阂
+    - 孤立
+
+  rhythm:
+    - 断续
+    - 渐进
+
+  style:
+    - 悬疑
+    - 都市
+
+  scene:
+    - 人群
+    - 观察
+
+  emotional_arc:
+    - 遮蔽到显露
+    - 未知到发现
+    - 拥挤到孤立
+
+# 5. 执行参数
+parameters:
+  direction: 向能让开遮挡的一侧横移
+  speed: 缓慢启动，主体显露时减速
+  stability: 横移平稳，焦点始终落在后方主体
+  start_shot: 中景，近处轮廓遮住主体一部分
+  end_shot: 中景，遮挡滑开，主体完整显露
+  focal_length: 40mm定焦，保留近远视差
+  duration_reference: 3-6秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 现场有明确近层
+    - 人物或摄影机自然位移
+    - 关键信息需要分段出现
+
+  avoid:
+    - 必须目击完整因果
+    - 反射提前泄露目标
+    - 遮挡始终无法让开
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 横向移动
+    - 长焦
+    - 浅景深
+    - 延迟揭示
+
+  alternatives:
+    - 画外隐藏
+    - 失焦
+    - 框中框
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    用近处已有的前景轮廓遮住主体的一部分，
+    焦点落在后方主体上。
+    让摄影机沿横向平稳移动，
+    借视差使前景边缘逐渐滑开，
+    主体完整显露时减速停稳。
+
+  en: >
+    Partially mask the subject with an existing foreground shape
+    and keep focus on the subject beyond. Truck smoothly sideways
+    so parallax draws the near edge away, easing to a stop as the
+    full subject comes into view.

@@ -1,0 +1,114 @@
+id: SOUND_009
+name: 声音透视
+english_name: Sound Perspective
+category: 声音设计
+subcategory: 空间层次
+
+# 1. 技巧定义
+definition: >
+  依据听点与声源的实际距离、方向及中间遮挡，连续调整声音的直达感和空间反射。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 远近变化改变直达声比例
+    - 遮挡影响高频清晰度
+    - 方位随相对位置变化
+  psychological:
+    - 让观众估计可达距离
+    - 感受空间开合
+    - 判断自己靠近哪一方
+
+# 3. 导演意图
+intentions:
+  - 交代人物远去
+  - 建立听者位置
+  - 区分遮挡内外
+  - 保持跨镜声场连续
+  - 提示画外接近
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 期待
+    - 不安
+
+  narrative:
+    - 接近
+    - 离去
+
+  psychology:
+    - 搜寻
+    - 警觉
+
+  relationship:
+    - 同行
+    - 远离
+    - 疏离
+
+  rhythm:
+    - 连续
+    - 渐进
+
+  style:
+    - 写实
+    - 纪实
+
+  scene:
+    - 通道
+    - 门口
+
+  emotional_arc:
+    - 远到近
+    - 相聚到离散
+
+# 5. 执行参数
+parameters:
+  direction: 听点从远处逐渐靠近发声位置
+  speed: 随距离缩短逐渐提高直达声比例，恢复高频细节
+  stability: 保持声源发声力度与原始音色，方位跟随相对位置
+  start_shot: 全景交代近处听者和远处声源
+  end_shot: 中景保留接近声源后的听者与空间关系
+  focal_length: 固定焦距随听者前行，按实际位移调整听距
+  duration_reference: 4-8秒，覆盖由远及近的移动
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 听点与声源关系明确
+    - 走位改变听觉距离
+    - 遮挡具有实际声学影响
+
+  avoid:
+    - 固定听点却随画面变焦改变音量
+    - 未经交代跳换听点
+    - 远近变化掩盖关键原词
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 纵深调度
+    - 背面跟拍
+    - 声音桥
+    - 画外声
+
+  alternatives:
+    - 主观声音
+    - 声音遮蔽
+    - 环境音强化
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    保持声源自身的力度与音色稳定。
+    随着听觉位置由远及近，
+    逐渐提高直达声相对于混响的比例，
+    恢复高频细节，
+    并让声音方位与画面中的空间变化同步。
+
+  en: >
+    Keep the source’s output and timbre steady. As the listening
+    position moves closer, gradually raise the ratio of direct
+    sound to reverberation, restore high-frequency detail and keep
+    direction synchronized with the changing spatial view.

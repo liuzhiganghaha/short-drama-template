@@ -1,0 +1,93 @@
+id: CAM_MOV_034
+name: 横移反摇
+english_name: Counter-Panning Dolly
+category: 运镜
+subcategory: 复合运动类
+
+# 1. 技巧定义
+definition: >
+  机位沿直线横移，同时朝移动的反方向水平转动，锁住静止主体的画内位置，让主体背后的遮挡关系发生改变。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 近处人物在画中的横向位置基本不变
+    - 远处背景在人物身后错开
+    - 原本重叠的两处轮廓逐渐分离
+  psychological:
+    - 人物仍沉默时观众已获得新信息
+    - 背景变化不会被误判成人物主动躲开
+    - 移得太远会把注意力引向摄影机
+
+# 3. 导演意图
+intentions:
+  - 保持脸的位置同时揭出背景
+  - 比较前后景的相对位置
+  - 让隐蔽物从肩边露出
+  - 让观众先发现异常
+  - 保住人物没有转身的事实
+
+# 4. 多维度检索标签
+tags:
+  emotion:
+    - 疑惑
+
+  narrative:
+    - 察觉异常
+
+  psychology:
+    - 观察
+
+  relationship: []
+
+  rhythm:
+    - 渐进
+
+  style: []
+
+  scene:
+    - 室内
+
+  emotional_arc:
+    - 未知到发现
+
+# 5. 执行参数
+parameters:
+  direction: 机位向右直移，镜头向左回摇抵消人物横移
+  speed: 缓慢匀移，按近眼偏移修正转速
+  stability: 近眼锁在中线，人物不跟着镜头转头
+  start_shot: 办公室中景，坐着的男人居中，身后的红伞与他的右肩重叠
+  end_shot: 男子仍居中，红伞在画右肩外完整露出
+  focal_length: 固定焦距，按起幅边界确定视角
+  duration_reference: 叹息结束开始横移，红伞完全离开肩线时停止。落幅留一拍。
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 人物能守住原位
+    - 背景和人有纵深差
+    - 侧向能看到原先重叠的物件
+  avoid:
+    - 背景贴着人物毫无视差
+    - 人物需要同步绕行
+    - 露出的信息必须晚于转身
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 纵深分层
+    - 深景深
+    - 动作停顿
+    - 中景
+  alternatives:
+    - 横向移动
+    - 弧线移动
+    - 移焦
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    办公室中景，坐着的男人居中，身后红伞被他的肩挡住。叹气后机位向右短距离平移，同时向左反摇，保持鼻尖在中线。红伞从画右露全便停，雨声不断，男人不回头，停一拍切。
+
+  en: >
+    Hold a seated man centered in an office medium shot, a red umbrella hidden behind his shoulder. After a sigh slide right a short distance while panning left to keep his nose centered. Stop when the umbrella clears him on screen right. Keep the rain audible. He never turns. Hold a beat and cut.

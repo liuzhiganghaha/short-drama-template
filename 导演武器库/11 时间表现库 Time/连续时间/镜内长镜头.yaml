@@ -1,0 +1,113 @@
+id: TIME_009
+name: 镜内长镜头
+english_name: Long Take
+category: 时间表现
+subcategory: 连续时间
+
+# 1. 技巧定义
+definition: >
+  不经剪切地持续记录一段行动，通过人物调度或机位变化在同一镜头中交接信息。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 观察时间不中断
+    - 位置变化有连续路径
+    - 焦点与重心可在镜内转移
+  psychological:
+    - 强化亲历感
+    - 把等待压力交给观众
+    - 允许自行发现次要行动
+
+# 3. 导演意图
+intentions:
+  - 保留完整表演
+  - 呈现因果次序
+  - 建立复杂空间
+  - 交接多人物视点
+  - 持续积累悬念
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 期待
+    - 紧张
+
+  narrative:
+    - 等待
+    - 逼近
+
+  psychology:
+    - 专注
+    - 戒备
+
+  relationship:
+    - 同行
+    - 对峙
+
+  rhythm:
+    - 持续
+    - 连续
+
+  style:
+    - 纪实
+    - 写实
+
+  scene:
+    - 群戏
+    - 走廊
+
+  emotional_arc:
+    - 平静到不安
+    - 等待到释然
+
+# 5. 执行参数
+parameters:
+  direction: 沿人物走位连续跟随，转向时顺势重构画面
+  speed: 依真实步速与停顿展开，全程常速
+  stability: 平稳运镜，按人物交接次序连续跟焦
+  start_shot: 全景，交代起位与可通行路线
+  end_shot: 中景，主要动作完成后守住最后的反应
+  focal_length: 按整条通路的最窄处确定固定焦距，以机位距离调整景别
+  duration_reference: 12-30秒，按完整行动与等待时长调整
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 动作顺序须当场成立
+    - 走位与视线通路明确
+    - 时间本身具有意义
+
+  avoid:
+    - 调度遮住关键反应
+    - 移动路径无法连续完成
+    - 冗长等待冲淡主要转折
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 稳定器穿行
+    - 纵深调度
+    - 移焦
+    - 声音透视
+
+  alternatives:
+    - 动作匹配
+    - 正反打
+    - 交叉剪辑
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    以单一连续镜头按真实时长记录人物行动。
+    摄影机平稳配合走位，
+    在人物转向时顺势调整构图与焦点，
+    保留动作间的等待，
+    直到最后一个动作自然完成。
+
+  en: >
+    Record the action in real time in one uninterrupted take. Move
+    smoothly with the performers, reframing and adjusting focus as
+    they turn. Preserve the pauses between movements until the
+    final action comes to a natural end.

@@ -1,0 +1,115 @@
+id: CAM_MOV_003
+name: 固定镜头
+english_name: Locked-Off Shot
+category: 运镜
+subcategory: 固定类
+
+# 1. 技巧定义
+definition: >
+  将机位和取景范围锁定，让人物与环境在同一画框内持续变化。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 背景参照不移动
+    - 进出画边界稳定
+    - 距离变化来自动作本身
+  psychological:
+    - 稳定画框强化时间感
+    - 离场后的空处引发期待
+    - 观众可以自行选择观察对象
+
+# 3. 导演意图
+intentions:
+  - 保留同时关系
+  - 观看完整表演
+  - 积累等待
+  - 凸显行动偏差
+  - 保留离场余韵
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 孤独
+    - 平静
+
+  narrative:
+    - 被抛弃
+    - 等待
+
+  psychology:
+    - 忍耐
+    - 观望
+
+  relationship:
+    - 疏离
+    - 陪伴
+    - 孤立
+
+  rhythm:
+    - 缓慢
+    - 停留
+
+  style:
+    - 纪实
+    - 写实
+
+  scene:
+    - 独处
+    - 双人
+    - 操作台
+    - 等候
+
+  emotional_arc:
+    - 期待到落空
+    - 热闹到冷清
+
+# 5. 执行参数
+parameters:
+  direction: 朝向人物活动区域，机位和镜头方向锁定
+  speed: 摄影机静止，人物自然活动
+  stability: 机身固定，画框与背景严格对齐
+  start_shot: 中景，人物周围保留活动空间
+  end_shot: 中景，取景边界与起幅一致
+  focal_length: 焦距保持不变
+  duration_reference: 4-10秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 多人反馈需要同时看见
+    - 表演有清晰空间变化
+    - 空位本身具有意义
+
+  avoid:
+    - 人物无意走出画框
+    - 关键动作长时间被挡
+    - 需要改变观察位置才能获得信息
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 深景深
+    - 负空间
+    - 人物走位
+    - 延长停留
+
+  alternatives:
+    - 缓慢拉远
+    - 侧面跟拍
+    - 水平摇摄
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    将摄影机牢固锁定在同一位置，
+    保持机位高度、镜头朝向和焦距完全不变。
+    整个镜头中画面边界与静止背景严格对齐，
+    人物在固定画框内自然活动。
+
+  en: >
+    Lock the camera firmly in place with a constant height,
+    orientation and focal length. Keep the frame edges precisely
+    aligned with the stationary background throughout as the
+    subject moves naturally within the shot.

@@ -1,0 +1,112 @@
+id: TRANS_007
+name: 声音延续
+english_name: L-Cut
+category: 转场
+subcategory: 声画错位
+
+# 1. 技巧定义
+definition: >
+  先把画面切到下一镜，让前镜的对白或其他声音越过切点后自然结束。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 画面先换而前声仍在
+    - 发言与接收者可同时被感知
+    - 声尾与新镜动作交叠
+  psychological:
+    - 把关注点转向接收者
+    - 保留未尽情绪
+    - 延长上一事件的影响
+
+# 3. 导演意图
+intentions:
+  - 呈现听者反应
+  - 保留完整语气
+  - 连接两地人物
+  - 推迟声场切换
+  - 让旧声改变新画面含义
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 惆怅
+    - 紧张
+
+  narrative:
+    - 交谈
+    - 告别
+
+  psychology:
+    - 强撑
+    - 留恋
+
+  relationship:
+    - 分离
+    - 对峙
+
+  rhythm:
+    - 延续
+    - 错拍
+
+  style:
+    - 剧情
+    - 写实
+
+  scene:
+    - 对话
+    - 换场
+
+  emotional_arc:
+    - 假笑到失落
+    - 相聚到离散
+
+# 5. 执行参数
+parameters:
+  direction: 画面先转向下一观察对象，前镜话声随后收尾
+  speed: 在最后一句说完前切画面，保留原语速和气口
+  stability: 跨切期间说者音色稳定，尾音自然衰减
+  start_shot: 中近景，前镜说者正在发音
+  end_shot: 中近景，后镜听者在原句尾音中作出反应
+  focal_length: 按交流双方的距离分别选取，保持面部尺度相近
+  duration_reference: 前镜尾音跨切约0.5-2秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 前声具有未完意义
+    - 后镜人物已经能回应
+    - 声尾不会覆盖新信息
+
+  avoid:
+    - 最后一字必须看清口型
+    - 两个声源难以区分
+    - 前声被误当成异地实声
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 反应镜头
+    - 中近景
+    - 正反打
+    - 声音桥
+
+  alternatives:
+    - 声音先入
+    - 硬切
+    - 双人同框
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    在前镜最后一句话尚未说完时先切到下一镜，
+    让说话人的尾音自然延续到新画面上。
+    保持语速、音色与气息连贯，
+    等尾音收住后再让新的声音占据前景。
+
+  en: >
+    Cut to the next picture before the final line ends and carry
+    the speaker’s voice naturally over the new image. Preserve the
+    pace, timbre and breath through the cut. Let the next sound
+    come forward only after the voice trails off.

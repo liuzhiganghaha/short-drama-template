@@ -1,0 +1,115 @@
+id: CAM_MOV_027
+name: 360度环绕
+english_name: 360-Degree Orbit
+category: 运镜
+subcategory: 环绕类
+
+# 1. 技巧定义
+definition: >
+  摄影机以主体为圆心完成一整圈连续移动，在原观察方向上重新看到人物与环境。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 人物的正面、侧面和背面按顺序出现
+    - 周围空间在连续画面中展开
+    - 起始地标在落幅中重新回到原位
+  psychological:
+    - 空间一圈圈展开会强化被包围的感觉
+    - 回到原观察方向便于比较前后变化
+    - 完整运动周期能延长观众等待结果的时间
+
+# 3. 导演意图
+intentions:
+  - 交代四周包围关系
+  - 在连续运动中完成一次人物转变
+  - 展示环境全貌
+  - 让首尾构图形成呼应
+  - 延长揭晓前的等待
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 紧张
+    - 激动
+
+  narrative:
+    - 受困
+    - 转折
+
+  psychology:
+    - 警觉
+    - 决断
+
+  relationship:
+    - 包围
+    - 孤立
+
+  rhythm:
+    - 持续
+    - 蓄力
+
+  style:
+    - 动作
+    - 戏剧
+
+  scene:
+    - 群戏
+    - 外景
+
+  emotional_arc:
+    - 自由到受困
+    - 犹豫到坚定
+
+# 5. 执行参数
+parameters:
+  direction: 从正面起步，绕主体一周回到相同朝向
+  speed: 起步柔和，中段匀速，重返起始地标时缓停
+  stability: 保持圆心、机位高度和半径不变，地平线稳定
+  start_shot: 正面中景，主体居中，背景有明确地标
+  end_shot: 同一正面中景，地标回位，人物状态已有变化
+  focal_length: 固定全画幅等效28-35毫米焦距
+  duration_reference: 8-12秒，按一周路程和人物动作调整
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 四周空间都有可用信息
+    - 人物的变化能在绕行期间完成
+    - 整圈通道和反射面均已核实
+
+  avoid:
+    - 仅半圈就已揭示所有信息
+    - 人物面部反应不能短暂离开视野
+    - 有一侧场景未建立或会暴露设备
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 视觉呼应
+    - 群体调度
+    - 镜内长镜头
+    - 环境音强化
+
+  alternatives:
+    - 180度环绕
+    - 螺旋环绕
+    - 固定镜头
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    摄影机从人物正面中景开始，
+    围绕人物连续平稳地绕行一整圈。
+    保持半径、镜头高度和焦距不变，
+    人物始终居中，
+    依次显露两侧和背后的空间，
+    最后回到原正面构图并缓缓停稳。
+
+  en: >
+    Start in a frontal medium shot and make one continuous,
+    smooth 360-degree orbit around the subject. Keep the radius,
+    camera height and focal length constant, holding the subject
+    at center as both sides and the space behind come into view.
+    Ease to a stop at the original frontal framing.

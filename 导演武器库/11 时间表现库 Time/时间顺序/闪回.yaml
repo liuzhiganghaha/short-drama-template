@@ -1,0 +1,113 @@
+id: TIME_008
+name: 闪回
+english_name: Flashback
+category: 时间表现
+subcategory: 时间顺序
+
+# 1. 技巧定义
+definition: >
+  从当下叙事切入较早发生的片段，再返回当前时刻继续原来的行动。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 场景或人物状态回到过去
+    - 前后细节形成关联
+    - 返回后接续先前动作
+  psychological:
+    - 让观众重估当下
+    - 恢复旧日情绪
+    - 补足人物选择的依据
+
+# 3. 导演意图
+intentions:
+  - 揭示行为动机
+  - 回收早期伏笔
+  - 修正误判
+  - 重现记忆触点
+  - 对照人物前后变化
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 思念
+    - 震惊
+
+  narrative:
+    - 回忆
+    - 真相揭露
+
+  psychology:
+    - 怀念
+    - 顿悟
+
+  relationship:
+    - 失去
+    - 重逢
+
+  rhythm:
+    - 回环
+    - 停顿
+
+  style:
+    - 心理剧
+    - 悬疑
+
+  scene:
+    - 旧地
+    - 观察
+
+  emotional_arc:
+    - 现实到回忆
+    - 误判到确认
+
+# 5. 执行参数
+parameters:
+  direction: 从当下目光所指切至过去的对应细节，再回到原位
+  speed: 入点与返回点按动作节拍衔接，记忆片段独立计时
+  stability: 保持对应细节的画面位置，返回时恢复原机位
+  start_shot: 中近景，目光落在触发记忆的细节上
+  end_shot: 回到原中近景，接续当下被中断的动作
+  focal_length: 当下两镜保持相同焦距，过去段按对应细节的占幅另选
+  duration_reference: 记忆片段2-6秒，返回后续留1-2秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 前史能改变当下理解
+    - 进出时点可辨
+    - 人物回忆有知情依据
+
+  avoid:
+    - 角色记忆包含未见事实
+    - 重复内容缺乏新信息
+    - 返回时丢失未完动作
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 匹配剪辑
+    - 原声回返
+    - 视觉呼应
+    - 叠化
+
+  alternatives:
+    - 平行剪辑
+    - 视觉隐喻
+    - 以物代人
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    以当下人物目光停留的细节为切点，
+    切入过去时空中相同位置的对应细节。
+    展现记忆片段后回到原机位，
+    从先前中断的动作阶段接续当下画面。
+
+  en: >
+    Cut from the detail holding the character’s gaze in the
+    present to a corresponding detail in the same frame position
+    in the past. After the memory fragment, return to the original
+    camera position and resume the interrupted movement where it
+    left off.

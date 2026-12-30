@@ -1,0 +1,115 @@
+id: LENS_007
+name: 光学变焦
+english_name: Optical Zoom
+category: 镜头光学
+subcategory: 光学取景
+
+# 1. 技巧定义
+definition: >
+  机位固定，通过连续改变镜头焦距来放大或缩小取景范围。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 主体占幅连续变化
+    - 同一视点的透视关系基本不变
+    - 视野边界沿光轴收放
+  psychological:
+    - 定点放大强化审视感
+    - 急速变焦带来突然强调
+    - 缩小取景可隔离干扰
+
+# 3. 导演意图
+intentions:
+  - 锁定远处破绽
+  - 强调突然发现
+  - 扩大环境交代
+  - 保留旁观位置
+  - 制造喜剧冲击
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 惊讶
+    - 好奇
+
+  narrative:
+    - 发现
+    - 反转
+
+  psychology:
+    - 专注
+    - 惊觉
+
+  relationship:
+    - 监视
+    - 调查
+
+  rhythm:
+    - 突变
+    - 渐进
+
+  style:
+    - 黑色喜剧
+    - 纪实
+
+  scene:
+    - 观察
+    - 群戏
+
+  emotional_arc:
+    - 全貌到局部
+    - 未知到确认
+
+# 5. 执行参数
+parameters:
+  direction: 镜头朝向固定，沿光轴收紧视野
+  speed: 平稳连续变焦，落幅轻缓停住
+  stability: 机位锁定，跟焦双眼，保持透视关系不变
+  start_shot: 中景，人物接近画面中心
+  end_shot: 近景，肩部以上入画，眼睛清晰
+  focal_length: 全画幅等效50毫米连续变至100毫米
+  duration_reference: 2-5秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 视点必须固定
+    - 目标与机位间无遮挡
+    - 需要明显改变占幅
+
+  avoid:
+    - 需要绕开遮挡
+    - 需要通过移动改变透视
+    - 变焦速度盖过表演
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 跟焦
+    - 特写
+    - 声音抽离
+    - 反应镜头
+
+  alternatives:
+    - 纵向移动
+    - 插入镜头
+    - 滑动变焦
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    将摄影机固定在原位，
+    连续平稳地拉长镜头焦距，
+    从中景收紧至近景。
+    持续跟焦人物眼睛，
+    保持视点和前后景之间的相对透视关系不变，
+    主体占幅逐渐增大。
+
+  en: >
+    Lock the camera in place and smoothly increase the focal
+    length, zooming from a medium shot to a close shot. Maintain
+    focus on the eyes and a fixed viewpoint, preserving
+    perspective between depth layers as the subject fills more of
+    the frame.

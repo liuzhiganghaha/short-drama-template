@@ -1,0 +1,113 @@
+id: COMP_012
+name: 纵深分层
+english_name: Depth Composition
+category: 构图
+subcategory: 空间分配
+
+# 1. 技巧定义
+definition: >
+  用前中后景承担不同信息，借轮廓错位与光色差异区分空间层次。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 画面有多处距离参照
+    - 不同层次轮廓互相错开
+    - 焦点变化能调换清晰层级
+  psychological:
+    - 观众能估计彼此距离
+    - 多层信息允许自行发现线索
+    - 层间注意交接可改变对前景的理解
+
+# 3. 导演意图
+intentions:
+  - 交代空间纵深
+  - 并置两条行动
+  - 预埋后景信息
+  - 保留环境关系
+  - 安排层间注意转移
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 好奇
+    - 紧张
+
+  narrative:
+    - 知情差
+    - 发现
+
+  psychology:
+    - 观察
+    - 警觉
+
+  relationship:
+    - 监视
+    - 隐瞒
+
+  rhythm:
+    - 持续
+    - 交替
+
+  style:
+    - 悬疑
+    - 写实
+
+  scene:
+    - 群戏
+    - 室内
+
+  emotional_arc:
+    - 未知到发现
+    - 平静到不安
+
+# 5. 执行参数
+parameters:
+  direction: 沿前景轮廓与后方地标之间的空隙拍向中层
+  speed: 主体自然移动，层间变化清楚
+  stability: 固定机位，保留前后两处参照
+  start_shot: 全景，近层轮廓稍虚，中层主体清晰
+  end_shot: 全景，中层动作与远处背景分开
+  focal_length: 32mm定焦，焦点随中层主体调整
+  duration_reference: 5-8秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 前后各有叙事任务
+    - 地标可证明相对距离
+    - 走位会改变遮挡
+
+  avoid:
+    - 层次没有视觉区分
+    - 后景过早暴露结果
+    - 多个动作同时争夺注意
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 前后景调度
+    - 深景深
+    - 移焦
+    - 广角
+
+  alternatives:
+    - 平面化构图
+    - 分割构图
+    - 交叉剪辑
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    在同一画幅内分出前景轮廓、中景主体与远处环境，
+    利用明暗和清晰度区分三层。
+    主体移动时保留前后参照物，
+    使三层相互错开，
+    关键动作始终可辨。
+
+  en: >
+    Separate a foreground outline, a midground subject and a
+    distant setting through contrast and selective focus. Keep
+    near and far reference points visible as the subject moves,
+    with each plane distinct and the action unobstructed.

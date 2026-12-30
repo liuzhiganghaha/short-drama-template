@@ -1,0 +1,115 @@
+id: BLOCK_008
+name: 空间侵入
+english_name: Personal Space Intrusion
+category: 场面调度
+subcategory: 距离关系
+
+# 1. 技巧定义
+definition: >
+  让一人主动进入另一人的近身范围，借真实距离缩短呈现对方承受的压力。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 两人身体间隙缩小
+    - 近侧人物占据更多画面
+    - 另一人的退路和姿态更易辨认
+  psychological:
+    - 观众会预判下一步是否发生接触
+    - 主动逼近者可能获得控制感
+    - 对方退避或不动会改变强弱判断
+
+# 3. 导演意图
+intentions:
+  - 施加无声压力
+  - 试探对方底线
+  - 改变主动权
+  - 表现退路收窄
+  - 蓄积冲突
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 紧张
+    - 威胁
+
+  narrative:
+    - 施压
+    - 逼近
+
+  psychology:
+    - 戒备
+    - 畏惧
+
+  relationship:
+    - 压制
+    - 对峙
+
+  rhythm:
+    - 紧逼
+    - 递进
+
+  style:
+    - 犯罪
+    - 剧情
+
+  scene:
+    - 双人
+    - 谈判
+
+  emotional_arc:
+    - 平等到失衡
+    - 安全到受困
+
+# 5. 执行参数
+parameters:
+  direction: 沿两人之间的连线靠近对方半步
+  speed: 靠近后减速，在身体接触前停住
+  stability: 侧面定机，保留两张脸和肩部间隙
+  start_shot: 双人全景，一人面前留有迈步空间
+  end_shot: 双人全景，站距缩短，肩线仍然分开
+  focal_length: 50mm定焦，保持真实距离变化可辨
+  duration_reference: 2-5秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 角色有靠近动机
+    - 双方脚下位置清楚
+    - 接触前的选择具有意义
+
+  avoid:
+    - 擅加剧本未授权的触碰
+    - 位置重合导致身体穿透
+    - 对手无依据地重复退步
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 低机位
+    - 前景占据
+    - 双人同框
+    - 身体反应调度
+
+  alternatives:
+    - 改变高度
+    - 缓慢推镜
+    - 框中框
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    保持两人侧向同框，
+    让一人沿两人之间的连线向前跨近半步，
+    另一人留在原地。
+    固定摄影机，
+    保留双方面部和肩线，
+    在身体尚未接触时停住，
+    显出缩小后的间距。
+
+  en: >
+    Hold both figures in profile as one steps half a pace directly
+    toward the other, who stays in place. Keep the camera fixed
+    and both faces and shoulders visible. Stop short of contact,
+    preserving the narrowed gap.

@@ -1,0 +1,113 @@
+id: TRANS_009
+name: 甩镜转场
+english_name: Whip Pan Transition
+category: 转场
+subcategory: 动势对应
+
+# 1. 技巧定义
+definition: >
+  在两个快速摇摄镜头的方向性模糊处切换，以连贯扫动连接不同视点或场景。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 画面沿单一方向快速模糊
+    - 两段摇动在高速区交接
+    - 减速后新主体重新清晰
+  psychological:
+    - 缩短重新定位的感觉
+    - 保留运动冲力
+    - 强化意外落点
+
+# 3. 导演意图
+intentions:
+  - 衔接快速行动
+  - 跨越两处空间
+  - 制造喜剧反差
+  - 跟随突然转向
+  - 加速场景切换
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 意外
+    - 兴奋
+
+  narrative:
+    - 突发
+    - 换场
+
+  psychology:
+    - 惊觉
+    - 专注
+
+  relationship:
+    - 追击
+    - 对抗
+
+  rhythm:
+    - 快速
+    - 突变
+
+  style:
+    - 动作
+    - 喜剧
+
+  scene:
+    - 换场
+    - 群戏
+
+  emotional_arc:
+    - 平静到意外
+    - 旧地到新地
+
+# 5. 执行参数
+parameters:
+  direction: 两镜均向右快速摇摄，背景向左掠过
+  speed: 在横向模糊最强处等速交接，随后平滑减速
+  stability: 摇动保持水平，落幅制动平稳并恢复清晰对焦
+  start_shot: 中景，前镜主体清晰，右侧保留转向空间
+  end_shot: 中近景，停在新场景主体上
+  focal_length: 优先采用相近视角，分别锁定焦距，匹配两镜的横向拖影长度
+  duration_reference: 甩动与制动合计0.5-1秒，落稳后留1-2秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 两段都有可匹配的快速摇动
+    - 主体落点明确
+    - 扫过区域无需辨认
+
+  avoid:
+    - 摇动方向相反却要求连续
+    - 拖影长度差异明显
+    - 关键动作发生在模糊期间
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 快速甩镜
+    - 身体反应调度
+    - 画外声
+    - 硬切
+
+  alternatives:
+    - 遮挡转场
+    - 动作转场
+    - 声音转场
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    摄影机向右快速甩动，
+    在横向运动模糊最强时切换场景。
+    下一镜从同方向、相近速度的甩动中接入，
+    平滑减速并准确停在新的主体上，
+    焦点恢复清晰。
+
+  en: >
+    Whip the camera to the right and cut at peak horizontal motion
+    blur. Enter the next scene with a matching rightward pan at a
+    similar speed. Decelerate smoothly and settle precisely on the
+    new subject in sharp focus.

@@ -1,0 +1,113 @@
+id: SPECIAL_008
+name: 胶片颗粒
+english_name: Film Grain
+category: 特殊摄影
+subcategory: 影像质感
+
+# 1. 技巧定义
+definition: >
+  保留或模拟胶片成像的随机微细颗粒，使不同明暗区域具有连续而随帧变化的纹理。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 平滑色块中出现微小纹理
+    - 颗粒在连续帧间自然变化
+    - 颗粒尺度影响边缘细节的可读性
+  psychological:
+    - 细微纹理可降低过度平滑感
+    - 稳定的质地帮助观众区分叙事层次
+    - 不同段落的质感变化会唤起时间联想
+
+# 3. 导演意图
+intentions:
+  - 统一不同来源的画面
+  - 区分记忆和现在
+  - 保留材质触感
+  - 塑造年代感
+  - 减轻过度平滑的观感
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 怀念
+    - 惆怅
+
+  narrative:
+    - 回忆
+    - 时间流逝
+
+  psychology:
+    - 怀念
+    - 留恋
+
+  relationship:
+    - 陪伴
+    - 失去
+
+  rhythm:
+    - 舒缓
+    - 持续
+
+  style:
+    - 纪实
+    - 抒情
+
+  scene:
+    - 旧地
+    - 夜景
+
+  emotional_arc:
+    - 现实到回忆
+    - 过去到现在
+
+# 5. 执行参数
+parameters:
+  direction: 在全画面加入细颗粒，强度随局部影调变化
+  speed: 逐帧随机更新，避免颗粒固定在同一位置
+  stability: 保留原曝光和色彩，跨镜保持颗粒在输出画幅中的尺度一致
+  start_shot: 人物近景，肤色与细小皮肤纹理清晰
+  end_shot: 切到相邻景别，材质细节与暗部层次仍可辨
+  focal_length: 沿用各镜原始焦距，按交付分辨率检查颗粒
+  duration_reference: 覆盖整段，以相邻两镜连续播放检查
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 全段影调已经稳定
+    - 输出尺度已确认
+    - 需要细腻且连续的纹理
+
+  avoid:
+    - 源片已有明显噪声
+    - 细字或面部特征被颗粒遮住
+    - 颗粒固定在物体表面随之移动
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 低饱和
+    - 单色调
+    - 闪回
+    - 叠化
+
+  alternatives:
+    - 柔光
+    - 低调照明
+    - 侧光
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    保持原有曝光和色彩，
+    在整段画面上叠加细微、随机、随帧更新的胶片颗粒。
+    让颗粒强度随影调自然过渡，
+    镜头切换前后尺度一致，
+    保留皮肤与材质的真实细节。
+
+  en: >
+    Preserve the original exposure and color. Add fine, random
+    film grain that changes each frame and varies smoothly with
+    tone. Maintain a consistent grain scale across cuts while
+    retaining skin and surface detail.

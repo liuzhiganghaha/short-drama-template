@@ -1,0 +1,116 @@
+id: BLOCK_016
+name: 视线调度
+english_name: Eyeline Blocking
+category: 场面调度
+subcategory: 注意力
+
+# 1. 技巧定义
+definition: >
+  依据人物实际可见范围安排目光的起点、转向次序、停留对象与回视时机。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 眼球转向可以先于头部
+    - 眼线高低对应目标位置
+    - 目光停留标记注意所及
+  psychological:
+    - 观众会追随目光寻找目标
+    - 先看谁可能透露人物立场
+    - 反复回避能引起对隐情的猜测
+
+# 3. 导演意图
+intentions:
+  - 引出画外线索
+  - 转交注意力
+  - 交代观察权限
+  - 表现试探
+  - 暗示关系变化
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 好奇
+    - 不安
+
+  narrative:
+    - 试探
+    - 察觉异常
+
+  psychology:
+    - 怀疑
+    - 戒备
+
+  relationship:
+    - 隐瞒
+    - 对峙
+    - 隔阂
+    - 疏离
+
+  rhythm:
+    - 错拍
+    - 停顿
+
+  style:
+    - 悬疑
+    - 剧情
+
+  scene:
+    - 观察
+    - 双人
+
+  emotional_arc:
+    - 未知到发现
+    - 试探到摊牌
+    - 亲近到疏离
+
+# 5. 执行参数
+parameters:
+  direction: 从第一目标转向第二目标，眼线与实际高度一致
+  speed: 眼睛先动，头部跟随，每次落定稍停
+  stability: 稳定取景，清楚保留瞳孔与头部转向
+  start_shot: 近景，目光落在第一目标
+  end_shot: 近景，目光停在第二目标
+  focal_length: 85mm定焦，焦点随近眼微调
+  duration_reference: 2-5秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 视线有明确落点
+    - 人物需要比较不同目标
+    - 眼神比语言更早泄露判断
+
+  avoid:
+    - 目标被实体遮住
+    - 转眼早于可察觉的刺激
+    - 眼线高度与目标不符
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 近景
+    - 视线匹配
+    - 移焦
+    - 过肩镜头
+
+  alternatives:
+    - 主观镜头
+    - 画外声
+    - 身体反应调度
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    让人物的目光依次落在两个明确位置，
+    先由眼球转动寻找目标，
+    再让头部跟随较大的方向变化。
+    每次视线落定后留出短暂停顿，
+    保持眼线高度和目标位置一致。
+
+  en: >
+    Direct the gaze between two established points. Let the eyes
+    move first and the head follow larger changes in direction.
+    Pause briefly at each target, matching the eyeline to its
+    actual height and position.

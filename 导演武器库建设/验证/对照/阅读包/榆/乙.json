@@ -1,0 +1,35 @@
+{
+  "MIX_014@插镜": {
+    "原卡": "# MIX_014　危险先让观众看见\n\n| 检索维度 | 标签 |\n|---|---|\n| 情绪 | 紧张、悬念 |\n| 叙事 | 知情差、逼近 |\n| 心理 | 专注、警觉 |\n| 关系 | 跟踪、监视 |\n| 节奏 | 同步、蓄力 |\n| 风格 | 惊悚、悬疑 |\n| 场景 | 室内、观察 |\n| 情绪曲线 | 平静到危险、日常到异常 |\n\n## 导演意图\n\n让观众在近处人物毫无察觉时先看到威胁，并在他转身前估计双方还有多远。\n\n## 技巧组合\n\n[客观镜头](../07%20视角库%20Perspective/视点归属/客观镜头.yaml) ＋ [前后景调度](../08%20场面调度库%20Blocking/空间层次/前后景调度.yaml) ＋ [深景深](../05%20焦点景深库%20Focus/清晰范围/深景深.yaml)\n\n## 组合原理\n\n客观机位同时覆盖人物与其背后，前景低头和后景进入错开轮廓，深景深让观众自己发现两层动作之间的联系。\n\n## 执行顺序\n\n1. 起幅　先交代近处人物和背后空着的入口，让人物朝向镜头一侧，背对入口。\n2. 变化　等近处人物低头专注于手边动作，再让后方来者进入空处，朝前靠近一小段，摄影机不移焦也不追随。\n3. 落幅　留到后方来者已可辨认、前方人物刚开始回身，在双方视线交会之前切出。\n\n## 适用条件\n\n观众已有依据识别来者构成威胁，前后两层有足够照度和清晰度，近处人物看不到背后入口。\n\n## 禁忌与替代\n\n若要让观众和人物同时吃惊，将入口排除在画外，等人物回头再切。若远处身份难辨，缩短纵深或调整来者的受光面。\n\n## 单帧提示词\n\n客观双层构图，近处人物在画面左侧低头看手边，右后方入口露出另一人的完整轮廓，两人互不遮挡，前后景同时清晰。\n\n## 中文视频提示词\n\n以固定客观机位拍摄，深景深同时覆盖左前方人物和右后方入口。近处人物低头专注于手边动作时，另一人从背后的入口出现，向前走近两步。保持焦距和焦点不变，始终看清两层动作，在近处人物刚要回身时切出。\n\n## 英文视频提示词\n\nUse a locked-off objective angle with deep focus on the figure at front left and the entrance at rear right. As the nearer person looks down, absorbed in a task, a second figure appears in the entrance behind them and takes two steps forward. Keep focal length and focus fixed so both actions remain clearly visible. Cut just as the nearer person begins to turn.\n\n## 应用案例\n\n[危险先让观众看见](../应用案例/MIX_014%20危险先让观众看见.md)\n",
+    "本次可用": {
+      "代价": "能分开控制清晰度和身份信息。两处距离只能借前镜和共同参照估计，无法持续同框比较。",
+      "依赖": [
+        "人物未察觉",
+        "威胁可辨"
+      ],
+      "做法": "切到盲区，让观众先认出危险",
+      "声画": "从客观角度切到同一入口，保留能认方向的边界，只框进已准许的危险特征。原动作声连着走，切回人物时动作已往下做，视线仍在手边。",
+      "失效": "若先给人物看向入口的眼神，插镜会被读成他的所见。若插镜带出脸、身份标记或人物理应听见的动静，须换角度或弃用。",
+      "揭示": "观众在插镜中先认出危险，回切确认人物尚未察觉。保密的身份不随危险一起揭开。",
+      "用法": "插镜",
+      "编号": "MIX_014",
+      "触发": "先看清人物背对哪一侧，等手头动作进入可接续的阶段，才切离他。"
+    }
+  },
+  "POV_002@单项": {
+    "原卡": "id: POV_002\nname: 客观镜头\nenglish_name: Objective View\ncategory: 视角\nsubcategory: 视点归属\n\n# 1. 技巧定义\ndefinition: >\n  从独立于人物双眼的机位观察行动，按所选范围呈现人物和环境。\n\n# 2. 视听原理\nprinciple:\n  visual:\n    - 演员与环境可以同时入画\n    - 取景不必随角色转头\n    - 观众可见人物视野以外的行动\n  psychological:\n    - 旁观位置鼓励比较不同立场\n    - 额外信息可带来担心\n    - 持续距离让反应有自主解读空间\n\n# 3. 导演意图\nintentions:\n  - 建立空间全貌\n  - 制造知情差\n  - 比较双方反应\n  - 保留环境行动\n  - 维持旁观距离\n\n# 4. 多维度检索标签\ntags:\n\n  emotion:\n    - 担心\n    - 平静\n\n  narrative:\n    - 知情差\n    - 观察\n\n  psychology:\n    - 警觉\n    - 观望\n\n  relationship:\n    - 保护\n    - 监视\n\n  rhythm:\n    - 持续\n    - 平稳\n\n  style:\n    - 纪实\n    - 写实\n\n  scene:\n    - 室内\n    - 群戏\n\n  emotional_arc:\n    - 安静到紧张\n    - 未知到确认\n\n# 5. 执行参数\nparameters:\n  direction: 从人物动线之外平视行动区域\n  speed: 人物按自然节奏活动，机位不跟转\n  stability: 稳定旁观，持续保留周围空间\n  start_shot: 全景，主体和行动方向同时可见\n  end_shot: 全景，人物转头后环境仍可辨\n  focal_length: 35mm定焦，景深覆盖主要行动区\n  duration_reference: 5-9秒\n\n# 6. 使用条件\nconditions:\n  recommended:\n    - 多方关系需要同框\n    - 观众应比人物早知\n    - 环境变化具有独立意义\n\n  avoid:\n    - 严格限制角色视野\n    - 画面会提前泄密\n    - 旁观距离丢失关键表情\n\n# 7. 技巧关联\nrelations:\n  compatible:\n    - 远景\n    - 深景深\n    - 前后景调度\n    - 固定镜头\n\n  alternatives:\n    - 主观镜头\n    - 过肩镜头\n    - 独立单人镜头\n\n# 8. AI视频提示词\nprompt:\n  zh: >\n    从人物动线之外的独立机位平视拍摄，\n    同时保留主体、周围环境和行动方向。\n    摄影机稳定旁观，\n    人物转头时维持原有朝向，\n    让动作与环境中的变化同时可见。\n\n  en: >\n    Observe at eye level from a position outside the performers'\n    paths, including the subject, the setting and the direction of\n    movement. Hold the viewing angle as the subject turns, keeping\n    the action and surrounding changes visible together.\n",
+    "本次可用": {
+      "代价": "两处无法同时读清时，先给背向关系，再插入观众可见的危险细节。保住先知，少了同框判断人物是否察觉的依据。",
+      "依赖": [
+        "人物未察觉",
+        "威胁可辨"
+      ],
+      "做法": "让观众从旁边看见人物身后的威胁",
+      "声画": "先交代人背向哪边，再在同一观察位置保留他和身后的威胁。让后方动作足以辨认风险，身份特征仍留在画外。前方人按原节拍继续，等真实信号传到才反应。",
+      "失效": "旁观机位并不自动允许泄露所有事实。若倒影和声响也足以提醒人物，继续装作不知就没有依据。",
+      "用法": "单项",
+      "编号": "POV_002",
+      "触发": "前方人转回手边继续做事，身后的行动才进入观众可辨范围。"
+    }
+  }
+}

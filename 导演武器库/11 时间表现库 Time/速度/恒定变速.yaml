@@ -1,0 +1,97 @@
+id: TIME_010
+name: 恒定变速
+english_name: Constant Speed Change
+category: 时间表现
+subcategory: 速度
+
+# 1. 技巧定义
+definition: >
+  在选定的连续素材段内，用同一非原速倍率重定画面时间。
+  正向播放时，低于原速会延展动作，高于原速会压缩动作，段内不改变倍率。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 各动作阶段的屏幕时间按相同倍数缩放，事件顺序保留
+    - 固定入点与出点时，输出时长等于原速时长除以正向播放倍率
+    - 采样不足的慢放可能出现重复帧，快速回放可能略过短暂触点
+  psychological:
+    - 延长短暂动作让观众有机会辨认受力和反应
+    - 压缩重复过程可以让观众更快比较始末状态
+    - 人物步态和重力运动为观众判断时间是否异常提供参照
+
+# 3. 导演意图
+intentions:
+  - 保留动作先后并改变观看时长
+  - 展开原速下难以辨认的一次接触
+  - 缩短重复劳动的屏幕时间
+  - 让同一时段内的动作共享统一时间尺度
+  - 与相邻常速镜头形成可感知的节奏变化
+
+# 4. 多维度检索标签
+tags:
+
+  emotion: []
+
+  narrative:
+    - 时间流逝
+
+  psychology: []
+
+  relationship: []
+
+  rhythm:
+    - 缓慢
+    - 快速
+
+  style: []
+
+  scene:
+    - 运动
+
+  emotional_arc: []
+
+# 5. 执行参数
+parameters:
+  direction: 保留原动作的前进方向，本例正向慢放
+  speed: 选定低于原速的正倍率，全段保持一致
+  stability: 固定机位，保持轨迹和接触位置连贯
+  start_shot: 近景，手指刚刚松开球体
+  end_shot: 同一近景，球触地后回弹至画内
+  focal_length: 沿用原素材的固定焦距，保留完整运动边界
+  duration_reference: 由源片入出点及播放倍率计算，以触地与回弹可辨为准
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 同一段动作各阶段需要同比例压缩或延展
+    - 原始素材覆盖完整运动且采样满足目标回放要求
+    - 已确定现场声音是否跟随画面一起变速
+  avoid:
+    - 只应在动作局部改变倍率
+    - 画面中有必须严格保持正常语速和口型的对白
+    - 源片已经遗失必须清楚呈现的短暂接触
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 固定镜头
+    - 特写
+    - 触点拟音
+    - 动作匹配
+  alternatives:
+    - 变速
+    - 定格
+    - 时间跳跃
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    固定近景同时容纳手、球和地面，从手指松开开始，
+    以全段一致的慢放倍率呈现球自然加速下落、触地和回弹，
+    接触点清楚，回弹连续，机位和焦距保持不变，直到球重新升起。
+  en: >
+    Hold a locked close shot including the hand, ball and floor. Show the entire release,
+    fall, impact and rebound at one constant slow-motion playback rate.
+    Preserve the natural acceleration of the fall and a clear contact frame.
+    Keep the camera and focal length fixed through the rebound.

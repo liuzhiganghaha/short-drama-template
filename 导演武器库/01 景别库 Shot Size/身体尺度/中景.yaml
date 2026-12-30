@@ -1,0 +1,112 @@
+id: SHOT_SIZE_004
+name: 中景
+english_name: Medium Shot
+category: 景别
+subcategory: 身体尺度
+
+# 1. 技巧定义
+definition: >
+  以人物腰部以上为取景主体，让表情和上肢动作共享画面。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 面孔和手势同框
+    - 腰部以下通常出画
+    - 对手仍能占据部分画幅
+  psychological:
+    - 日常距离降低观察压力
+    - 脸与手能相互印证
+    - 同框便于判断谁先回应
+
+# 3. 导演意图
+intentions:
+  - 表现日常交流
+  - 交代手势意图
+  - 保留递接过程
+  - 观察听者反馈
+  - 比较两人姿态
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 亲切
+    - 不安
+
+  narrative:
+    - 交谈
+    - 试探
+
+  psychology:
+    - 放松
+    - 戒备
+
+  relationship:
+    - 初识
+    - 平等
+
+  rhythm:
+    - 平稳
+    - 连续
+
+  style:
+    - 日常
+    - 写实
+
+  scene:
+    - 对话
+    - 交接
+
+  emotional_arc:
+    - 陌生到熟悉
+    - 平静到不安
+
+# 5. 执行参数
+parameters:
+  direction: 朝向人物上身与手势区域
+  speed: 定机，保留手势原速
+  stability: 稳定，人物占幅基本不变
+  start_shot: 中景，腰部以上入画
+  end_shot: 中景，脸和画面下半部的双手同时可辨
+  focal_length: 全画幅等效40-60毫米，焦距保持不变
+  duration_reference: 3-7秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 说话同时处理物件
+    - 双方反馈要同时可见
+    - 上肢能完整表现行为
+
+  avoid:
+    - 动作落在腰部以下
+    - 关键眼神太小
+    - 手部证物需要读字
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 双人同框
+    - 平视
+    - 标准镜头
+    - 共同持物
+
+  alternatives:
+    - 全景
+    - 中近景
+    - 过肩镜头
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    摄影机以腰部以上的中景拍摄人物，
+    手势区完整保留在画面下半部。
+    保持稳定的取景尺度，
+    让观众同时看清面部表情、肩臂姿态和双手动作。
+
+  en: >
+    Frame the subject in a medium shot from the waist up, keeping
+    the gesture area fully visible in the lower half of the frame.
+    Maintain a consistent scale so facial expressions, shoulder
+    and arm positions, and hand movements read together.

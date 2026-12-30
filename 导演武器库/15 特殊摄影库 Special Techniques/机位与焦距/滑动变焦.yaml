@@ -1,0 +1,114 @@
+id: SPECIAL_001
+name: 滑动变焦
+english_name: Dolly Zoom
+category: 特殊摄影
+subcategory: 机位与焦距
+
+# 1. 技巧定义
+definition: >
+  摄影机沿光轴移动，同时反向调整焦距，使主体占幅近似不变而背景相对尺度连续改变。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 主体在画框中的高度保持稳定
+    - 后退并拉长焦距时背景相对放大
+    - 前移并缩短焦距时前后距离感扩张
+  psychological:
+    - 人物稳定与环境突变造成感知冲突
+    - 熟悉的空间突然失去安全感
+    - 背景逼近或远退可表现认知断裂
+
+# 3. 导演意图
+intentions:
+  - 表现突遭噩耗的失重感
+  - 把抽象威胁变成空间压力
+  - 突出认知突变
+  - 短暂抽离现场
+  - 表现人物与环境关系逆转
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 眩晕
+    - 惊愕
+
+  narrative:
+    - 真相揭露
+    - 反转
+
+  psychology:
+    - 失控
+    - 顿悟
+
+  relationship:
+    - 信任破裂
+    - 对峙
+
+  rhythm:
+    - 突变
+    - 收紧
+
+  style:
+    - 心理惊悚
+    - 悬疑
+
+  scene:
+    - 走廊
+    - 对话
+
+  emotional_arc:
+    - 稳定到失衡
+    - 怀疑到确认
+
+# 5. 执行参数
+parameters:
+  direction: 摄影机沿光轴后退，同时向长焦端变焦
+  speed: 移动与变焦同步启停，依拍摄距离连续调节变焦速度
+  stability: 头肩占幅和眼睛位置稳定，持续跟焦近眼
+  start_shot: 正面中近景，背景有清楚的纵深参照
+  end_shot: 维持同一中近景，背景明显放大
+  focal_length: 随退距增加连续拉长焦距，以人物占幅为准
+  duration_reference: 3-5秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 人物与背景有可辨距离
+    - 主体有稳定的占幅参照
+    - 可同步控制机位与焦距
+
+  avoid:
+    - 背景缺少尺度参照
+    - 镜头移动会与遮挡冲突
+    - 需要维持客观而平静的观察
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 跟焦
+    - 动作停顿
+    - 声音抽离
+    - 主观声音
+
+  alternatives:
+    - 缓慢推镜
+    - 光学变焦
+    - 反应镜头
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    摄影机沿光轴平稳后退，
+    同时连续增加焦距。
+    保持人物头肩占幅、眼睛位置和清晰度稳定，
+    让背景逐渐放大，
+    前后景的距离感持续收紧。
+
+  en: >
+    Dolly smoothly backward along the optical axis while zooming
+    in continuously. Keep the subject’s head and shoulders at a
+    constant size, with the eyes sharp and stationary in the
+    frame, as the background enlarges and space appears to
+    compress.

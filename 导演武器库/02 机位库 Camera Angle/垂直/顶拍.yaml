@@ -1,0 +1,114 @@
+id: CAM_ANG_004
+name: 顶拍
+english_name: Overhead Shot
+category: 机位
+subcategory: 垂直
+
+# 1. 技巧定义
+definition: >
+  摄影机位于主体正上方，光轴垂直指向地面，以平面视图呈现空间关系。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 地面图形接近正视
+    - 横向路径清晰分离
+    - 垂直高度信息减弱
+  psychological:
+    - 几何排列强化秩序感
+    - 远离眼线产生旁观感
+    - 动作偏差易被发现
+
+# 3. 导演意图
+intentions:
+  - 看清多人位置
+  - 比较行动先后
+  - 突出几何图案
+  - 制造群体反差
+  - 揭示平面边界
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 荒诞
+    - 肃穆
+
+  narrative:
+    - 分配
+    - 仪式
+
+  psychology:
+    - 观望
+    - 专注
+
+  relationship:
+    - 竞争
+    - 群体
+
+  rhythm:
+    - 错拍
+    - 停顿
+
+  style:
+    - 黑色喜剧
+    - 古典
+
+  scene:
+    - 餐桌
+    - 群戏
+    - 操作台
+
+  emotional_arc:
+    - 争抢到停顿
+    - 秩序到破裂
+
+# 5. 执行参数
+parameters:
+  direction: 主体正上方垂直向下，画幅对齐地面主轴
+  speed: 定机，保留平面动作原速
+  stability: 高度和朝向锁定
+  start_shot: 顶拍全景，容纳完整动作区域
+  end_shot: 顶拍全景，人物落点与移动路径清楚
+  focal_length: 全画幅等效24-35毫米，按净空选定后保持不变
+  duration_reference: 3-7秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 上方净空充足
+    - 多个动作发生在同一平面
+    - 图形变化比表情重要
+
+  avoid:
+    - 需要识别正面神情
+    - 上下重叠遮住触点
+    - 高度差决定胜负
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 固定镜头
+    - 对称构图
+    - 平面化构图
+    - 群体调度
+
+  alternatives:
+    - 俯拍
+    - 远景
+    - 侧面机位
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    将摄影机置于主体正上方，
+    镜头垂直向下，
+    画幅边缘与地面上的主要方向线对齐。
+    锁定高度和朝向，
+    让主体在平面上的位置与运动轨迹清楚可辨。
+
+  en: >
+    Place the camera directly above the subject, looking straight
+    down, with the frame edges aligned to the dominant lines on
+    the ground. Lock the height and orientation so positions and
+    paths of movement remain clear in plan view.

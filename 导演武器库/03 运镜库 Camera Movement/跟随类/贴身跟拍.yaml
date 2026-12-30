@@ -1,0 +1,114 @@
+id: CAM_MOV_014
+name: 贴身跟拍
+english_name: Close Tracking Shot
+category: 运镜
+subcategory: 跟随类
+
+# 1. 技巧定义
+definition: >
+  摄影机在人物肩背近处贴近其行动路线，随步伐和转向调整视点。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 人物近肩显著占幅
+    - 前方可见区域收窄
+    - 身体转向带动构图变化
+  psychological:
+    - 近距离强化身体代入
+    - 视野受限增强警觉
+    - 稍晚转向传递仓促感
+
+# 3. 导演意图
+intentions:
+  - 贴近逃离过程
+  - 表现行动压力
+  - 隐藏前方危险
+  - 跟住呼吸节奏
+  - 体现行动受阻
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 慌乱
+    - 不安
+
+  narrative:
+    - 逃离
+    - 潜入
+
+  psychology:
+    - 恐惧
+    - 警觉
+
+  relationship:
+    - 追击
+    - 跟踪
+
+  rhythm:
+    - 急促
+    - 持续
+
+  style:
+    - 纪实
+    - 惊悚
+
+  scene:
+    - 人群
+    - 走廊
+
+  emotional_arc:
+    - 镇静到慌乱
+    - 平静到危险
+
+# 5. 执行参数
+parameters:
+  direction: 从人物近肩后方向前跟进
+  speed: 与步伐同步，转向略晚半拍
+  stability: 保留轻微步态起伏，焦点贴住人物轮廓
+  start_shot: 肩后近景，近肩占据画面下角
+  end_shot: 肩后近景，沿肩线看清前方路径
+  focal_length: 全画幅等效24-35毫米，焦距保持不变
+  duration_reference: 3-6秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 身体动作承担叙事
+    - 人物经过狭窄通路
+    - 观众应晚于人物看见目标
+
+  avoid:
+    - 全局方向需要交代
+    - 近肩挡住关键信息
+    - 目标动作必须完整呈现
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 手持跟拍
+    - 广角
+    - 跟焦
+    - 主观声音
+
+  alternatives:
+    - 背面跟拍
+    - 主观镜头
+    - 侧面跟拍
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    摄影机紧贴人物一侧肩后随步前行，
+    近肩占据画面下角，
+    前方视野沿肩线展开。
+    保留轻微而有节奏的步伐起伏，
+    转向时稍晚半拍跟上，
+    焦点始终守住人物轮廓。
+
+  en: >
+    Track close behind one shoulder, keeping it in the lower
+    corner with a clear view past it. Retain a slight rhythmic
+    rise and fall with each step, follow turns a fraction late and
+    keep the subject’s outline in focus.

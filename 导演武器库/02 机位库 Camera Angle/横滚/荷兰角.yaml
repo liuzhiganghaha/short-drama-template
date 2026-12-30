@@ -1,0 +1,113 @@
+id: CAM_ANG_006
+name: 荷兰角
+english_name: Dutch Angle
+category: 机位
+subcategory: 横滚
+
+# 1. 技巧定义
+definition: >
+  让摄影机绕光轴倾斜后保持固定，使常规水平线和垂直线偏离画框轴向。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 地平线明显倾斜
+    - 垂直参照形成斜线
+    - 构图重心视觉偏移
+  psychological:
+    - 偏离日常平衡引发不安
+    - 空间参照动摇暗示判断失准
+    - 倾角对比强化心理转折
+
+# 3. 导演意图
+intentions:
+  - 呈现局势失衡
+  - 强调主观眩晕
+  - 标出认知突变
+  - 打破构图秩序
+  - 渲染威胁迫近
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 眩晕
+    - 不安
+
+  narrative:
+    - 反转
+    - 突发
+
+  psychology:
+    - 失控
+    - 怀疑
+
+  relationship:
+    - 冲突
+    - 对峙
+
+  rhythm:
+    - 突变
+    - 停顿
+
+  style:
+    - 心理惊悚
+    - 风格化
+
+  scene:
+    - 室内
+    - 观察
+
+  emotional_arc:
+    - 稳定到失衡
+    - 平静到不安
+
+# 5. 执行参数
+parameters:
+  direction: 取景前绕光轴顺时针倾斜约十二度
+  speed: 镜内静止，不再滚转
+  stability: 倾角锁定，面部持续清晰
+  start_shot: 倾斜中近景，环境垂线可见
+  end_shot: 倾斜中近景，保留同一斜度和面部占幅
+  focal_length: 全画幅等效35-50毫米，焦距保持不变
+  duration_reference: 2-5秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 现场有明确垂直参照
+    - 前后画面能形成反差
+    - 人物感知出现变化
+
+  avoid:
+    - 倾斜影响空间判断
+    - 缺少可辨水平线
+    - 持续倾斜抢走表演注意
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 固定镜头
+    - 对角线构图
+    - 主观声音
+    - 近景
+
+  alternatives:
+    - 光轴滚转
+    - 异常透视
+    - 失焦
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    摄影机绕镜头光轴顺时针倾斜约十二度，
+    使画面内原本竖直的线条呈现清晰斜度。
+    全程保持这一倾角，
+    稳定构图，
+    焦点始终停留在人物脸上。
+
+  en: >
+    Roll the camera approximately twelve degrees clockwise around
+    the optical axis, giving vertical lines a distinct slant. Hold
+    this Dutch angle steadily throughout the shot and keep the
+    subject’s face in focus.

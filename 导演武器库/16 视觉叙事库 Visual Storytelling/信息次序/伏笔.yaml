@@ -1,0 +1,113 @@
+id: VIS_003
+name: 伏笔
+english_name: Visual Foreshadowing
+category: 视觉叙事
+subcategory: 信息次序
+
+# 1. 技巧定义
+definition: >
+  在关键事实揭开之前，自然呈现日后可以被重新识别的细节。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 线索在主动作旁短暂可辨
+    - 首次出场的强调程度有限
+    - 回收时同一特征获得更明显的位置
+  psychological:
+    - 观众先记住形状而未必意识到用途
+    - 后续信息会唤起先前印象
+    - 回认让意外结果显得有依据
+
+# 3. 导演意图
+intentions:
+  - 预埋证据
+  - 建立行为习惯
+  - 为反转提供依据
+  - 制造二次观看价值
+  - 连接前因与后果
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 好奇
+    - 不安
+
+  narrative:
+    - 铺垫
+    - 察觉异常
+
+  psychology:
+    - 怀疑
+    - 观察
+
+  relationship:
+    - 隐瞒
+    - 试探
+
+  rhythm:
+    - 平稳
+    - 停顿
+
+  style:
+    - 悬疑
+    - 剧情
+
+  scene:
+    - 案头
+    - 对话
+
+  emotional_arc:
+    - 日常到异常
+    - 怀疑到确认
+
+# 5. 执行参数
+parameters:
+  direction: 由主要动作短暂让出次要位置的细节，再回到主动作
+  speed: 保持原有节奏，线索露出时间足够辨认
+  stability: 不改变原构图和亮度重心，后文复用同一特征
+  start_shot: 中景，主动作居于视觉中心，次要细节局部可辨
+  end_shot: 维持中景，线索自然露出后注意力回到人物
+  focal_length: 沿用原焦距，景深保留线索的辨识度
+  duration_reference: 镜头3-5秒，线索清楚露出约1秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 后文确定会用到线索
+    - 首现能融入正常行动
+    - 回收时特征仍可辨
+
+  avoid:
+    - 初见就能解开谜底
+    - 细节过小无法回认
+    - 后文已删除对应事件
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 中景
+    - 深景深
+    - 局部强调色
+    - 视觉呼应
+
+  alternatives:
+    - 信息隐藏
+    - 延迟揭示
+    - 知情差
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    在中景的次要位置保留关键细节，
+    让主体的正常动作短暂让开遮挡。
+    维持原有焦距与镜头节奏，
+    给细节足够的辨认时间，
+    随后让注意力自然回到主要动作。
+
+  en: >
+    Place a key detail in a secondary area of the medium shot. Let
+    normal movement briefly uncover it. Maintain focal length and
+    pace, allow time to register the detail, then return attention
+    naturally to the main action.

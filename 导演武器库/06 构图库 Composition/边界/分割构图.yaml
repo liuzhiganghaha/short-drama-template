@@ -1,0 +1,116 @@
+id: COMP_008
+name: 分割构图
+english_name: Divided Frame
+category: 构图
+subcategory: 边界
+
+# 1. 技巧定义
+definition: >
+  借真实边界或光影分界把同一画面划成具有不同人物关系的区域。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 人物分居两侧
+    - 边界可保持稳定
+    - 跨越分界会改变同框关系
+  psychological:
+    - 观众能在同处一室时感到距离
+    - 跨界动作可能被理解为主动接近
+    - 边界也可以强化对立
+
+# 3. 导演意图
+intentions:
+  - 表现关系疏离
+  - 分离行为线索
+  - 强调立场差
+  - 呈现关系转变
+  - 对照冷暖空间
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 冷淡
+    - 失落
+    - 疏离
+
+  narrative:
+    - 分手
+    - 试探
+
+  psychology:
+    - 戒备
+    - 疏远
+
+  relationship:
+    - 疏离
+    - 对峙
+    - 隔阂
+    - 群体排斥
+
+  rhythm:
+    - 停顿
+    - 持续
+
+  style:
+    - 都市
+    - 剧情
+
+  scene:
+    - 双人
+    - 室内
+
+  emotional_arc:
+    - 亲近到疏离
+    - 冷淡到亲近
+
+# 5. 执行参数
+parameters:
+  direction: 朝向两人之间的实体或明暗分界
+  speed: 两人在各自一侧自然移动
+  stability: 机位固定，分界避开面部
+  start_shot: 双人中景，两人分居两侧
+  end_shot: 双人中景，两张脸与分界仍有余量
+  focal_length: 40mm定焦，兼顾两侧清晰度
+  duration_reference: 4-7秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 场内存在明确分界
+    - 两人仍需同时可见
+    - 人物跨界有叙事动机
+
+  avoid:
+    - 分界切断脸部
+    - 左右关系不明确
+    - 分隔提前暗示错误立场
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 拉开距离
+    - 双人同框
+    - 冷暖对比
+    - 临界跨步
+
+  alternatives:
+    - 独立单人镜头
+    - 框中框
+    - 负空间
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    借用场景中现有的竖向边界或明暗交界，
+    把两个人物安排在同一画幅的不同区域。
+    保持边界稳定，
+    让双方在各自一侧移动，
+    面部轮廓始终与分界线错开。
+
+  en: >
+    Use an existing vertical edge or a boundary between light and
+    shade to divide two figures within one frame. Keep the
+    boundary still as each moves on their own side, maintaining
+    clear separation between both faces and the dividing line.

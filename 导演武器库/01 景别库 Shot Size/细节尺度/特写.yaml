@@ -1,0 +1,114 @@
+id: SHOT_SIZE_007
+name: 特写
+english_name: Close-Up
+category: 景别
+subcategory: 细节尺度
+
+# 1. 技巧定义
+definition: >
+  用人物面部或单一物件占据主要画幅，使局部信息获得独立的观看时间。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 主体细节显著放大
+    - 环境线索减少
+    - 微小位移变得醒目
+  psychological:
+    - 显著占幅提示重要性
+    - 近距离强化情绪感受
+    - 单独呈现促使观众寻找意义
+
+# 3. 导演意图
+intentions:
+  - 确认关键证据
+  - 揭示情绪破绽
+  - 突出决定瞬间
+  - 强调物件归属
+  - 建立视觉伏笔
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 震惊
+    - 期待
+
+  narrative:
+    - 真相揭露
+    - 做出决定
+
+  psychology:
+    - 确认
+    - 动摇
+
+  relationship:
+    - 信任破裂
+    - 隐瞒
+
+  rhythm:
+    - 凝住
+    - 停留
+
+  style:
+    - 悬疑
+    - 心理剧
+
+  scene:
+    - 观察
+    - 交接
+
+  emotional_arc:
+    - 未知到确认
+    - 平静到不安
+
+# 5. 执行参数
+parameters:
+  direction: 沿人物眼线正面取景
+  speed: 定机，保留表情变化的自然速度
+  stability: 锁定画框，焦点守住眼睛
+  start_shot: 面部特写，取景紧靠额头与下巴
+  end_shot: 面部特写，双眼与嘴唇完整可辨
+  focal_length: 全画幅等效85-105毫米，焦距保持不变
+  duration_reference: 2-4秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 线索已经具备上下文
+    - 人物极细反应改变理解
+    - 需要给足辨认时间
+
+  avoid:
+    - 物件归属尚不明确
+    - 强调会提前泄底
+    - 连续特写已消耗重音
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 反应镜头
+    - 侧光
+    - 动作停顿
+    - 声音抽离
+
+  alternatives:
+    - 近景
+    - 极特写
+    - 插入镜头
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    采用面部特写，
+    人物的脸占据画面主体，
+    取景紧贴额头和下巴，
+    双眼与嘴唇完整入画。
+    焦点稳定落在眼睛上，
+    保留细微的表情变化与自然皮肤纹理。
+
+  en: >
+    Use a facial close-up with the face filling most of the frame.
+    Crop close to the forehead and chin while keeping both eyes
+    and the lips visible. Hold focus on the eyes and preserve
+    subtle expressions and natural skin texture.

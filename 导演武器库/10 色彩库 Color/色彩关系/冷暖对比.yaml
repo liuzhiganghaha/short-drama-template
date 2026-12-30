@@ -1,0 +1,116 @@
+id: COLOR_001
+name: 冷暖对比
+english_name: Warm-Cool Contrast
+category: 色彩
+subcategory: 色彩关系
+
+# 1. 技巧定义
+definition: >
+  让画面中相对偏冷与偏暖的颜色并置，用色温和色相差异区分不同区域或主体。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 相邻区域具有可辨色温差
+    - 交界处出现混合光色
+    - 受光面随主体越界渐变
+  psychological:
+    - 从色差察觉空间边界
+    - 体会人物处境的变化
+    - 感知同处一地的心理距离
+
+# 3. 导演意图
+intentions:
+  - 划分人物关系
+  - 分离前后景
+  - 表现进入新空间
+  - 标记情绪转折
+  - 连接不同光源区域
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 温暖
+    - 疏离
+
+  narrative:
+    - 归来
+    - 告别
+
+  psychology:
+    - 安心
+    - 戒备
+
+  relationship:
+    - 重逢
+    - 分离
+    - 隔阂
+    - 疏离
+
+  rhythm:
+    - 渐进
+    - 流动
+
+  style:
+    - 剧情
+    - 爱情
+
+  scene:
+    - 室内
+    - 窗边
+
+  emotional_arc:
+    - 冷淡到亲近
+    - 亲近到疏离
+
+# 5. 执行参数
+parameters:
+  direction: 随主体从冷光区横移至暖光区
+  speed: 与人物步速同步，经过交界处时平缓过渡
+  stability: 锁定白平衡，固定两区光源与环境色温
+  start_shot: 中景，人物在冷区，暖区位于前进方向
+  end_shot: 中景，人物进入暖区，身后仍有冷色参照
+  focal_length: 按两片光区的间距选取视角，横移时保持焦距不变
+  duration_reference: 4-7秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 现场光源具有冷暖差异
+    - 人物走位经过两片光区
+    - 需要保留两方同时在场
+
+  avoid:
+    - 自动白平衡抵消色温差
+    - 反打时无故调换冷暖区域
+    - 过强染色破坏皮肤层次
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 人物走位
+    - 侧光
+    - 纵深分层
+    - 分割构图
+
+  alternatives:
+    - 互补色
+    - 色彩渐变叙事
+    - 硬光
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    依据现场光源把环境划分为相邻的冷暖光区，
+    保留交界处柔和的混合色。
+    人物从偏冷区域走入暖光时，
+    让肤色和衣料反光逐渐转暖，
+    背景色温与白平衡保持稳定。
+
+  en: >
+    Build adjacent cool and warm pools of light from the
+    established sources, allowing a soft blend at the boundary. As
+    the subject crosses into warmth, let skin and fabric
+    reflections warm gradually while the background and white
+    balance stay consistent.

@@ -1,0 +1,113 @@
+id: COMP_015
+name: 开放式构图
+english_name: Open Composition
+category: 构图
+subcategory: 画框边界
+
+# 1. 技巧定义
+definition: >
+  让画内姿态、视线或环境线条越过画框边界，在画外延续空间关系。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 姿态向画边延伸
+    - 目标保留在画外
+    - 局部动作可越过画幅边界
+  psychological:
+    - 观众会补全未见的空间
+    - 看不到回应时等待被拉长
+    - 局部反应可能引发多种解释
+
+# 3. 导演意图
+intentions:
+  - 延伸画外空间
+  - 隐去对手身份
+  - 保留方向线索
+  - 制造未尽感
+  - 让声音引出猜测
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 好奇
+    - 不安
+
+  narrative:
+    - 等待
+    - 信息隐藏
+
+  psychology:
+    - 猜测
+    - 怀疑
+
+  relationship:
+    - 陌生
+    - 分离
+
+  rhythm:
+    - 停顿
+    - 持续
+
+  style:
+    - 悬疑
+    - 文艺
+
+  scene:
+    - 观察
+    - 门口
+
+  emotional_arc:
+    - 未知到怀疑
+    - 期待到落空
+
+# 5. 执行参数
+parameters:
+  direction: 朝人物侧面取景，动作指向画外
+  speed: 动作自然越过边缘，摄影机不追
+  stability: 锁定画框，画外目标不入镜
+  start_shot: 中景，人物靠近一侧画边
+  end_shot: 中景，保留动作越界后的面部反应
+  focal_length: 50mm定焦，焦点留在画内人物
+  duration_reference: 3-6秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 画外目标已有位置依据
+    - 要保住观察者反应
+    - 完整揭示应留到后面
+
+  avoid:
+    - 没有画外指向
+    - 关键受力关系被裁掉
+    - 画边切断表意部位
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 画外声
+    - 视线调度
+    - 负空间
+    - 独立单人镜头
+
+  alternatives:
+    - 框中框
+    - 客观镜头
+    - 正反打
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    将人物安排在画面一侧，
+    让目光和动作朝同一侧的画外空间延伸。
+    保持原有画框，
+    允许部分动作越过边缘，
+    在不揭示画外目标的情况下保留人物的后续反应。
+
+  en: >
+    Place the figure to one side with gaze and gestures directed
+    toward the same offscreen point. Hold the frame as part of the
+    gesture crosses the edge, staying on the reaction without
+    revealing the offscreen subject.

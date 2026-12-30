@@ -1,0 +1,115 @@
+id: BLOCK_003
+name: 前后景调度
+english_name: Layered Staging
+category: 场面调度
+subcategory: 空间层次
+
+# 1. 技巧定义
+definition: >
+  让处于不同距离的人物在同一镜头内按先后或并行关系展开行动。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 不同距离的动作同时入画
+    - 层间动作起止可错开
+    - 遮挡会改变各方能见范围
+  psychological:
+    - 观众可以自行发现后层信息
+    - 看见人物未察觉的行动会产生悬念
+    - 同时观察便于比较相互影响
+
+# 3. 导演意图
+intentions:
+  - 制造知情差
+  - 保持时间同步
+  - 交接视觉重心
+  - 并置反应
+  - 控制信息出现时机
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 担心
+    - 好奇
+
+  narrative:
+    - 知情差
+    - 信息揭示
+
+  psychology:
+    - 警觉
+    - 观察
+
+  relationship:
+    - 隐瞒
+    - 监视
+
+  rhythm:
+    - 错拍
+    - 交替
+
+  style:
+    - 悬疑
+    - 写实
+
+  scene:
+    - 室内
+    - 群戏
+
+  emotional_arc:
+    - 安静到紧张
+    - 遮蔽到显露
+
+# 5. 执行参数
+parameters:
+  direction: 从前景一侧的空隙看向后层人物
+  speed: 前景动作结束，后景随即接手
+  stability: 定机保留两层，人物轮廓横向错开
+  start_shot: 全景，前景行动，后层可辨
+  end_shot: 全景，前景静止，后景开始行动
+  focal_length: 28mm定焦，深景深覆盖两层
+  duration_reference: 5-9秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 两层行动有关系
+    - 近远位置能同时辨认
+    - 需要保留真实时间
+
+  avoid:
+    - 前景持续遮死后方
+    - 两个关键信息同时抢眼
+    - 后景人物越过知情范围反应
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 深景深
+    - 纵深分层
+    - 移焦
+    - 客观镜头
+
+  alternatives:
+    - 交叉剪辑
+    - 分割构图
+    - 切离与返回
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    用深景深同时保留前后两层人物，
+    沿画面横向错开各自的动作区域。
+    先让前景人物完成动作并停下，
+    再让后景人物开始行动，
+    摄影机保持原位，
+    让注意力自然移向远处。
+
+  en: >
+    Use deep focus to keep both planes legible, staggering the
+    figures laterally so their gestures remain separate. Let the
+    foreground action come to rest before the background figure
+    moves. Hold the camera still as attention shifts deeper into
+    the frame.

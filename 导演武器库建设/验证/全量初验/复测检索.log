@@ -1,0 +1,30 @@
+test_上位与只扩一次 (__main__.Queries.test_上位与只扩一次) ... ok
+test_不从推断确证 (__main__.Queries.test_不从推断确证) ... ok
+test_互斥信息 (__main__.Queries.test_互斥信息) ... ok
+test_人物观众分开 (__main__.Queries.test_人物观众分开) ... ok
+test_仅已核实不漏待核 (__main__.Queries.test_仅已核实不漏待核) ... ok
+test_兼容未标版本的原示例 (__main__.Queries.test_兼容未标版本的原示例) ... ok
+test_十二维逐项 (__main__.Queries.test_十二维逐项) ... ok
+test_原子预设与冲突 (__main__.Queries.test_原子预设与冲突) ... ok
+test_双图异议和静帧音轨 (__main__.Queries.test_双图异议和静帧音轨) ... ok
+test_只读本镜与原文 (__main__.Queries.test_只读本镜与原文) ... ok
+test_可选底声不升级为必须 (__main__.Queries.test_可选底声不升级为必须) ... ok
+test_同一门后只改权限 (__main__.Queries.test_同一门后只改权限) ... ok
+test_同情绪不同场景 (__main__.Queries.test_同情绪不同场景) ... ok
+test_场底锁定 (__main__.Queries.test_场底锁定) ... ok
+test_增量须等价于独立计算 (__main__.Queries.test_增量须等价于独立计算) ... ok
+test_实图证据字段与尺度 (__main__.Queries.test_实图证据字段与尺度) ... ok
+test_拒收坏输入 (__main__.Queries.test_拒收坏输入) ... ok
+test_拒绝篡改引用和步骤 (__main__.Queries.test_拒绝篡改引用和步骤) ... ok
+test_旧词同义和跨维 (__main__.Queries.test_旧词同义和跨维) ... ok
+test_更正保留旧记录 (__main__.Queries.test_更正保留旧记录) ... ok
+test_未知禁项保留 (__main__.Queries.test_未知禁项保留) ... ok
+test_未知维度拒收而未知词原样留存 (__main__.Queries.test_未知维度拒收而未知词原样留存) ... ok
+test_案例与引用 (__main__.Queries.test_案例与引用) ... ok
+test_结构互操作 (__main__.Queries.test_结构互操作) ... ok
+test_身份与危险分开 (__main__.Queries.test_身份与危险分开) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 1.750s
+
+OK

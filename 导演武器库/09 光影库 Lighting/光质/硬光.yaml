@@ -1,0 +1,114 @@
+id: LIGHT_006
+name: 硬光
+english_name: Hard Light
+category: 光影
+subcategory: 光质
+
+# 1. 技巧定义
+definition: >
+  用相对主体视角较小的光源照射，使投影边缘清晰并保留明确的光线方向。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 明暗过渡区域较窄
+    - 投影方向容易辨认
+    - 表面起伏形成细小阴影
+  psychological:
+    - 清楚的边界使位置变化更醒目
+    - 锐利反差能带来紧张感
+    - 投影先出现会引发对画外的预测
+
+# 3. 导演意图
+intentions:
+  - 突出几何秩序
+  - 刻画粗糙质地
+  - 用影子预告登场
+  - 让走位改变脸部明暗
+  - 强调环境严酷感
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 紧张
+    - 威胁
+
+  narrative:
+    - 逼近
+    - 登场
+
+  psychology:
+    - 警觉
+    - 戒备
+
+  relationship:
+    - 对抗
+    - 压制
+
+  rhythm:
+    - 突变
+    - 明快
+
+  style:
+    - 动作
+    - 黑色电影
+
+  scene:
+    - 街道
+    - 门口
+
+  emotional_arc:
+    - 安静到紧张
+    - 遮蔽到显露
+
+# 5. 执行参数
+parameters:
+  direction: 侧前方小面积光源直接投向主体
+  speed: 人物按自然步速经过光区
+  stability: 光位与曝光固定，投影边缘清楚且移动连贯
+  start_shot: 中景，保留人物与投影落点
+  end_shot: 中景，主体位置改变，影子随之移动
+  focal_length: 50mm定焦，保留投影边缘细节
+  duration_reference: 3-6秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 投影面可辨
+    - 光源方向有现场依据
+    - 动作需要跨过明确亮暗边界
+
+  avoid:
+    - 亮面溢出缺少细节
+    - 杂影干扰表情
+    - 光线变化违背投影方向
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 侧光
+    - 顶光
+    - 分割构图
+    - 人物走位
+
+  alternatives:
+    - 柔光
+    - 低调照明
+    - 逆光
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    用方向明确的小面积光源从侧前方直接照射主体，
+    形成边缘利落的投影和清晰的明暗分界。
+    人物移动时，
+    投影随真实位置连续变化，
+    亮部保留纹理，
+    暗部轮廓稳定。
+
+  en: >
+    Direct a small, hard source from the front and side to produce
+    crisp cast shadows and a distinct boundary between light and
+    shade. Let shadows track the subject's movement continuously,
+    retaining highlight texture and clear contours in the shadows.

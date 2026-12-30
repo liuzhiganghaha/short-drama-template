@@ -2,6 +2,3 @@ interface:
   display_name: "MiniMax H3 Prompt Writing"
   short_description: "编写 H3 提示词，识别导演口述中的续拍和站位要求并套用固定模板"
   default_prompt: "请用 $h3-prompt-writing 转写 MiniMax H3 提示词。遇到分组导演口述时，识别首帧、站位参考与另拍全景的需求，自动渲染并检查对应模板。"
-
-policy:
-  allow_implicit_invocation: false

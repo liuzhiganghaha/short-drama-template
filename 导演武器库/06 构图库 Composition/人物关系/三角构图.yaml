@@ -1,0 +1,113 @@
+id: COMP_011
+name: 三角构图
+english_name: Triangular Composition
+category: 构图
+subcategory: 人物关系
+
+# 1. 技巧定义
+definition: >
+  把三个主要视觉落点布置成不共线的三角形，借顶点、两翼和远近组织关系。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 三个主体轮廓彼此分离
+    - 视线可沿三边循环
+    - 顶点偏移改变左右平衡
+  psychological:
+    - 观众先比较两翼的立场
+    - 顶点处的人可能成为裁决者
+    - 一方离开时原有平衡的破裂格外明显
+
+# 3. 导演意图
+intentions:
+  - 交代三方关系
+  - 突出第三人的决定
+  - 表现夹在中间的处境
+  - 暗示临时结盟
+  - 保留同时反应
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 紧张
+    - 期待
+
+  narrative:
+    - 试探
+    - 谈判
+
+  psychology:
+    - 观望
+    - 戒备
+
+  relationship:
+    - 竞争
+    - 合作
+
+  rhythm:
+    - 停顿
+    - 递进
+
+  style:
+    - 戏剧
+    - 写实
+
+  scene:
+    - 群戏
+    - 会面
+
+  emotional_arc:
+    - 平等到失衡
+    - 试探到摊牌
+
+# 5. 执行参数
+parameters:
+  direction: 正对两翼之间的后方人物
+  speed: 三人依次自然转身
+  stability: 固定中轴，三个面部轮廓互不重叠
+  start_shot: 三人中景，前排左右分列
+  end_shot: 三人中景，后方面部略高于两翼
+  focal_length: 35mm定焦，景深覆盖前后两排
+  duration_reference: 4-7秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 三方互相观察
+    - 两人等待第三人回应
+    - 走位改变关系主次
+
+  avoid:
+    - 三个面部重叠
+    - 顶点无意抢走主角位置
+    - 画幅过窄切掉一翼
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 群体调度
+    - 深景深
+    - 视线交汇
+    - 改变高度
+
+  alternatives:
+    - 双人同框
+    - 纵深分层
+    - 正反打
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    用稳定的三人中景将两位人物分置近处左右两侧，
+    第三人稍靠后，
+    面部位于两人之间偏上方。
+    人物转身时保留三张脸之间的空隙，
+    维持清晰的三角关系。
+
+  en: >
+    Hold a steady medium three-shot with two figures on either
+    side in the foreground and a third farther back, their face
+    slightly higher between the other two. Keep all three faces
+    distinct as they turn, preserving the triangle.

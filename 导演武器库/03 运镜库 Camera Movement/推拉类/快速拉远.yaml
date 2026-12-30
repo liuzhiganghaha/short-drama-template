@@ -1,0 +1,115 @@
+id: CAM_MOV_024
+name: 快速拉远
+english_name: Fast Dolly Out
+category: 运镜
+subcategory: 推拉类
+
+# 1. 技巧定义
+definition: >
+  摄影机从紧凑的近距离构图迅速后退，一次展开主体周围原先不可见的空间关系。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 人物在画面中迅速缩小
+    - 原在画外的两侧空间同时展开
+    - 近处遮挡物与远景产生明显视差
+  psychological:
+    - 新增信息可能推翻最初判断
+    - 骤然拉开的距离会放大人物的无助
+    - 突然看清全局能形成喜剧反差
+
+# 3. 导演意图
+intentions:
+  - 揭露被隐藏的处境
+  - 展示威胁的规模
+  - 打破局部造成的误判
+  - 从个人反应转向群体反应
+  - 在笑点处揭开空间反差
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 震惊
+    - 惊讶
+
+  narrative:
+    - 展现环境
+    - 反转
+
+  psychology:
+    - 惊觉
+    - 错愕
+
+  relationship:
+    - 包围
+    - 孤立
+
+  rhythm:
+    - 快速
+    - 突变
+
+  style:
+    - 喜剧
+    - 动作
+
+  scene:
+    - 群戏
+    - 外景
+
+  emotional_arc:
+    - 局部到全貌
+    - 平静到不安
+
+# 5. 执行参数
+parameters:
+  direction: 沿光轴向后快速撤离人物
+  speed: 人物反应落定便加速后退，新信息完整入画时减速
+  stability: 保持机位高度平稳，跟焦人物并兼顾环境清晰度
+  start_shot: 人物近景，关键环境信息留在画框之外
+  end_shot: 全景，人物与周围目标的位置关系清楚
+  focal_length: 固定全画幅等效28-35毫米焦距
+  duration_reference: 后退1-2秒，落幅停留约1秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 新露出的空间足以改变对前镜的理解
+    - 表情在拉远前已可辨认
+    - 退机距离足够完成从近景到全景的变化
+
+  avoid:
+    - 需要慢慢体会失落
+    - 两侧在后退时会露出无关区域
+    - 运动模糊会遮掉唯一一次关键动作
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 视觉误导
+    - 全景
+    - 群体调度
+    - 深景深
+
+  alternatives:
+    - 缓慢拉远
+    - 硬切
+    - 摇臂升降
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    从人物近景开始，
+    摄影机沿原拍摄轴线快速后退，
+    让两侧环境从画边迅速展开。
+    保持焦距和机位高度不变，
+    跟焦人物，
+    在人物全身与周围空间关系首次完整可见时停稳。
+
+  en: >
+    Begin in a close-up and dolly rapidly backward along the
+    lens axis, revealing the surroundings on both sides. Keep
+    focal length and camera height fixed, track focus on the
+    subject, and settle as soon as the full figure and its
+    spatial relationship to the surroundings are clear.

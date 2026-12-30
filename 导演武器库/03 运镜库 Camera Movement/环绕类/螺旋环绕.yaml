@@ -1,0 +1,114 @@
+id: CAM_MOV_019
+name: 螺旋环绕
+english_name: Spiral Orbit
+category: 运镜
+subcategory: 环绕类
+
+# 1. 技巧定义
+definition: >
+  摄影机围绕同一中心连续转动，同时沿垂直方向升降，形成螺旋形路径。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 方位和高度同时变化
+    - 环形布局逐渐显露
+    - 前景遮挡随高度重新排列
+  psychological:
+    - 视角变化强化失衡感
+    - 全貌显露改变局势判断
+    - 连续升高产生抽离感
+
+# 3. 导演意图
+intentions:
+  - 展现包围关系
+  - 揭示行动缺口
+  - 强调空间旋转
+  - 从个人过渡到群体
+  - 制造感知变化
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 眩晕
+    - 震撼
+
+  narrative:
+    - 包围
+    - 反转
+
+  psychology:
+    - 焦虑
+    - 惊觉
+
+  relationship:
+    - 围困
+    - 群体
+
+  rhythm:
+    - 加剧
+    - 流动
+
+  style:
+    - 奇幻
+    - 动作
+
+  scene:
+    - 广场
+    - 群戏
+
+  emotional_arc:
+    - 受困到希望
+    - 局部到全貌
+
+# 5. 执行参数
+parameters:
+  direction: 围绕主体边转边升高，镜头随高度下俯
+  speed: 匀速环绕，连续平缓升高
+  stability: 保持水平半径不变，稳定跟住主体中心
+  start_shot: 平视全景，主体居中
+  end_shot: 高角度俯视远景，周围空间展开
+  focal_length: 全画幅等效24-35毫米，焦距保持不变
+  duration_reference: 6-12秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 同时需要换侧和升降
+    - 主体中心可持续辨认
+    - 环路及垂直路径均可用
+
+  avoid:
+    - 必须稳定辨认口型
+    - 缺少方位参照
+    - 升高后关键行为变得过小
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 纵深调度
+    - 群体调度
+    - 深景深
+    - 俯拍
+
+  alternatives:
+    - 环绕
+    - 摇臂升降
+    - 航拍升降
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    摄影机以主体为中心，
+    保持水平半径稳定，
+    沿螺旋轨迹匀速环绕并逐渐升高。
+    镜头连续向下俯摇以守住主体，
+    焦距不变，
+    画面由平视自然过渡至高角度俯视。
+
+  en: >
+    Circle the subject at a constant horizontal radius while
+    rising smoothly along a helical path. Tilt down continuously
+    to hold the subject in frame, keeping focal length fixed as
+    the view shifts from eye level to a high angle.

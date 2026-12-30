@@ -1,0 +1,113 @@
+id: LIGHT_005
+name: 低调照明
+english_name: Low-Key Lighting
+category: 光影
+subcategory: 明暗组织
+
+# 1. 技巧定义
+definition: >
+  以选择性的受光区域和受控的补光组织暗部占主导的画面，使关键亮部保持可辨。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 暗调覆盖大部分画面
+    - 局部亮区形成明显视觉引导
+    - 未受主光的空间仍可保留层次
+  psychological:
+    - 有限信息促使观众搜索暗处
+    - 亮区集中注意力
+    - 人物进入阴影可延长不确定感
+
+# 3. 导演意图
+intentions:
+  - 制造心理压力
+  - 保留未知空间
+  - 控制线索出现
+  - 隔离人物
+  - 让微小光变承担转折
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 压抑
+    - 恐惧
+
+  narrative:
+    - 受困
+    - 察觉异常
+
+  psychology:
+    - 焦虑
+    - 怀疑
+
+  relationship:
+    - 压制
+    - 对峙
+
+  rhythm:
+    - 蓄力
+    - 递进
+
+  style:
+    - 惊悚
+    - 黑色电影
+
+  scene:
+    - 暗室
+    - 走廊
+
+  emotional_arc:
+    - 平静到不安
+    - 安全到受困
+
+# 5. 执行参数
+parameters:
+  direction: 局部主光斜照脸部与动作范围，压低环境补光
+  speed: 人物缓慢经过明暗交界
+  stability: 固定曝光与黑位，暗部占主导，必要细节可辨
+  start_shot: 中景，亮区集中在身体一侧
+  end_shot: 中景，人物进入暗区后保留轮廓
+  focal_length: 50mm定焦，兼顾面部与动作
+  duration_reference: 4-8秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 主要动作可落在亮区
+    - 暗处另有叙事意义
+    - 光源方向和补光量可控
+
+  avoid:
+    - 全画面欠曝导致材质丢失
+    - 多人动作需要同等可读
+    - 黑位在镜头间无意跳变
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 侧光
+    - 框中框
+    - 缓慢推镜
+    - 声音抽离
+
+  alternatives:
+    - 剪影
+    - 分割光
+    - 低饱和
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    让有方向的局部主光落在人物面部和关键动作区域，
+    压低环境补光，
+    让深暗区域占据大部分画面。
+    保持黑位和曝光稳定，
+    主体经过明暗交界时保留暗部轮廓与必要细节。
+
+  en: >
+    Aim a localized key at the face and the main action. Minimize
+    ambient fill so deep shadows dominate the frame. Hold exposure
+    and black levels steady, preserving contours and essential
+    detail as the subject crosses the light boundary.

@@ -1,0 +1,113 @@
+id: CAM_MOV_017
+name: 航拍升降
+english_name: Aerial Rise and Descent
+category: 运镜
+subcategory: 升降类
+
+# 1. 技巧定义
+definition: >
+  从空中连续调整摄影机的离地高度，让地面主体与更大范围的地理关系进入同一运动。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 地标覆盖范围改变
+    - 地面人物占幅变化
+    - 路径与区域边界逐渐清楚
+  psychological:
+    - 尺度扩张强化辽阔感
+    - 高处抽离个体情绪
+    - 可见全貌带来方位确认
+
+# 3. 导演意图
+intentions:
+  - 建立地理关系
+  - 交代多路汇合
+  - 展现旅程起点
+  - 揭示群体规模
+  - 收束远行段落
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 震撼
+    - 期待
+
+  narrative:
+    - 出发
+    - 展现环境
+
+  psychology:
+    - 探究
+    - 释然
+
+  relationship:
+    - 远离
+    - 群体
+
+  rhythm:
+    - 舒展
+    - 缓慢
+
+  style:
+    - 冒险
+    - 史诗
+
+  scene:
+    - 外景
+    - 旷野
+
+  emotional_arc:
+    - 局部到全貌
+    - 个体到群体
+
+# 5. 执行参数
+parameters:
+  direction: 从主体正上方垂直升高，镜头垂直向下，锁定航向
+  speed: 匀速爬升，临近目标高度柔和减速
+  stability: 保持航向，落幅稳定悬停
+  start_shot: 低空俯视远景，主体与地面参照清楚
+  end_shot: 俯视大远景，主体缩小，空间格局展开
+  focal_length: 全画幅等效20-28毫米，焦距保持不变
+  duration_reference: 6-12秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 地面有明确参照
+    - 场景需要大范围覆盖
+    - 升降路径与空中视野成立
+
+  avoid:
+    - 上方封闭
+    - 面部反应是重点
+    - 升高会提前暴露地点秘密
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 大远景
+    - 引导线
+    - 顶拍
+    - 视觉呼应
+
+  alternatives:
+    - 摇臂升降
+    - 俯拍
+    - 远景
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    从主体正上方垂直俯拍，摄影机平稳垂直爬升，
+    锁定航向、俯角和焦距。
+    主体在画幅中逐渐缩小，
+    周围空间依次展开，
+    升至大远景时柔和减速并稳定悬停。
+
+  en: >
+    Looking straight down, rise smoothly from directly above the
+    subject, locking heading, tilt and focal length. Let the
+    subject diminish as the surroundings unfold, then ease into a
+    stable hover in an extreme long shot.

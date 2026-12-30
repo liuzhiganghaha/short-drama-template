@@ -1,0 +1,116 @@
+id: VIS_005
+name: 信息隐藏
+english_name: Concealment
+category: 视觉叙事
+subcategory: 信息次序
+
+# 1. 技巧定义
+definition: >
+  选择性保留事件的可见部分，暂时遮住决定身份、原因或结果的关键信息。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 动作和关键身份可以分开呈现
+    - 前景遮挡限制可见范围
+    - 画面边缘和反射面仍可能暴露目标
+  psychological:
+    - 观众会主动补足未见部分
+    - 已知事实限定猜测范围
+    - 缺口保持对答案的期待
+
+# 3. 导演意图
+intentions:
+  - 延迟身份揭晓
+  - 保护剧情反转
+  - 限制角色所知
+  - 留下推断线索
+  - 制造悬念
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 疑惑
+    - 紧张
+    - 悬念
+
+  narrative:
+    - 信息隐藏
+    - 铺垫
+    - 延迟揭示
+
+  psychology:
+    - 猜测
+    - 怀疑
+
+  relationship:
+    - 隐瞒
+    - 监视
+
+  rhythm:
+    - 持续
+    - 停顿
+
+  style:
+    - 悬疑
+    - 惊悚
+
+  scene:
+    - 门口
+    - 交接
+
+  emotional_arc:
+    - 未知到怀疑
+    - 平静到不安
+
+# 5. 执行参数
+parameters:
+  direction: 从斜侧利用现有前景挡住身份特征
+  speed: 随人物动作微调遮挡位置，保持动作过程完整
+  stability: 持续检查画边、反光与声音，防止身份提前泄露
+  start_shot: 中景可见动作起点，身份特征藏在前景之后
+  end_shot: 保留动作结果，切出时关键特征仍被挡住
+  focal_length: 固定焦距，按遮挡边界与动作范围选取画幅
+  duration_reference: 3-6秒，切在遮挡失效之前
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 动作可见但身份应保密
+    - 现场遮挡有真实依据
+    - 后续计划补足答案
+
+  avoid:
+    - 观众需要马上厘清责任
+    - 反光或声音提前泄密
+    - 隐藏破坏基本空间理解
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 前景遮挡
+    - 窥视视角
+    - 浅景深
+    - 画外声
+
+  alternatives:
+    - 画外隐藏
+    - 延迟揭示
+    - 视觉误导
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    从斜侧方用现有前景挡住关键身份特征，
+    保留人物动作的起点和结果。
+    运动中保持遮挡边界覆盖目标，
+    检查画边、反光与声音，
+    直到切出都保留身份悬念。
+
+  en: >
+    Frame obliquely through an existing foreground element that
+    conceals identifying features while leaving the action and its
+    outcome readable. Maintain the overlap through movement and
+    keep edges, reflections and sound from revealing the identity
+    before the cut.

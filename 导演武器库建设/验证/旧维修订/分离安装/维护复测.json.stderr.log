@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/liuzhigang/Desktop/短剧/short-drama-template/导演武器库建设/验证/维护复测.py", line 59, in <module>
+    take=run()
+         ^^^^^
+  File "/Users/liuzhigang/Desktop/短剧/short-drama-template/导演武器库建设/验证/维护复测.py", line 23, in run
+    assert r.returncode==code,r.stderr[:250]
+AssertionError: {"失败": "导演意图索引/检索.py ['--校验'] 核验失败\n检索或校验未通过，使用决策检索.md 链接失效 ../../导演武器库建设/实用样例/柜台回答.json"}
+

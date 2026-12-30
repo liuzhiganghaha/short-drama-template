@@ -1,0 +1,421 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "导演检索结果",
+  "type": "object",
+  "properties": {
+    "版本": {
+      "const": "1.0"
+    },
+    "分层": {
+      "type": "object",
+      "properties": {
+        "L1": {
+          "$ref": "#/$defs/状态分组"
+        },
+        "L2": {
+          "$ref": "#/$defs/状态分组"
+        },
+        "L3": {
+          "$ref": "#/$defs/状态分组"
+        }
+      },
+      "additionalProperties": false
+    },
+    "冲突": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "待导演核对": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "策略": {
+      "type": "object"
+    },
+    "条件": {
+      "type": "object"
+    },
+    "依据": {
+      "type": "object"
+    },
+    "信息事项": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "事实": {
+            "type": "string",
+            "minLength": 1
+          },
+          "主项": {
+            "type": "boolean"
+          },
+          "策略": {
+            "type": "string",
+            "minLength": 1
+          },
+          "依据": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "事实"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "主体取词": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "偏好处理": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "禁用效果": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "逐镜限制": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "受影响镜次": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "变化": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "复用条件核对": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "词义": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "未映射": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "核实范围": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "版本",
+    "分层",
+    "冲突",
+    "待导演核对",
+    "策略",
+    "条件",
+    "依据",
+    "信息事项",
+    "主体取词",
+    "偏好处理",
+    "词义",
+    "未映射",
+    "核实范围"
+  ],
+  "additionalProperties": true,
+  "$defs": {
+    "候选": {
+      "type": "object",
+      "properties": {
+        "编号": {
+          "type": "string",
+          "minLength": 1
+        },
+        "名称": {
+          "type": "string",
+          "minLength": 1
+        },
+        "用法": {
+          "type": "string",
+          "minLength": 1
+        },
+        "做法": {
+          "type": "string",
+          "minLength": 1
+        },
+        "得分": {
+          "type": "integer"
+        },
+        "状态": {
+          "enum": [
+            "可用",
+            "待核",
+            "排除",
+            "替代可用"
+          ]
+        },
+        "冲突": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "待核": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "依赖": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "来源": {
+          "type": "string",
+          "minLength": 1
+        },
+        "命中": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "词": {
+                "type": "string",
+                "minLength": 1
+              },
+              "维度": {
+                "type": "string",
+                "minLength": 1
+              },
+              "方式": {
+                "type": "string",
+                "minLength": 1
+              },
+              "分值": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "词",
+              "维度",
+              "方式",
+              "分值"
+            ]
+          }
+        },
+        "逐镜": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "镜次": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "选用": {
+                "type": "string",
+                "minLength": 1
+              },
+              "路径": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "键": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "手段": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "实际单项": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "依赖": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "待核": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "冲突": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  },
+                  "required": [
+                    "键",
+                    "手段",
+                    "实际单项",
+                    "依赖",
+                    "待核",
+                    "冲突"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "镜次",
+              "选用",
+              "路径"
+            ]
+          }
+        },
+        "主目的命中": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "编号",
+        "名称",
+        "用法",
+        "做法",
+        "状态",
+        "冲突",
+        "待核",
+        "依赖",
+        "来源",
+        "命中",
+        "得分"
+      ],
+      "additionalProperties": true
+    },
+    "状态分组": {
+      "type": "object",
+      "properties": {
+        "可用": {
+          "type": "array",
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/候选"
+              },
+              {
+                "properties": {
+                  "状态": {
+                    "const": "可用"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "替代可用": {
+          "type": "array",
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/候选"
+              },
+              {
+                "properties": {
+                  "状态": {
+                    "const": "替代可用"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "待核": {
+          "type": "array",
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/候选"
+              },
+              {
+                "properties": {
+                  "状态": {
+                    "const": "待核"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "排除": {
+          "type": "array",
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/候选"
+              },
+              {
+                "properties": {
+                  "状态": {
+                    "const": "排除"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "未核数": {
+          "type": "integer"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  }
+}

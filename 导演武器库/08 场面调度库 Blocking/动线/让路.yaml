@@ -1,0 +1,114 @@
+id: BLOCK_014
+name: 让路
+english_name: Giving Way
+category: 场面调度
+subcategory: 动线
+
+# 1. 技巧定义
+definition: >
+  让一方转身或移位腾出通道，另一方在获得足够空间后通过。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 肩线错开缩小横向占幅
+    - 通行空隙随退步变宽
+    - 原有站位可在通过后恢复
+  psychological:
+    - 观众能辨认谁掌握通行权
+    - 主动让开可能传达礼让
+    - 延迟让路会积累对抗感
+
+# 3. 导演意图
+intentions:
+  - 明确通行顺序
+  - 体现礼让
+  - 表现被迫退让
+  - 控制登场时间
+  - 揭示人物关系变化
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 紧张
+    - 亲切
+
+  narrative:
+    - 退让
+    - 登场
+
+  psychology:
+    - 戒备
+    - 放松
+    - 信任
+
+  relationship:
+    - 等级
+    - 合作
+
+  rhythm:
+    - 停顿
+    - 连续
+
+  style:
+    - 写实
+    - 剧情
+
+  scene:
+    - 门口
+    - 走廊
+
+  emotional_arc:
+    - 进攻到退让
+    - 紧张到放松
+
+# 5. 执行参数
+parameters:
+  direction: 一人向侧后方退，另一人沿原路径通过
+  speed: 先转肩再退步，双方错开后收脚
+  stability: 固定双人取景，保留实际通行宽度
+  start_shot: 双人全景，两条路线即将交会
+  end_shot: 双人全景，双方错开，退让者站稳
+  focal_length: 35mm定焦，保留两人脚步与肩线
+  duration_reference: 3-6秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 两条动线实际交会
+    - 现场有侧退空间
+    - 让开时机体现关系
+
+  avoid:
+    - 双方本来不会相撞
+    - 尚未腾出空间就穿过
+    - 回位时身体仍有重叠
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 双人同框
+    - 全景
+    - 侧面机位
+    - 入画
+
+  alternatives:
+    - 临界跨步
+    - 拉开距离
+    - 空间侵入
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    用双人全景保留两条即将交会的动线。
+    一人先转肩并向侧后方退开，
+    让出足够一人通过的宽度，
+    另一人随即沿原方向经过，
+    待身体完全错开后再收回让路的脚。
+
+  en: >
+    Frame both full figures and their intersecting paths. Have one
+    turn a shoulder and step diagonally back to make room. The
+    other passes along the original path. Wait for their bodies to
+    clear before the first person brings the foot back.

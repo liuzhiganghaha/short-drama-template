@@ -1,0 +1,324 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "导演武器库查询结果 1.1",
+  "$defs": {
+    "候选": {
+      "type": "object",
+      "properties": {
+        "编号": {
+          "type": "string"
+        },
+        "名称": {
+          "type": "string"
+        },
+        "类型": {
+          "type": "string"
+        },
+        "前提": {
+          "type": "string"
+        },
+        "拍法": {
+          "type": "string"
+        },
+        "揭示": {
+          "type": "string"
+        },
+        "失效": {
+          "type": "string"
+        },
+        "代价": {
+          "type": "string"
+        },
+        "来源": {
+          "type": "string"
+        },
+        "案例": {
+          "type": "string"
+        },
+        "片例": {
+          "type": "string"
+        },
+        "举例": {
+          "type": "string"
+        },
+        "手段": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "匹配依据": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "技术类别": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "待核条件": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "镜次任务": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "最少镜组": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        },
+        "排序分": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "编号",
+        "名称",
+        "类型",
+        "前提",
+        "拍法",
+        "揭示",
+        "失效",
+        "代价",
+        "来源",
+        "手段",
+        "匹配依据",
+        "技术类别",
+        "待核条件",
+        "排序分"
+      ],
+      "additionalProperties": false
+    },
+    "范围": {
+      "type": "object",
+      "properties": {
+        "筛选": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "原文限制": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "人工核对": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "排除消息分支": {
+          "type": "boolean"
+        },
+        "可选数": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "筛选",
+        "原文限制",
+        "人工核对",
+        "排除消息分支",
+        "可选数"
+      ],
+      "additionalProperties": false
+    },
+    "结果组": {
+      "type": "object",
+      "properties": {
+        "方向": {
+          "type": "string"
+        },
+        "候选": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/候选"
+          }
+        },
+        "问题": {
+          "type": "string"
+        },
+        "提示": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "方向",
+        "候选"
+      ],
+      "additionalProperties": false
+    },
+    "节拍": {
+      "type": "object",
+      "properties": {
+        "编号": {
+          "type": "string"
+        },
+        "原文": {
+          "type": "string"
+        },
+        "范围": {
+          "$ref": "#/$defs/范围"
+        },
+        "结果": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/结果组"
+          }
+        },
+        "人物": {
+          "type": "object",
+          "properties": {
+            "主体": {
+              "type": "string"
+            },
+            "对象": {
+              "type": "string"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "导演参考": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "编号",
+        "原文",
+        "范围",
+        "结果",
+        "人物"
+      ],
+      "additionalProperties": false
+    },
+    "跨拍": {
+      "type": "object",
+      "properties": {
+        "方向": {
+          "type": "string"
+        },
+        "候选": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/候选"
+          }
+        },
+        "问题": {
+          "type": "string"
+        },
+        "提示": {
+          "type": "string"
+        },
+        "关系类型": {
+          "type": "string"
+        },
+        "变化": {
+          "type": "string"
+        },
+        "来源": {
+          "type": "string"
+        },
+        "共同元素": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "涉及节拍": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "限制条件": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "范围": {
+          "$ref": "#/$defs/范围"
+        }
+      },
+      "required": [
+        "方向",
+        "候选",
+        "关系类型",
+        "变化",
+        "涉及节拍",
+        "范围"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "properties": {
+    "版本": {
+      "enum": [
+        "1.0",
+        "1.1"
+      ]
+    },
+    "场次": {
+      "type": "string"
+    },
+    "检索": {
+      "type": "string"
+    },
+    "范围": {
+      "type": "string"
+    },
+    "节拍": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/节拍"
+      }
+    },
+    "跨拍关系": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/跨拍"
+      }
+    }
+  },
+  "required": [
+    "版本",
+    "场次",
+    "检索",
+    "范围",
+    "节拍",
+    "跨拍关系"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,115 @@
+id: VIS_001
+name: 视觉隐喻
+english_name: Visual Metaphor
+category: 视觉叙事
+subcategory: 意义联想
+
+# 1. 技巧定义
+definition: >
+  用画面中可见的形态、位置或变化承载与之相似的人物处境，让观众从具体关系推知抽象含义。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 真实空间关系与人物处境相互对应
+    - 边界移动改变画面的分合
+    - 同一物象在动作前后可显出不同关系
+  psychological:
+    - 观众通过相似特征主动联想
+    - 具体变化让抽象关系可感
+    - 含义晚于动作出现能留下回味
+
+# 3. 导演意图
+intentions:
+  - 表现关系破裂
+  - 外化内心矛盾
+  - 暗示权力转移
+  - 让环境回应人物
+  - 减少解释性对白
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 惆怅
+    - 压抑
+
+  narrative:
+    - 分手
+    - 反转
+
+  psychology:
+    - 疏远
+    - 动摇
+
+  relationship:
+    - 决裂
+    - 压制
+    - 隔阂
+    - 疏离
+
+  rhythm:
+    - 缓慢
+    - 递进
+
+  style:
+    - 文艺
+    - 剧情
+
+  scene:
+    - 双人
+    - 室内
+
+  emotional_arc:
+    - 亲近到疏离
+    - 平等到失衡
+
+# 5. 执行参数
+parameters:
+  direction: 两人从同一亮区向两侧分开，阴影进入两人之间
+  speed: 随两人脚步逐渐拉开间距
+  stability: 保持双人画幅和现有明暗边界稳定，脸部可辨
+  start_shot: 双人中景，两人共享同一片亮区
+  end_shot: 双人中景，两人分处不同亮区，中间留下阴影
+  focal_length: 固定焦距，预留两人分开后的画幅宽度
+  duration_reference: 5-8秒，分开后停一拍
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 现场有符合人物处境的形态关系
+    - 物象变化能自然发生
+    - 去掉解释仍能理解主要动作
+
+  avoid:
+    - 强行加入未建立的道具
+    - 比喻抢走关键表演
+    - 动作只有靠旁白才能成立
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 分割构图
+    - 冷暖对比
+    - 拉开距离
+    - 视觉呼应
+
+  alternatives:
+    - 象征
+    - 以物代人
+    - 平行剪辑
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    用稳定的双人中景让两名人物起初共享同一块明亮区域。
+    随着两人拉开距离，
+    让现有阴影逐渐占据两人之间的空隙，
+    保持脸部可辨，
+    最后停在两块分开的亮区上。
+
+  en: >
+    Start with a steady medium two-shot of both figures in a
+    shared pool of light. As they move apart, let an existing
+    shadow fill the gap. Keep both faces legible and hold on the
+    two separate areas of light.

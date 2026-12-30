@@ -1,0 +1,113 @@
+id: TIME_001
+name: 慢动作
+english_name: Slow Motion
+category: 时间表现
+subcategory: 速度
+
+# 1. 技巧定义
+definition: >
+  以低于动作实际发生速度的速率回放连续画面，延展选定瞬间的可见时长。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 同一动作占用更多播放时间
+    - 相邻画面位移减小
+    - 起势与余势更易分辨
+  psychological:
+    - 延长结果揭晓前的等待
+    - 放大身体感受
+    - 让观众留意平时错过的细节
+
+# 3. 导演意图
+intentions:
+  - 交代受力次序
+  - 看清失手原因
+  - 延长重逢一刻
+  - 突出关键抉择
+  - 表现主观时间拉长
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 紧张
+    - 惊愕
+
+  narrative:
+    - 失手
+    - 发现
+
+  psychology:
+    - 专注
+    - 失神
+
+  relationship:
+    - 分离
+    - 追赶
+
+  rhythm:
+    - 缓慢
+    - 蓄力
+
+  style:
+    - 动作
+    - 抒情
+
+  scene:
+    - 运动
+    - 交接
+
+  emotional_arc:
+    - 平静到意外
+    - 怀疑到确认
+
+# 5. 执行参数
+parameters:
+  direction: 沿主体原有发力方向跟随至回弹结束
+  speed: 以播放帧率的两倍拍摄，按正常帧率半速回放
+  stability: 平稳跟焦，保持关键接触部位清晰
+  start_shot: 中近景，保留发力起势与接触目标
+  end_shot: 中近景，完整保留接触后的回弹与余势
+  focal_length: 按完整动作的最大幅度取景，全程固定焦距
+  duration_reference: 实拍1-2秒，回放2-4秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 动作快于辨认速度
+    - 人物察觉一瞬需要延展
+    - 已有足够连续动作帧
+
+  avoid:
+    - 原速对白须口型同步
+    - 帧数不足导致重影
+    - 慢放掩盖受力错误
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 特写
+    - 跟焦
+    - 触点拟音
+    - 主观声音
+
+  alternatives:
+    - 变速
+    - 定格
+    - 插入镜头
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    以两倍于播放帧率的速度拍摄主体动作，
+    按正常帧率回放，
+    使整段动作以半速连续展开。
+    保持焦点贴合主体，
+    清楚呈现发力、接触与回弹的细微变化。
+
+  en: >
+    Capture the action at twice the playback frame rate and play
+    it back at the normal frame rate for continuous half-speed
+    motion. Hold focus on the subject through the buildup of
+    force, contact and recoil.

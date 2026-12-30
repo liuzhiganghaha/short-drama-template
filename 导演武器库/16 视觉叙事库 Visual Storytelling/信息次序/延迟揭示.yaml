@@ -1,0 +1,115 @@
+id: VIS_007
+name: 延迟揭示
+english_name: Delayed Reveal
+category: 视觉叙事
+subcategory: 信息次序
+
+# 1. 技巧定义
+definition: >
+  先建立对目标的预期，再利用动作、遮挡或视点变化控制信息首次完整可辨的时刻。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 初始视野排除答案
+    - 揭开范围随动作扩大
+    - 落幅给出清楚证据
+  psychological:
+    - 观众知道要找什么
+    - 等待增加对局部变化的敏感度
+    - 确认答案时紧张得到释放或转向
+
+# 3. 导演意图
+intentions:
+  - 安排登场时机
+  - 让观众和角色同步发现
+  - 延长悬念
+  - 制造认知反转
+  - 控制笑点落下的时刻
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 期待
+    - 紧张
+
+  narrative:
+    - 登场
+    - 真相揭露
+    - 身份揭示
+    - 延迟揭示
+
+  psychology:
+    - 猜测
+    - 确认
+
+  relationship:
+    - 隐瞒
+    - 试探
+
+  rhythm:
+    - 蓄力
+    - 突变
+
+  style:
+    - 悬疑
+    - 喜剧
+
+  scene:
+    - 门口
+    - 观察
+
+  emotional_arc:
+    - 遮蔽到显露
+    - 未知到确认
+
+# 5. 执行参数
+parameters:
+  direction: 朝能绕过遮挡的一侧横移
+  speed: 目光锁定后稍停，平稳起步，在目标即将完整显露时减速
+  stability: 维持机位高度与画面水平，停稳后对焦目标
+  start_shot: 中景，近处遮挡完全盖住目标，人物视线指向遮挡处
+  end_shot: 停在关键信息首次完整可见的构图
+  focal_length: 固定焦距，依靠横移改变前后景遮挡关系
+  duration_reference: 4-6秒，揭示后留至少一拍
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 目标已经引起注意
+    - 现场有可控显露路径
+    - 答案需要独立辨认时间
+
+  avoid:
+    - 拖延期间没有有效期待
+    - 边缘提前泄露目标
+    - 关键细节一闪而过
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 横向移动
+    - 前景遮挡
+    - 跟焦
+    - 延长停留
+
+  alternatives:
+    - 移焦
+    - 视线匹配
+    - 硬切
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    起幅用近处遮挡物完整盖住目标，
+    先让主体视线指向被遮住的位置。
+    稍作停留再平稳横移，
+    直到关键信息首次完整显露，
+    停稳并把焦点落在目标上。
+
+  en: >
+    Begin with the target fully obscured by the foreground. Let
+    the subject look toward it, pause, then truck smoothly
+    sideways until the key detail is fully revealed. Settle and
+    hold focus on the target.

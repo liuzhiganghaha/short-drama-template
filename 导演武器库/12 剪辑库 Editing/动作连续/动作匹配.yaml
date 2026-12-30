@@ -1,0 +1,112 @@
+id: EDIT_007
+name: 动作匹配
+english_name: Match on Action
+category: 剪辑
+subcategory: 动作连续
+
+# 1. 技巧定义
+definition: >
+  在同一连续动作的中途切换机位，让后镜接续前镜的运动阶段与受力状态。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 动作方向跨切延续
+    - 接触与释放顺序不变
+    - 观察角度或景别改变
+  psychological:
+    - 注意力跟随动作穿过切点
+    - 维持空间可信度
+    - 强化动作触感
+
+# 3. 导演意图
+intentions:
+  - 自然切近关键接触
+  - 跨机位保持连贯
+  - 展示动作结果
+  - 转换观察侧
+  - 突出施力关系
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 紧张
+    - 紧迫
+
+  narrative:
+    - 交接
+    - 逃离
+
+  psychology:
+    - 专注
+    - 警觉
+
+  relationship:
+    - 协作
+    - 追击
+
+  rhythm:
+    - 连续
+    - 同步
+
+  style:
+    - 动作
+    - 写实
+
+  scene:
+    - 交接
+    - 行走
+
+  emotional_arc:
+    - 静止到加速
+    - 紧张到释放
+
+# 5. 执行参数
+parameters:
+  direction: 从原机位切至另一观察角度，延续同一动作的画面方向
+  speed: 常速，在动作中段切换，切点前后速度相接
+  stability: 对齐接触位置、受力手与动作阶段，不重复起势
+  start_shot: 中景，交代动作发起与目标位置
+  end_shot: 近景，从前镜切点接完同一动作
+  focal_length: 前后镜可按动作范围和细节大小分别选取，留意透视变化
+  duration_reference: 两镜合计1-4秒，按动作实际耗时调整
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 同一动作有多个视点
+    - 切点阶段可以辨认
+    - 留足接触前后的动作余量
+
+  avoid:
+    - 两镜持物手不一致
+    - 同一动作重复起势
+    - 切后速度方向无故反转
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 全景
+    - 特写
+    - 共同持物
+    - 触点拟音
+
+  alternatives:
+    - 镜内长镜头
+    - 插入镜头
+    - 遮挡转场
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    在连续动作进行到一半时切换景别，
+    从另一机位接完同一个动作。
+    切点两侧保持主体的运动方向、速度、接触位置和受力状态一致，
+    完整动作只发生一次。
+
+  en: >
+    Change shot size midway through a continuous movement and
+    complete the same action from another camera position. Match
+    direction, speed, contact points and weight distribution
+    across the cut so the action plays only once.

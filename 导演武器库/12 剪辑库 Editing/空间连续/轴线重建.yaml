@@ -1,0 +1,113 @@
+id: EDIT_011
+name: 轴线重建
+english_name: Axis Re-establishment
+category: 剪辑
+subcategory: 空间连续
+
+# 1. 技巧定义
+definition: >
+  在人物换位或摄影机越过关系轴后用明确的空间参照重新建立方向，再继续分切。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 新旧位置有连续过渡
+    - 固定参照保留空间方位
+    - 相向视线适应新轴线
+  psychological:
+    - 避免方向突变造成迷失
+    - 让观众理解立场转移
+    - 重新确认人物距离
+
+# 3. 导演意图
+intentions:
+  - 接续跨轴走位
+  - 转换对话对象
+  - 澄清追逐方向
+  - 重组群体关系
+  - 保留跨侧观察的连续性
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 紧张
+    - 警觉
+
+  narrative:
+    - 反转
+    - 逼近
+
+  psychology:
+    - 观察
+    - 确认
+
+  relationship:
+    - 对峙
+    - 追赶
+
+  rhythm:
+    - 连续
+    - 递进
+
+  style:
+    - 动作
+    - 写实
+
+  scene:
+    - 群戏
+    - 双人
+
+  emotional_arc:
+    - 僵持到反转
+    - 平等到失衡
+
+# 5. 执行参数
+parameters:
+  direction: 连续看清人物跨越旧轴线的换位，再沿新轴同侧分切
+  speed: 按走位实际步速跟随，待新方向清楚后再切
+  stability: 换位期间保留双方与固定地标，避免遮挡整个转折
+  start_shot: 双人全景，明确原有朝向和间距
+  end_shot: 新位置的双人中景，随后切入相向的中近景
+  focal_length: 换位镜选能同时容纳两人的焦距，后续反打按新距离另选
+  duration_reference: 换位与重建关系4-8秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 人物明确换位
+    - 观察侧需要改变
+    - 场内有固定定位物
+
+  avoid:
+    - 有意保留方向错乱
+    - 过渡镜遮住换位过程
+    - 重复交代方位拖慢转折
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 双人同框
+    - 人物走位
+    - 环绕
+    - 正反打
+
+  alternatives:
+    - 全景
+    - 顶拍
+    - 镜内长镜头
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    从两人同框开始，
+    连续展示其中一人换位的全过程，
+    保留固定地标与双方视线。
+    待新的相对位置清楚后，
+    再沿新关系轴的同一侧切换正反打。
+
+  en: >
+    Begin in a two-shot and show one person changing position in a
+    continuous view, keeping fixed landmarks and both eyelines
+    visible. Once the new spatial relationship is clear, resume
+    shot and reverse shot on one side of the new axis.

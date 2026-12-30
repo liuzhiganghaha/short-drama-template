@@ -1,0 +1,113 @@
+id: LENS_005
+name: 鱼眼
+english_name: Fisheye
+category: 镜头光学
+subcategory: 特殊成像
+
+# 1. 技巧定义
+definition: >
+  利用非直线投影在画幅内容纳极宽视野，使偏离投影中心的直线明显弯曲。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 视野覆盖很宽
+    - 边缘线条明显弯曲
+    - 主体向边缘移动时形状改变
+  psychological:
+    - 弯曲空间产生陌生感
+    - 受限视点暗示窥视
+    - 近处体量夸张强化怪诞感
+
+# 3. 导演意图
+intentions:
+  - 模拟特殊观察孔
+  - 营造梦境视野
+  - 强调近距离侵入
+  - 夸张空间边界
+  - 制造荒诞反差
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 诡异
+    - 不安
+
+  narrative:
+    - 窥探
+    - 逼近
+
+  psychology:
+    - 戒备
+    - 恍惚
+
+  relationship:
+    - 陌生
+    - 监视
+
+  rhythm:
+    - 突变
+    - 短促
+
+  style:
+    - 奇幻
+    - 惊悚
+
+  scene:
+    - 门口
+    - 室内
+
+  emotional_arc:
+    - 平静到不安
+    - 稳定到失衡
+
+# 5. 执行参数
+parameters:
+  direction: 镜头中心朝向人物面部，保留周边环境
+  speed: 镜头稳定，人物在中心附近自然移动
+  stability: 保持投影中心稳定，边缘曲率连续
+  start_shot: 鱼眼全景，人物面部接近中心
+  end_shot: 鱼眼全景，周边线条弯曲，人物轮廓清楚
+  focal_length: 全画幅15毫米对角线鱼眼镜头，焦距保持不变
+  duration_reference: 2-5秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 剧情设定支持特殊视点
+    - 弯曲线条有表达目的
+    - 重要主体可保留在中心
+
+  avoid:
+    - 建筑直线必须准确
+    - 人脸靠边产生无意变形
+    - 视野过宽导致信息泄露
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 窥视视角
+    - 主观镜头
+    - 固定镜头
+    - 空间侵入
+
+  alternatives:
+    - 广角
+    - 异常透视
+    - 荷兰角
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    使用超广视野的鱼眼镜头，
+    将人物面部保持在画面中心附近。
+    环境中的直线越靠画面边缘弯曲越明显，
+    人物经过不同位置时，
+    透视和曲率随位置连续变化。
+
+  en: >
+    Use an ultra-wide fisheye lens, keeping the face near the
+    center of the frame. Let straight lines in the setting curve
+    more strongly toward the edges, with continuous changes in
+    perspective and curvature as the subject moves.

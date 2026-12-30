@@ -1,0 +1,112 @@
+id: SHOT_SIZE_003
+name: 全景
+english_name: Full Shot
+category: 景别
+subcategory: 身体尺度
+
+# 1. 技巧定义
+definition: >
+  将人物头顶至脚底和动作余量完整纳入画幅的景别。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 身体轮廓完整
+    - 脚步与落点清楚
+    - 重心变化可连续追踪
+  psychological:
+    - 完整动作便于判断意愿
+    - 脚步迟疑显出矛盾
+    - 可见落点增强身体真实感
+
+# 3. 导演意图
+intentions:
+  - 交代人物姿态
+  - 看清主动退让
+  - 判断身体受力
+  - 保留完整动作
+  - 比较双方距离
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 紧张
+    - 期待
+
+  narrative:
+    - 退让
+    - 反击
+
+  psychology:
+    - 犹豫
+    - 坚定
+
+  relationship:
+    - 对抗
+    - 平等
+
+  rhythm:
+    - 连续
+    - 停顿
+
+  style:
+    - 运动
+    - 写实
+
+  scene:
+    - 门口
+    - 赛场
+
+  emotional_arc:
+    - 进攻到退让
+    - 犹豫到决定
+
+# 5. 执行参数
+parameters:
+  direction: 沿人物动作方向微调取景
+  speed: 跟随步伐轻缓调整
+  stability: 平稳，保持脚下地面可见
+  start_shot: 全景，头顶至脚底完整入画
+  end_shot: 全景，四肢伸展后仍留有余量
+  focal_length: 全画幅等效35-50毫米，焦距保持不变
+  duration_reference: 3-6秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 身体动作决定结果
+    - 需要辨认谁先让步
+    - 运动衔接需要完整落脚
+
+  avoid:
+    - 手上证据过小
+    - 场地容不下完整身体
+    - 需要暂时隐藏脚下动作
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 固定镜头
+    - 动作匹配
+    - 侧面机位
+    - 改变高度
+
+  alternatives:
+    - 远景
+    - 中景
+    - 顶拍
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    以全景从头顶到脚底完整框住人物，
+    在头顶、脚下和四肢外侧留出适量余地。
+    随动作轻微调整取景，
+    连续保留步伐、重心转移和身体姿态。
+
+  en: >
+    Frame the subject in a full shot from head to toe, with a
+    little space above the head, below the feet and around the
+    limbs. Reframe subtly with the action to keep footwork, shifts
+    of weight and posture visible throughout.

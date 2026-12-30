@@ -1,0 +1,112 @@
+id: VIS_010
+name: 知情差
+english_name: Information Asymmetry
+category: 视觉叙事
+subcategory: 信息次序
+
+# 1. 技巧定义
+definition: >
+  通过画面范围和揭示时机，使观众与人物或不同人物在同一时刻掌握不同的信息。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 视点决定可见区域
+    - 前后景可以并行发生事件
+    - 角色反应晚于观众获得信息的时刻
+  psychological:
+    - 提前知情会让观众等待人物发现
+    - 受限观看能让观众与人物共同疑惑
+    - 反应的延迟使风险持续可感
+
+# 3. 导演意图
+intentions:
+  - 建立悬念
+  - 制造戏剧反讽
+  - 让观众担心人物
+  - 区分谁先作出判断
+  - 控制误解解除时机
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 担心
+    - 紧张
+
+  narrative:
+    - 知情差
+    - 真相揭露
+
+  psychology:
+    - 警觉
+    - 怀疑
+
+  relationship:
+    - 隐瞒
+    - 保护
+
+  rhythm:
+    - 持续
+    - 蓄力
+
+  style:
+    - 悬疑
+    - 黑色喜剧
+
+  scene:
+    - 室内
+    - 群戏
+
+  emotional_arc:
+    - 日常到异常
+    - 未知到确认
+
+# 5. 执行参数
+parameters:
+  direction: 从独立观察位置同时看向人物和他视野之外的后景
+  speed: 后景先发生变化，前景人物收到信号后才反应
+  stability: 保持双层构图和深景深，人物原动作持续
+  start_shot: 近处人物背对远处行动区域，前后层同时清晰
+  end_shot: 同一画幅内保留后景变化及前景迟来的反应
+  focal_length: 固定广角或标准焦距，兼顾两层清晰度
+  duration_reference: 5-8秒，给观众早于人物察觉的时间
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 观众和人物有不同观察位置
+    - 角色未察觉有合理依据
+    - 后续反应有清晰触发
+
+  avoid:
+    - 锁定单一视点却泄露不可见事实
+    - 角色无故知道画外事件
+    - 过早揭开唯一悬念
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 客观镜头
+    - 深景深
+    - 前后景调度
+    - 反应镜头
+
+  alternatives:
+    - 主观镜头
+    - 延迟揭示
+    - 信息隐藏
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    以稳定的双层构图同时保留近处人物和其视线之外的远处动作。
+    用深景深让观众先看清后景变化，
+    近处人物维持原有动作，
+    直到获得可感知的信号才作出反应。
+
+  en: >
+    Hold a layered composition in deep focus with a foreground
+    subject and background action outside their sightline. Reveal
+    the change to the viewer first. Keep the foreground action
+    unchanged until a perceptible cue triggers the reaction.

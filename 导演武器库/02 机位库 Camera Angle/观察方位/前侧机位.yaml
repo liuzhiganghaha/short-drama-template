@@ -1,0 +1,93 @@
+id: CAM_ANG_010
+name: 前侧机位
+english_name: Front Three-Quarter View
+category: 机位
+subcategory: 观察方位
+
+# 1. 技巧定义
+definition: >
+  从人物正前与正侧之间观察，同时看见近眼、部分远眼以及脸朝向的侧向空间。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 近眼完整，远眼仍可读
+    - 鼻尖偏向对手所在画边
+    - 靠镜头的肩与手臂可以独立活动
+  psychological:
+    - 目光先动会泄露下一步选择
+    - 对话对象仍在镜头外也能确认交流方向
+    - 眼神偏得太小会被误读成直视观众
+
+# 3. 导演意图
+intentions:
+  - 看清听者眼神先动
+  - 保留对手方位
+  - 避免人物直视镜头
+  - 让近侧手势进入对话
+  - 辨认表情与肩膀的时差
+
+# 4. 多维度检索标签
+tags:
+  emotion:
+    - 疑惑
+
+  narrative:
+    - 交谈
+
+  psychology:
+    - 观察
+
+  relationship:
+    - 试探
+
+  rhythm:
+    - 提前
+
+  style: []
+
+  scene:
+    - 双人
+
+  emotional_arc: []
+
+# 5. 执行参数
+parameters:
+  direction: 从右前方看向女子，鼻尖朝画左
+  speed: 不随目光转动镜头
+  stability: 近眼保持清晰，远眼不被鼻梁挡尽
+  start_shot: 窗边女子中近景，脸转向画左，两眼可见，右肩靠近镜头
+  end_shot: 女子眼睛转向画右，脸仍朝左
+  focal_length: 固定焦距，按起幅边界确定视角
+  duration_reference: 问句还剩半截，门铃把听者的目光从说话人身上拉开。落幅留一拍。
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 人物面朝画外对手
+    - 眼神变化早于转身
+    - 同侧留有清晰背景
+  avoid:
+    - 剧情只准看背影
+    - 人物要正面对镜头发言
+    - 强逆光下只能辨认轮廓
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 中近景
+    - 牛仔景
+    - 视线余量
+    - 声音延续
+  alternatives:
+    - 正面机位
+    - 侧面机位
+    - 过肩镜头
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    从右前方固定拍窗边女子中近景，鼻尖朝画左，双眼可见。左边画外男声问“你还记得吗”，说到“记”时右边门铃响。她先移眼向右，脸仍朝左，问完再切。
+
+  en: >
+    Hold a front three-quarter medium close-up from the woman’s right by a window. Both eyes visible, nose pointing left. A man off left asks “Do you remember?” Ring a bell on the right during “remember.” Her eyes shift right while her face stays left. Cut at the end of the question.

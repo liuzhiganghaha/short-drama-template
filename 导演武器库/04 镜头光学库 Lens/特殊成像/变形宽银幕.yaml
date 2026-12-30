@@ -1,0 +1,115 @@
+id: LENS_006
+name: 变形宽银幕
+english_name: Anamorphic Lens
+category: 镜头光学
+subcategory: 特殊成像
+
+# 1. 技巧定义
+definition: >
+  使用横向压缩成像的镜头拍摄，再按对应倍率还原为宽幅画面。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 横向取景范围扩大
+    - 部分镜头呈纵向椭圆散景
+    - 部分强光产生横向炫光
+  psychological:
+    - 宽幅距离强化人物分离
+    - 横向留白引导等待
+    - 光学特征形成统一质感
+
+# 3. 导演意图
+intentions:
+  - 表现横向空间
+  - 容纳并行动作
+  - 强调关系间距
+  - 保留两端信息
+  - 建立宽幅风格
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 惆怅
+    - 期待
+
+  narrative:
+    - 告别
+    - 展现环境
+
+  psychology:
+    - 留恋
+    - 观望
+
+  relationship:
+    - 分离
+    - 同行
+
+  rhythm:
+    - 舒展
+    - 缓慢
+
+  style:
+    - 爱情
+    - 史诗
+
+  scene:
+    - 夜景
+    - 双人
+
+  emotional_arc:
+    - 相聚到离散
+    - 亲近到疏离
+
+# 5. 执行参数
+parameters:
+  direction: 镜头沿人物所在平面正面取景，保留横向空间
+  speed: 定机，人物横向自然移动
+  stability: 按镜头倍率还原宽幅画面，保持人物比例稳定
+  start_shot: 宽幅中景，主体两侧保留横向余量
+  end_shot: 宽幅中景，人物清晰，焦外点光略呈纵向椭圆
+  focal_length: 50毫米变形宽银幕镜头，焦距保持不变
+  duration_reference: 4-8秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 横向空间承担叙事
+    - 交付画幅支持宽幅
+    - 两侧均有值得保留的信息
+
+  avoid:
+    - 还原倍率导致人物变形
+    - 画面两端将被裁去
+    - 炫光遮住必要表情
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 负空间
+    - 双人同框
+    - 拉开距离
+    - 横向移动
+
+  alternatives:
+    - 广角
+    - 远景
+    - 平面化构图
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    使用变形宽银幕镜头拍摄，
+    按镜头压缩倍率还原为宽幅画面。
+    保持人物比例自然，
+    横向空间充分展开，
+    焦外点光源呈轻微纵向椭圆形，
+    人物移动时画面比例稳定。
+
+  en: >
+    Shoot with an anamorphic lens and desqueeze to a wide frame
+    using the lens’s squeeze ratio. Preserve natural body
+    proportions, expansive horizontal space and subtly vertical
+    oval bokeh, with a consistent aspect ratio as the subject
+    moves.

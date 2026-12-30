@@ -1,0 +1,113 @@
+id: POV_004
+name: 窥视视角
+english_name: Restricted View
+category: 视角
+subcategory: 关系视角
+
+# 1. 技巧定义
+definition: >
+  让观察者或摄影机从受限的通路观看场内行动，持续保留部分遮挡。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 可见范围被缝隙限制
+    - 近处边缘包住远处行动
+    - 视点侧移改变可见局部
+  psychological:
+    - 观众感到观察受到限制
+    - 未见部分促使观众猜测
+    - 观察者暴露的风险可引发紧张
+
+# 3. 导演意图
+intentions:
+  - 限制观众知情
+  - 制造窥探感
+  - 分段揭露身份
+  - 强调观察距离
+  - 隐藏关键接触
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 不安
+    - 好奇
+
+  narrative:
+    - 窥探
+    - 信息隐藏
+
+  psychology:
+    - 戒备
+    - 猜测
+
+  relationship:
+    - 监视
+    - 隐瞒
+
+  rhythm:
+    - 断续
+    - 缓慢
+
+  style:
+    - 惊悚
+    - 悬疑
+
+  scene:
+    - 门口
+    - 观察
+
+  emotional_arc:
+    - 未知到怀疑
+    - 平静到危险
+
+# 5. 执行参数
+parameters:
+  direction: 沿障碍物背面向一侧小幅移动
+  speed: 极慢短移，视野打开少许即停
+  stability: 观察缝隙始终保留，两侧边缘轻虚
+  start_shot: 受限视野，目标部分可辨
+  end_shot: 受限视野，侧移后可见区域略有变化
+  focal_length: 65mm定焦，焦点留在缝隙后的目标
+  duration_reference: 3-6秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 现场有真实视线缝隙
+    - 需要限制所见范围
+    - 观察位置有剧情依据
+
+  avoid:
+    - 实体完全挡住光路
+    - 暗示了并不存在的观察者
+    - 身份已被反射提前泄露
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 前景遮挡
+    - 长焦
+    - 横向移动
+    - 声音透视
+
+  alternatives:
+    - 主观镜头
+    - 画外隐藏
+    - 客观镜头
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    把摄影机置于遮挡物后方，
+    通过现场已有的狭窄缝隙观察远处主体。
+    保持近处边缘轻微虚化，
+    机位小幅侧移时只让缝隙内的可见范围改变，
+    遮挡持续存在。
+
+  en: >
+    Observe the distant subject through an existing narrow gap
+    from behind a barrier. Keep the near edges slightly out of
+    focus. Shift sideways just enough to change the view through
+    the gap while retaining the obstruction.

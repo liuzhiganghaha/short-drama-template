@@ -1,0 +1,98 @@
+id: CAM_MOV_028
+name: 跟拍
+english_name: Tracking a Moving Subject
+category: 运镜
+subcategory: 跟随类
+
+# 1. 技巧定义
+definition: >
+  以运动主体为参照，让摄影机改变自身位置，随主体的路线和速度调整取景，
+  在连续画面中保留行动过程与沿途环境的联系。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 主体相对画框的位置可以保持稳定，沿途参照物依次经过
+    - 摄影机位置改变时，不同距离的遮挡边缘相对移动
+    - 跟随距离和方位决定能看清的表情、前路和身后区域
+  psychological:
+    - 持续保留动作起因和结果，便于观众跟上人物的选择
+    - 随人物经过转角，可把下一个空间的出现推迟到转弯时
+    - 与主体短暂拉开或缩短间距，可以改变观看的亲近程度
+
+# 3. 导演意图
+intentions:
+  - 保留人物从起步到停下的完整行动
+  - 随行进路线依次交代空间
+  - 让转向动作引出新的观看目标
+  - 让观众通过参照物判断行进速度
+  - 在连续行动中保留人物的即时反应
+
+# 4. 多维度检索标签
+tags:
+
+  emotion: []
+
+  narrative:
+    - 赶路
+    - 接近
+
+  psychology: []
+
+  relationship: []
+
+  rhythm:
+    - 连续
+
+  style: []
+
+  scene:
+    - 行走
+    - 追逐
+
+  emotional_arc: []
+
+# 5. 执行参数
+parameters:
+  direction: 从人物斜后方沿其行进路线跟随
+  speed: 起步后匹配步速，人物收步时同步减速
+  stability: 保持人物肩线在画内的高度，随路径平顺调整朝向
+  start_shot: 中景，人物斜背对镜头，前方留有行进空间
+  end_shot: 中景，人物停在转角内侧，前方通路刚好可见
+  focal_length: 选能同时容纳人物和前路的视角，本例焦距保持不变
+  duration_reference: 从重心前移到转弯后站稳，按实走用时确定
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 观众需要看清人物如何抵达下一位置
+    - 行进中的停顿或改道承担叙事信息
+    - 沿途有可以辨认并连续经过的参照物
+  avoid:
+    - 摄影机没有独立可行的随行路线
+    - 需要从固定观察点比较多人的相对速度
+    - 提前露出转角后的目标会破坏揭示顺序
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 跟焦
+    - 人物走位
+    - 纵深分层
+    - 中景
+  alternatives:
+    - 水平摇摄
+    - 固定镜头
+    - 动作匹配
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    从人物斜后方的中景起拍，人物迈步后摄影机平稳跟上，
+    保持肩线高度与跟随间距，让近旁门框依次滑出画面。
+    随人物转过墙角，前路逐渐出现，人物站稳时镜头同步停住，焦距不变。
+  en: >
+    Begin in a medium shot behind the subject at an angle. Track smoothly as they walk,
+    holding shoulder height and a steady gap while nearby doorframes slide past.
+    Follow the turn to reveal the passage gradually and settle as the subject stops,
+    keeping the focal length constant.

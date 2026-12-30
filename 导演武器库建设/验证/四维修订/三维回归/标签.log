@@ -1,0 +1,13 @@
+test_aliases (__main__.TagTests.test_aliases) ... ok
+test_bad_tags (__main__.TagTests.test_bad_tags) ... ok
+test_existing_keywords_and_conditions (__main__.TagTests.test_existing_keywords_and_conditions) ... ok
+test_joint_query (__main__.TagTests.test_joint_query) ... ok
+test_only_one_step (__main__.TagTests.test_only_one_step) ... ok
+test_parent (__main__.TagTests.test_parent) ... ok
+test_same_word_in_different_dimensions (__main__.TagTests.test_same_word_in_different_dimensions) ... ok
+test_three_layers (__main__.TagTests.test_three_layers) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.319s
+
+OK

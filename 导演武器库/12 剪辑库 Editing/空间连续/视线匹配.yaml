@@ -1,0 +1,113 @@
+id: EDIT_006
+name: 视线匹配
+english_name: Eyeline Match
+category: 剪辑
+subcategory: 空间连续
+
+# 1. 技巧定义
+definition: >
+  从人物的观看动作切至符合其视线方向和观察位置的目标画面。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 观看者眼神指向画外
+    - 下一镜呈现相应目标
+    - 俯仰与遮挡对应实际视点
+  psychological:
+    - 激发对画外的好奇
+    - 让观众跟随人物寻找
+    - 把目标与心理反应联系起来
+
+# 3. 导演意图
+intentions:
+  - 揭示目标
+  - 确认人物所知
+  - 连接空间方向
+  - 引导细节辨认
+  - 控制发现顺序
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 好奇
+    - 不安
+
+  narrative:
+    - 寻找
+    - 察觉异常
+
+  psychology:
+    - 搜寻
+    - 怀疑
+    - 认出
+
+  relationship:
+    - 试探
+    - 监视
+
+  rhythm:
+    - 递进
+    - 停顿
+
+  style:
+    - 悬疑
+    - 写实
+
+  scene:
+    - 观察
+    - 阅读
+
+  emotional_arc:
+    - 未知到发现
+    - 怀疑到确认
+
+# 5. 执行参数
+parameters:
+  direction: 从人物转向画外的目光切至同一视线方向的目标
+  speed: 转眼按常速展开，视线落定时直接切换
+  stability: 保持人物眼高、俯仰角度和真实遮挡关系
+  start_shot: 近景，人物眼睛清晰，目光移向画外
+  end_shot: 主观视点，所见目标和必要的空间参照同框
+  focal_length: 前镜按面部比例取景，后镜按人物实际视野与目标可读性独立选取
+  duration_reference: 目光转向约1秒，目标停留1-3秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 目光方向可辨
+    - 目标在实际视野内
+    - 观看先后影响剧情
+
+  avoid:
+    - 人物看不到目标
+    - 视点高度矛盾
+    - 视线方向提前暴露秘密
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 主观镜头
+    - 视线调度
+    - 特写
+    - 反应镜头
+
+  alternatives:
+    - 水平摇摄
+    - 移焦
+    - 客观镜头
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    先拍人物把目光转向画外，
+    在视线落定时切到所见目标。
+    第二镜从人物眼高沿同一视线方向取景，
+    保留对应的俯仰角度、距离感与前景遮挡。
+
+  en: >
+    Show the character looking offscreen and cut to the target as
+    the gaze settles. Frame the second shot from the character’s
+    eye height along that sightline, matching the viewing angle,
+    apparent distance and foreground occlusion.

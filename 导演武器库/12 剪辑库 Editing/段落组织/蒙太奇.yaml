@@ -1,0 +1,114 @@
+id: EDIT_004
+name: 蒙太奇
+english_name: Montage
+category: 剪辑
+subcategory: 段落组织
+
+# 1. 技巧定义
+definition: >
+  把多个经过取舍的镜头按进展、对照或联想组合起来，让整段产生单镜之外的意义。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 不同时间片段相邻出现
+    - 重复元素贯穿变化
+    - 镜头长度形成整体节拍
+  psychological:
+    - 观众主动补足省略过程
+    - 积累成就或挫败感
+    - 从并置中建立因果联想
+
+# 3. 导演意图
+intentions:
+  - 概括成长
+  - 呈现反复练习
+  - 并置不同处境
+  - 压缩长时段
+  - 让细节汇成结论
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 兴奋
+    - 感慨
+
+  narrative:
+    - 成长
+    - 对比
+    - 时间跳跃
+
+  psychology:
+    - 坚持
+    - 期待
+
+  relationship:
+    - 师徒
+    - 竞争
+
+  rhythm:
+    - 累积
+    - 压缩
+
+  style:
+    - 励志
+    - 运动
+
+  scene:
+    - 赛场
+    - 群戏
+
+  emotional_arc:
+    - 笨拙到熟练
+    - 紧张到释放
+
+# 5. 执行参数
+parameters:
+  direction: 沿同一过程的阶段顺序推进，用重复动作或形状连接各镜
+  speed: 略去重复过程，关键变化处放缓剪切节奏
+  stability: 各镜起落点清楚，贯穿细节的画面位置相近
+  start_shot: 中景，呈现过程的初始状态
+  end_shot: 中近景，完整呈现最后阶段的结果
+  focal_length: 各阶段按信息尺度选焦距，匹配处保留相似的主体占幅
+  duration_reference: 全组6-15秒，末镜留2-4秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 多个阶段都有可见差异
+    - 存在贯穿线索
+    - 结果可以单独读清
+
+  avoid:
+    - 关键选择被概括掉
+    - 片段次序误导因果
+    - 重复画面无法区分阶段
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 时间跳跃
+    - 匹配剪辑
+    - 声音桥
+    - 视觉呼应
+
+  alternatives:
+    - 快动作
+    - 延时摄影
+    - 平行剪辑
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    选取同一过程里状态差异最清楚的几个阶段，
+    按进展顺序剪成短镜头组。
+    以反复出现的动作或形状连接片段，
+    省去重复过程，
+    最后一镜留足时间看清结果。
+
+  en: >
+    Cut distinct stages of a single process into a progression of
+    short shots. Connect the fragments through a recurring
+    movement or shape, omitting repetitive stretches. Hold the
+    final shot long enough to read the result.

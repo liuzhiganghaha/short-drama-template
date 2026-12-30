@@ -1,0 +1,114 @@
+id: CAM_MOV_026
+name: 180度环绕
+english_name: 180-Degree Orbit
+category: 运镜
+subcategory: 环绕类
+
+# 1. 技巧定义
+definition: >
+  摄影机绕主体连续移动半圈，从一侧转到相对的另一侧，在同一镜头中交代观察立场的转换。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 主体从一侧轮廓经过正面转到另一侧轮廓
+    - 原来在身后的空间逐渐可见
+    - 连续经过正面时画面左右关系发生转换
+  psychological:
+    - 看到两侧的差别能改变观众的判断
+    - 连续移动让换边过程易于追踪
+    - 新背景出现可能使原来的表情获得另一层含义
+
+# 3. 导演意图
+intentions:
+  - 交换观察立场
+  - 揭示人物背后的另一方
+  - 在镜内重建方向
+  - 表现对峙中的立场变化
+  - 衔接相对两侧的机位
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 紧张
+    - 惊讶
+
+  narrative:
+    - 摊牌
+    - 反转
+
+  psychology:
+    - 动摇
+    - 确认
+
+  relationship:
+    - 对峙
+    - 信任破裂
+
+  rhythm:
+    - 持续
+    - 递进
+
+  style:
+    - 剧情
+    - 悬疑
+
+  scene:
+    - 双人
+    - 会面
+
+  emotional_arc:
+    - 僵持到反转
+    - 怀疑到确认
+
+# 5. 执行参数
+parameters:
+  direction: 以人物为圆心由左侧面经正面绕至右侧面
+  speed: 平稳通过正面，接近另一侧时逐渐减速
+  stability: 固定半径和机位高度，镜头始终指向人物
+  start_shot: 左侧面中景，原观察侧地标可辨
+  end_shot: 右侧面中景，另一侧环境关系清楚
+  focal_length: 固定全画幅等效35毫米焦距
+  duration_reference: 5-8秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 换边能让观众获得新信息
+    - 半圈路径和落幅已核实
+    - 中途能连续看清人物或地标
+
+  avoid:
+    - 仅有单侧场景资料且无法确认反面
+    - 遮挡会抹掉换边过程
+    - 人物正面出现会过早泄露身份
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 轴线重建
+    - 双人同框
+    - 视线调度
+    - 深景深
+
+  alternatives:
+    - 弧线移动
+    - 正反打
+    - 横向移动
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    从人物左侧面中景起幅，
+    摄影机沿水平半圆经人物正面平稳绕至右侧面。
+    保持环绕半径、机位高度与焦距不变，
+    让人物始终留在画面中心，
+    另一侧环境完整显露后停稳。
+
+  en: >
+    Begin in a medium shot of the subject’s left profile. Orbit
+    smoothly through 180 degrees across the front to the right
+    profile. Maintain a constant radius, height and focal
+    length, keeping the subject centered. Settle as the opposite
+    side of the space comes fully into view.

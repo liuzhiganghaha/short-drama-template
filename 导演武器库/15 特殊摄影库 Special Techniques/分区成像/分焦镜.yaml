@@ -1,0 +1,112 @@
+id: SPECIAL_002
+name: 分焦镜
+english_name: Split Diopter
+category: 特殊摄影
+subcategory: 分区成像
+
+# 1. 技巧定义
+definition: >
+  在镜头前局部加装近摄镜，让画面不同区域分别对准近处和远处的主体。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 近区和远区各自有清晰平面
+    - 两区之间可能存在虚化接缝
+    - 中间距离的物体未必清楚
+  psychological:
+    - 观众可同时比较两处行为
+    - 前方人物不知情会放大焦虑
+    - 视线在两层间自主往返
+
+# 3. 导演意图
+intentions:
+  - 同时呈现证据和反应
+  - 让观众先看见危险
+  - 比较远近动作的时差
+  - 维持同一时刻的空间关系
+  - 制造难以避开的对峙
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 紧张
+    - 不安
+
+  narrative:
+    - 知情差
+    - 监视
+
+  psychology:
+    - 怀疑
+    - 警觉
+
+  relationship:
+    - 隐瞒
+    - 对峙
+
+  rhythm:
+    - 持续
+    - 蓄力
+
+  style:
+    - 悬疑
+    - 犯罪
+
+  scene:
+    - 室内
+    - 群戏
+
+  emotional_arc:
+    - 安静到紧张
+    - 未知到发现
+
+# 5. 执行参数
+parameters:
+  direction: 左侧近区放置近摄镜片，右侧对准远处主体
+  speed: 两人错开动作节拍，视线可在两层之间转换
+  stability: 锁定机位，分界藏在低反差暗部，人物留在各自清晰区
+  start_shot: 近处人物在左，右侧远处人物同时清晰
+  end_shot: 保留双层构图，两人均不跨过光学交界
+  focal_length: 主镜焦距固定并对焦远处，按近处物距选择附加镜度数
+  duration_reference: 4-7秒，留够先后观察两人的时间
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 近远主体分别落在不同画区
+    - 自然边界能遮住接缝
+    - 两层必须同时可读
+
+  avoid:
+    - 人物频繁横跨接缝
+    - 两主体在画面重叠
+    - 整段纵深都必须清晰
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 固定镜头
+    - 前后景调度
+    - 分割构图
+    - 知情差
+
+  alternatives:
+    - 深景深
+    - 移焦
+    - 插入镜头
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    用分区近摄镜把画面左侧的近景主体和右侧的远景主体同时拍清楚。
+    固定机位，
+    让光学交界沿低反差的暗部延伸，
+    两名主体的动作始终留在各自清晰区内。
+
+  en: >
+    Use a split-field diopter to keep a near subject on the left
+    and a distant subject on the right sharp at once. Lock the
+    camera, conceal the split in a low-contrast shadow, and keep
+    each subject’s movement within its own focus zone.

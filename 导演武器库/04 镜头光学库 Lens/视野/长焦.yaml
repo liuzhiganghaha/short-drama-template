@@ -1,0 +1,114 @@
+id: LENS_003
+name: 长焦
+english_name: Telephoto
+category: 镜头光学
+subcategory: 视野
+
+# 1. 技巧定义
+definition: >
+  采用较长焦距收窄视野，在较远机位仍取得足够的主体占幅。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 同机位取景范围缩小
+    - 远距离拍摄减弱近远尺度差
+    - 横过的前景易反复遮挡主体
+  psychological:
+    - 远距观察带来疏离
+    - 层次密集形成拥挤感
+    - 隔物观看容易产生窥视感
+
+# 3. 导演意图
+intentions:
+  - 隔人群观察
+  - 强调孤立人物
+  - 压紧前后层次
+  - 保留远距视点
+  - 筛去环境干扰
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 孤独
+    - 紧张
+
+  narrative:
+    - 监视
+    - 寻找
+
+  psychology:
+    - 搜寻
+    - 怀疑
+
+  relationship:
+    - 错过
+    - 疏离
+    - 孤立
+
+  rhythm:
+    - 克制
+    - 缓慢
+
+  style:
+    - 都市
+    - 悬疑
+
+  scene:
+    - 人群
+    - 站台
+
+  emotional_arc:
+    - 拥挤到孤立
+    - 未知到发现
+
+# 5. 执行参数
+parameters:
+  direction: 从较远机位沿无遮挡视线朝向人物
+  speed: 机位固定，随人物轻微移动跟焦
+  stability: 机身稳固，双眼持续清晰
+  start_shot: 中近景，人物与前后景层次紧密
+  end_shot: 中近景，主体清晰，遮挡关系可辨
+  focal_length: 全画幅等效135毫米长焦，焦距保持不变
+  duration_reference: 3-6秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 存在足够退距
+    - 背景层次需要视觉贴近
+    - 远处目标具有可见通道
+
+  avoid:
+    - 实墙遮断视线
+    - 拍摄距离不足
+    - 必须强调向镜头逼近的透视变化
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 浅景深
+    - 前景遮挡
+    - 侧面跟拍
+    - 窥视视角
+
+  alternatives:
+    - 标准镜头
+    - 近景
+    - 光学变焦
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    摄影机退至较远位置，
+    使用全画幅等效一百三十五毫米长焦镜头拍摄人物中近景。
+    稳定跟焦人物眼睛，
+    让前后层次在画面中显得紧密，
+    保留真实的遮挡关系。
+
+  en: >
+    Position the camera well back and use a 135 mm full-frame
+    equivalent telephoto lens for a medium close-up. Track focus
+    steadily on the eyes, keeping depth layers visually compressed
+    while preserving natural occlusion.

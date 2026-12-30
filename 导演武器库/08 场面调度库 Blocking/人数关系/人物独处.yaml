@@ -1,0 +1,114 @@
+id: BLOCK_006
+name: 人物独处
+english_name: Solitary Staging
+category: 场面调度
+subcategory: 人数关系
+
+# 1. 技巧定义
+definition: >
+  安排一名人物独自使用已建立的场景空间，保留他与周围环境的实际距离。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 动作只来自一个主体
+    - 相邻位置持续空着
+    - 人物目光和声音缺少画内回应
+  psychological:
+    - 观众可能意识到原有陪伴的消失
+    - 空处会引起对另一人的期待
+    - 独自完成习惯动作容易显出失落
+
+# 3. 导演意图
+intentions:
+  - 表现被抛弃
+  - 表现独立选择
+  - 呈现等待
+  - 显出日常习惯改变
+  - 保留离别余韵
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 孤独
+    - 失落
+
+  narrative:
+    - 被抛弃
+    - 告别
+
+  psychology:
+    - 空落
+    - 留恋
+
+  relationship:
+    - 分离
+    - 独处
+    - 孤立
+
+  rhythm:
+    - 缓慢
+    - 停留
+
+  style:
+    - 文艺
+    - 写实
+
+  scene:
+    - 独处
+    - 室内
+
+  emotional_arc:
+    - 热闹到冷清
+    - 期待到落空
+
+# 5. 执行参数
+parameters:
+  direction: 从独立观察点朝空置空间中的人物取景
+  speed: 人物自然收住动作，随后停留
+  stability: 固定距离和构图，保留连续空处
+  start_shot: 单人远景，人物占幅较小
+  end_shot: 单人远景，空处依然无人进入
+  focal_length: 35mm定焦，环境轮廓清楚
+  duration_reference: 5-9秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 剧情允许人物独处
+    - 空间曾有共同用途
+    - 无回应本身具有意义
+
+  avoid:
+    - 原戏明确他人仍在近旁
+    - 空位没有可理解的用途
+    - 过远距离丢失决定性动作
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 负空间
+    - 环境音强化
+    - 缓慢拉远
+    - 延长停留
+
+  alternatives:
+    - 独立单人镜头
+    - 以物代人
+    - 画外隐藏
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    采用稳定的单人远景，
+    让人物独自占据画面中的一小部分，
+    保留周围连续的空置空间。
+    人物动作结束后保持原有距离和构图，
+    让空处继续留在画面内。
+
+  en: >
+    Hold a steady long shot of a lone figure occupying a small
+    part of the image, surrounded by uninterrupted empty space.
+    Keep the same distance and composition after the action ends,
+    leaving the vacant area in view.

@@ -1,0 +1,114 @@
+id: COMP_004
+name: 框中框
+english_name: Frame within a Frame
+category: 构图
+subcategory: 边界
+
+# 1. 技巧定义
+definition: >
+  利用现有场景边界在画幅中形成第二层框线，将主体限定在内框之中。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 内外形成两层边界
+    - 主体可用空间缩小
+    - 靠近框线会改变可见范围
+  psychological:
+    - 观众容易注意被围住的人
+    - 狭窄内框可增强受困感
+    - 框内外的距离能暗示旁观立场
+
+# 3. 导演意图
+intentions:
+  - 表现受困
+  - 强化心理压力
+  - 突出空间归属
+  - 隐藏人物局部
+  - 划分内外关系
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 压抑
+    - 恐惧
+
+  narrative:
+    - 受困
+    - 监视
+
+  psychology:
+    - 焦虑
+    - 戒备
+
+  relationship:
+    - 压制
+    - 孤立
+    - 隔阂
+
+  rhythm:
+    - 蓄力
+    - 递进
+
+  style:
+    - 惊悚
+    - 悬疑
+
+  scene:
+    - 门口
+    - 室内
+
+  emotional_arc:
+    - 自由到受困
+    - 平静到不安
+
+# 5. 执行参数
+parameters:
+  direction: 从近处开口朝内框深处取景
+  speed: 人物由远及近，靠近边缘前减速
+  stability: 固定外框与内框的相对位置
+  start_shot: 远景，内框完整围住远处人物
+  end_shot: 全景，人物靠近，眼睛与手势不被框线切断
+  focal_length: 35mm定焦，跟焦人物并保留内框轮廓
+  duration_reference: 5-8秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 现场有可用开口
+    - 人物进退改变内框关系
+    - 内外空间意义不同
+
+  avoid:
+    - 内框边缘遮断关键动作
+    - 内框太小读不清表情
+    - 现场不存在可用框线
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 缓慢推镜
+    - 低调照明
+    - 固定镜头
+    - 临界跨步
+
+  alternatives:
+    - 分割构图
+    - 前景占据
+    - 窥视视角
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    通过现场已有的开口取景，
+    用近处边缘在外画框之内围出第二层边界。
+    让主体在内框中由远及近，
+    持续保持内框轮廓可辨，
+    眼睛和关键手势不被边缘截断。
+
+  en: >
+    Frame through an existing opening so its near edges form a
+    second frame inside the image. Let the subject approach within
+    it, keeping the inner border visible and clear of the eyes and
+    key gestures.

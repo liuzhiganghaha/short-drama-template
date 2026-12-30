@@ -1,0 +1,115 @@
+id: EDIT_003
+name: 跳切
+english_name: Jump Cut
+category: 剪辑
+subcategory: 时间省略
+
+# 1. 技巧定义
+definition: >
+  在相近机位和构图之间直接删减动作过程，使主体的位置或姿态形成清晰跳变。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 背景参照大致重合
+    - 主体位置突然改变
+    - 动作阶段出现明显缺口
+  psychological:
+    - 打破流畅预期
+    - 强化时间断裂感
+    - 累积重复行为的焦躁或荒诞
+
+# 3. 导演意图
+intentions:
+  - 压缩徒劳尝试
+  - 表现记忆缺口
+  - 制造节拍顿挫
+  - 对比连续失败
+  - 突出突然变化
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 烦躁
+    - 荒诞
+    - 挫败
+
+  narrative:
+    - 赶工
+    - 时间流逝
+    - 失败
+
+  psychology:
+    - 失控
+    - 麻木
+
+  relationship:
+    - 独处
+    - 竞争
+
+  rhythm:
+    - 断续
+    - 压缩
+
+  style:
+    - 喜剧
+    - 心理剧
+
+  scene:
+    - 案头
+    - 室内
+
+  emotional_arc:
+    - 忍耐到烦躁
+    - 忙乱到错愕
+
+# 5. 执行参数
+parameters:
+  direction: 保持观察方向不变，沿时间向前删去动作中段
+  speed: 保留片段按常速播放，以切点间隔控制跳变节奏
+  stability: 锁定机位与构图，让背景线条逐次重合
+  start_shot: 中景，主体起始姿态完整
+  end_shot: 同一中景，主体停在明确的结束姿态
+  focal_length: 全段锁定焦距，保持背景尺度不变
+  duration_reference: 每段0.5-2秒，结束姿态留1-2秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 机位相近且有稳定背景
+    - 姿态变化清楚
+    - 希望观众察觉省略
+
+  avoid:
+    - 需要完整受力过程
+    - 跳变像无意漏帧
+    - 对白缺字改变语义
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 固定镜头
+    - 中景
+    - 触点拟音
+    - 视觉呼应
+
+  alternatives:
+    - 快动作
+    - 时间跳跃
+    - 动作匹配
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    锁定相机位置、焦距与构图，
+    在同一段动作中直接删去几段中间过程。
+    各切点的背景轮廓保持重合，
+    主体姿态与位置逐次跳变，
+    最后停在完整的结束姿态上。
+
+  en: >
+    Lock the camera position, focal length and framing. Remove
+    several intervals from a single continuous action with direct
+    cuts. Keep the background aligned as the subject jumps between
+    positions and poses, ending on the completed gesture.

@@ -1,0 +1,115 @@
+id: COMP_009
+name: 双人同框
+english_name: Two-Shot
+category: 构图
+subcategory: 人物数量
+
+# 1. 技巧定义
+definition: >
+  在同一连续画面中呈现两名人物，保留彼此的距离、行动和反馈。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 两张脸可以同时读取
+    - 身体间隙随走位改变
+    - 动作先后由同一时间尺度呈现
+  psychological:
+    - 观众能自行比较谁先动摇
+    - 共同空间使亲疏更直观
+    - 没有切镜提示时细小的回应更值得寻找
+
+# 3. 导演意图
+intentions:
+  - 保留对手反应
+  - 比较行动时差
+  - 交代身体距离
+  - 观察共同完成的动作
+  - 让沉默参与对话
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 亲切
+    - 紧张
+
+  narrative:
+    - 交谈
+    - 试探
+
+  psychology:
+    - 放松
+    - 戒备
+
+  relationship:
+    - 陪伴
+    - 对峙
+    - 隔阂
+    - 疏离
+    - 信任
+
+  rhythm:
+    - 连续
+    - 平稳
+
+  style:
+    - 写实
+    - 爱情
+
+  scene:
+    - 双人
+    - 对话
+
+  emotional_arc:
+    - 陌生到熟悉
+    - 亲近到疏离
+
+# 5. 执行参数
+parameters:
+  direction: 平视两人相对的位置
+  speed: 跟随双方动作节奏连续呈现
+  stability: 稳住两张脸与手势范围
+  start_shot: 双人中景，两人视线相向
+  end_shot: 双人中景，完整保留对方回应
+  focal_length: 40mm定焦，双方眼睛与手势均可辨
+  duration_reference: 5-8秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 反应比台词更早发生
+    - 两人共同持物
+    - 两人动作需要同时比较
+
+  avoid:
+    - 一人的表情必须保密
+    - 两人脸部相互遮挡
+    - 景别太宽而看不清关键细节
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 中景
+    - 平视
+    - 共同持物
+    - 深景深
+
+  alternatives:
+    - 正反打
+    - 过肩镜头
+    - 独立单人镜头
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    以平视双人中景同时容纳两人的面部和手势，
+    保留相向的视线空间。
+    两人动作交替时保持连续取景和足够景深，
+    让发起动作与对方的回应始终同框可见。
+
+  en: >
+    Frame both figures at eye level in a medium two-shot with room
+    between their eyelines and space for gestures. Maintain enough
+    depth of field to see each action and its response together in
+    one continuous take.

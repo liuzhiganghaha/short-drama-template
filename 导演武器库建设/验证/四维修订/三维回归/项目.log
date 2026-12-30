@@ -1,0 +1,35 @@
+test_aliases (__main__.Cases.test_aliases) ... ok
+test_bad_handles (__main__.Cases.test_bad_handles) ... ok
+test_blind (__main__.Cases.test_blind) ... ok
+test_camera_vocabulary (__main__.Cases.test_camera_vocabulary) ... ok
+test_catalog (__main__.Cases.test_catalog) ... ok
+test_directing_styles (__main__.Cases.test_directing_styles) ... ok
+test_edit_sheet (__main__.Cases.test_edit_sheet) ... ok
+test_extract (__main__.Cases.test_extract) ... ok
+test_field_filter (__main__.Cases.test_field_filter) ... ok
+test_groups (__main__.Cases.test_groups) ... ok
+test_independent_director (__main__.Cases.test_independent_director) ... ok
+test_link (__main__.Cases.test_link) ... ok
+test_missing_field (__main__.Cases.test_missing_field) ... ok
+test_modules (__main__.Cases.test_modules) ... ok
+test_music (__main__.Cases.test_music) ... ok
+test_partial_edit (__main__.Cases.test_partial_edit) ... ok
+test_performance_and_light (__main__.Cases.test_performance_and_light) ... ok
+test_real_source_if_available (__main__.Cases.test_real_source_if_available) ... ok
+test_reference_map (__main__.Cases.test_reference_map) ... ok
+test_repeated_line (__main__.Cases.test_repeated_line) ... ok
+test_scene_heading (__main__.Cases.test_scene_heading) ... ok
+test_screen (__main__.Cases.test_screen) ... ok
+test_screenplay_exit (__main__.Cases.test_screenplay_exit) ... ok
+test_script_music (__main__.Cases.test_script_music) ... ok
+test_sequence (__main__.Cases.test_sequence) ... ok
+test_shot (__main__.Cases.test_shot) ... ok
+test_speaker (__main__.Cases.test_speaker) ... ok
+test_style_handoff (__main__.Cases.test_style_handoff) ... ok
+test_style_view (__main__.Cases.test_style_view) ... ok
+test_total (__main__.Cases.test_total) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 7.825s
+
+OK

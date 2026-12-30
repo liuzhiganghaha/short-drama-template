@@ -1,0 +1,103 @@
+id: COMP_018
+name: 视线余量
+english_name: Looking Room
+category: 构图
+subcategory: 空间分配
+
+# 1. 技巧定义
+definition: >
+  按人物实际注视的方向，调节眼前面部轮廓到该侧画边之间的可见空间。
+  先看目光朝哪条边延伸，再决定在这一侧留出多少环境，或有意让人物望向窄边。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 侧脸位置不变，眼睛由低处抬向平视时，视线穿过画边的位置会改变
+    - 保持眼向与人物占幅，横向调整取景就能改变脸前和脑后的空间分配
+    - 目光所向的一侧可以有环境细节，沿线突出的亮点也可能被看作注视目标
+  psychological:
+    - 目光越过画边时，观众可以推测人物正朝哪个方向看
+    - 背后比眼前留得更宽时，观众也可能转去留意身后的动静
+    - 对话两端的眼向与高度能对上时，即使分开取景也便于跟上接话的人
+
+# 3. 导演意图
+intentions:
+  - 让观众读出人物是在看手边还是看向画外
+  - 单独拍听者时保留交谈对象的方向
+  - 让答话前的抬眼在原画框内完成
+  - 按剧情选择把更多空间留给眼前或身后
+  - 换画幅后保住目光所向和仍需辨认的手势
+
+# 4. 多维度检索标签
+tags:
+
+  emotion: []
+
+  narrative:
+    - 交谈
+
+  psychology: []
+
+  relationship: []
+
+  rhythm:
+    - 连续
+
+  style:
+    - 日常
+
+  scene:
+    - 对话
+    - 双人
+
+  emotional_arc: []
+
+# 5. 执行参数
+parameters:
+  direction: 从听者侧前方取景，听者在画左，交谈对象坐在画右边界之外，双方眼高相近
+  speed: 取景不追眼，给听者从垂眼到看定对方再开口的实际时间
+  stability: 按抬眼后的方向定好右侧余量，垂眼时也保留眼睛和手中纸页的上沿
+  start_shot: 单人中近景，听者垂眼看纸，右侧能看到一段墙面纹理
+  end_shot: 同一中近景，听者抬眼望向画右的对方，开口时鼻尖和右框之间仍有一段墙面
+  focal_length: 按侧脸轮廓和持纸高度选取视角，本例焦距不变
+  duration_reference: 从画外原句尚未说完时起拍，留到听者抬眼看定并接上自己的第一个字
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 人物注视的方向明确，观众需要跟上注意对象的变化
+    - 对话双方分开取景，位置和视线高度可以相互核对
+    - 能按交付画幅检查垂眼和抬眼两种状态
+  avoid:
+    - 人物直视镜头，当前没有明确的侧向目光
+    - 为留出眼前空间会裁掉另一侧不可缺少的动作
+    - 同一方向有多个可能对象，剧情要求此刻准确指认其中一个且没有其他依据
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 中近景
+    - 独立单人镜头
+    - 视线调度
+    - 正反打
+  alternatives:
+    - 双人同框
+    - 过肩镜头
+    - 视线匹配
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    从侧前方拍听者的单人中近景，听者在画左，垂眼看手里的纸，纸页上沿入画。
+    画右留一段有纹理的墙面，对方坐在右框外，与听者眼高相近。
+    对方说到句尾时，听者从纸上抬眼，看定画右的对方再开口。
+    保持画框和焦距不变，鼻尖与右框之间始终看得见墙面，画外人不入画。
+
+  en: >
+    Frame the listener from a front three-quarter angle in a medium close-up on screen left,
+    looking down at a sheet of paper with its top edge in view.
+    Leave a stretch of textured wall on the right. The speaker sits offscreen right
+    at a similar eye level. As the line ends, the listener looks up from the page,
+    fixes their gaze on the speaker, then begins to reply.
+    Hold the framing and focal length, keeping wall visible between the nose
+    and the right edge and the other person out of frame.

@@ -1,0 +1,68 @@
+[
+  {
+    "命令": [
+      "导演武器库/导演意图索引/拍法.py",
+      "--帮助"
+    ],
+    "退出": 2,
+    "标准错误": "-空单 | --查询 查询 | --展开 展开 | --查词 查词 | --关系 关系 | --条件 条件 | --找词 找词 | --预检 预检 | --登记图片 图档 [图档 ...]]\n             [--比对图片 图档 [图档 ...]] [--维度 维度] [--基于 基于] [--层 {L1,L2,L3}]\n             [--核对采用 核对采用] [--镜次 镜次] [--数量 数量] [--案例] [--正文] [--仅已核实] [--调试]\n             [--扩展] [--全匹配]\n             [词 ...]\n拍法.py: error: unrecognized arguments: --帮助\n",
+    "字符": 0
+  },
+  {
+    "命令": [
+      "导演武器库/导演意图索引/拍法.py",
+      "--help"
+    ],
+    "退出": 0,
+    "标准错误": "",
+    "字符": 953
+  },
+  {
+    "命令": [
+      ".agents/skills/ai-director/scripts/武器库.py",
+      "--帮助"
+    ],
+    "退出": 2,
+    "标准错误": "]\n             [--比对图片 图档 [图档 ...]] [--维度 维度] [--基于 基于] [--层 {L1,L2,L3}]\n             [--核对采用 核对采用] [--镜次 镜次] [--数量 数量] [--案例] [--正文] [--仅已核实] [--调试]\n             [--扩展] [--全匹配]\n             [词 ...]\n拍法.py: error: unrecognized arguments: --帮助\n未取得结果。核对输入，或读 /Users/liuzhigang/Desktop/短剧/short-drama-template/导演武器库/导演意图索引/三层调用.md 及共享专业资料。\n",
+    "字符": 0
+  },
+  {
+    "命令": [
+      ".agents/skills/ai-director/scripts/武器库.py",
+      "--help"
+    ],
+    "退出": 0,
+    "标准错误": "",
+    "字符": 953
+  },
+  {
+    "命令": [
+      ".agents/skills/ai-director/scripts/武器库.py",
+      "--精简",
+      "--help"
+    ],
+    "退出": 1,
+    "标准错误": ".raw_decode(s, idx=_w(s, 0).end())\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/liuzhigang/.pyenv/versions/3.11.0/lib/python3.11/json/decoder.py\", line 355, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n",
+    "字符": 0
+  },
+  {
+    "命令": [
+      ".agents/skills/ai-director/scripts/武器库.py",
+      "--精简",
+      "-h"
+    ],
+    "退出": 1,
+    "标准错误": ".raw_decode(s, idx=_w(s, 0).end())\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/liuzhigang/.pyenv/versions/3.11.0/lib/python3.11/json/decoder.py\", line 355, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n",
+    "字符": 0
+  },
+  {
+    "命令": [
+      ".agents/skills/ai-director/scripts/武器库.py",
+      "--精简",
+      "--帮助"
+    ],
+    "退出": 2,
+    "标准错误": "]\n             [--比对图片 图档 [图档 ...]] [--维度 维度] [--基于 基于] [--层 {L1,L2,L3}]\n             [--核对采用 核对采用] [--镜次 镜次] [--数量 数量] [--案例] [--正文] [--仅已核实] [--调试]\n             [--扩展] [--全匹配]\n             [词 ...]\n拍法.py: error: unrecognized arguments: --帮助\n未取得结果。核对输入，或读 /Users/liuzhigang/Desktop/短剧/short-drama-template/导演武器库/导演意图索引/三层调用.md 及共享专业资料。\n",
+    "字符": 0
+  }
+]

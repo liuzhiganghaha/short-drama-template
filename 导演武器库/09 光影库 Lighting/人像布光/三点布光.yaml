@@ -1,0 +1,112 @@
+id: LIGHT_009
+name: 三点布光
+english_name: Three-Point Lighting
+category: 光影
+subcategory: 人像布光
+
+# 1. 技巧定义
+definition: >
+  用主光确定造型方向，用补光控制暗面层次，再用后方轮廓光分开主体和背景。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 主光形成明暗结构
+    - 补光改变阴影密度
+    - 轮廓光描出与背景相接的外缘
+  psychological:
+    - 稳定的造型帮助观众持续辨认面孔
+    - 受控反差能强调人物的精神状态
+    - 清晰外缘减少背景对视线的干扰
+
+# 3. 导演意图
+intentions:
+  - 塑造面部体积
+  - 保持暗侧眼神可辨
+  - 分离近似色主体
+  - 统一对话覆盖
+  - 追踪走位中的光线连续
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 平静
+    - 期待
+
+  narrative:
+    - 交谈
+    - 谈判
+
+  psychology:
+    - 专注
+    - 戒备
+
+  relationship:
+    - 平等
+    - 对峙
+
+  rhythm:
+    - 平稳
+    - 持续
+
+  style:
+    - 剧情
+    - 写实
+
+  scene:
+    - 会面
+    - 对话
+
+  emotional_arc:
+    - 陌生到熟悉
+    - 试探到摊牌
+
+# 5. 执行参数
+parameters:
+  direction: 主光从前侧上方照入，对侧弱补光，侧后上方勾边
+  speed: 人物轻缓转身，保留光影过渡
+  stability: 光源固定，主光强于补光，肩发边缘不过曝
+  start_shot: 中近景，脸部明暗与肩部亮边可辨
+  end_shot: 中近景，转身后面部仍有体积感
+  focal_length: 65mm定焦，保留头肩轮廓
+  duration_reference: 4-6秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 主次人物和观察方向明确
+    - 暗面与轮廓需分别控制
+    - 可用实景光或反射承担布光功能
+
+  avoid:
+    - 轮廓亮边缺乏光源依据
+    - 补光强度抵消主光方向
+    - 反打时光源随摄影机翻面
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 中近景
+    - 正反打
+    - 过肩镜头
+    - 跟焦
+
+  alternatives:
+    - 侧光
+    - 逆光
+    - 高调照明
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    从人物前侧上方布置柔和主光，
+    在对侧用较弱的补光托住面部暗部，
+    从侧后上方勾出发丝和肩线。
+    人物轻微转身时保留主光方向、面部立体感和轮廓细节。
+
+  en: >
+    Place a soft key high and to one side in front of the subject,
+    a weaker fill opposite, and a rim light high behind to outline
+    hair and shoulders. Keep the key direction fixed through a
+    slight turn, preserving facial modeling and edge detail.

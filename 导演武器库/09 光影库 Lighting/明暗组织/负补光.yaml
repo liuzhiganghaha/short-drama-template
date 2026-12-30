@@ -1,0 +1,104 @@
+id: LIGHT_013
+name: 负补光
+english_name: Negative Fill
+category: 光影
+subcategory: 明暗组织
+
+# 1. 技巧定义
+definition: >
+  在主体与浅墙等反光面之间放置低反射的黑旗或黑布，
+  减少从该方向返回暗面的光，局部拉开明暗层次。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 主光和曝光不动，挡去墙面回光后，背光侧脸颊变暗，受光侧仍保留原有亮度
+    - 从人物位置看，黑面遮住的亮墙越多，来自这面墙的补光就越少
+    - 眼窝和脸颊接收回光的角度不同，颊部有层次时仍需另看眼球转动是否可辨
+  psychological:
+    - 颊面明暗随头部朝向变化，便于分辨人物只抬眼还是已经转头
+    - 暗侧虹膜和眼白的分界仍清楚，观众更容易追踪目光落点
+    - 背景保持原亮度，人物转脸时较少让人误以为房间的光源发生了变化
+
+# 3. 导演意图
+intentions:
+  - 在明亮房间里恢复被白墙反光冲淡的面部起伏
+  - 保留听者先移目光再转头的先后次序
+  - 让暗侧眼睛仍能交代对话对象的方向
+  - 控制近景暗面的亮度而保留窗边和背景的日照感
+  - 换机位后接回同一朝向下的脸颊层次
+
+# 4. 多维度检索标签
+tags:
+
+  emotion: []
+
+  narrative:
+    - 交谈
+
+  psychology: []
+
+  relationship: []
+
+  rhythm: []
+
+  style:
+    - 写实
+
+  scene:
+    - 窗边
+    - 对话
+
+  emotional_arc: []
+
+# 5. 执行参数
+parameters:
+  direction: 窗光从画左前方照入，画右侧黑旗隔在浅墙与听者之间，避开窗光直达脸部的路径
+  speed: 拍前按抬眼和转头两个位置调好黑旗，拍摄中固定，让动作按原来的气口走
+  stability: 保持曝光和窗光方向，检查两处头位的暗侧眼睛、颊部过渡和背景亮度
+  start_shot: 近景，听者垂眼看桌面，画右脸颊略暗，眼睑边缘可辨
+  end_shot: 同一近景，目光先抬向画右的说者，脸随后略转，两眼仍能辨出视线方向
+  focal_length: 以转头后仍容得下双眼和下颌的近景选焦距，检查画边及反射里是否露旗
+  duration_reference: 从原句中引人抬眼的字前起，到目光落稳、头部转动结束为止
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 固定主光与曝光试放黑旗，背光侧脸颊随遮挡变暗，窗侧亮面基本不变
+    - 浅墙或桌面回光确实削弱了人物转脸时的明暗层次
+    - 画外能安放吸光面，人物走位和对手视线不受遮挡
+
+  avoid:
+    - 暗侧本已看不清瞳孔或嘴角，减去回光会丢掉关键反应
+    - 黑旗切进主光，在人物转头时扫出一道与现场不符的硬影
+    - 黑面或支架出现在镜片、玻璃倒影或反打画面里
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 柔光
+    - 近景
+    - 视线调度
+    - 正反打
+
+  alternatives:
+    - 侧光
+    - 三点布光
+    - 高调照明
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    固定近景，听者垂眼看桌面。窗光从画左前方照入，画右的黑旗留在画外，
+    只收掉一部分浅墙回光，右侧脸颊稍暗，眼睑和虹膜仍清楚。
+    听到原句中的关键词，听者先抬眼看向画右的说者，随后才略转头。
+    保持曝光和背景亮度，脸上的明暗随转动自然变化，停在视线落稳处。
+
+  en: >
+    Hold a close-up of the listener looking down at the table. Window light falls from
+    the front left of the frame. An offscreen black flag on frame right cuts some bounce from
+    the pale wall, leaving the cheek on that side slightly darker with the eyelid
+    and iris still distinct. On the cue word in the original line, the listener looks
+    up toward the speaker at frame right, then turns their head slightly.
+    Keep exposure and background brightness steady. Let the shading follow the turn
+    and hold until the gaze settles.

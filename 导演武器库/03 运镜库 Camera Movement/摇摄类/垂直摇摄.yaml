@@ -1,0 +1,114 @@
+id: CAM_MOV_005
+name: 垂直摇摄
+english_name: Tilt
+category: 运镜
+subcategory: 摇摄类
+
+# 1. 技巧定义
+definition: >
+  机身位置固定，镜头绕水平横轴向上或向下转动，依次取入不同高度的信息。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 上下层次依次出现
+    - 相机高度不变
+    - 目标在画内纵向移动
+  psychological:
+    - 局部先出现制造猜测
+    - 向上寻找强化高度感
+    - 落幅完成身份确认
+
+# 3. 导演意图
+intentions:
+  - 揭示人物身份
+  - 展示垂直尺度
+  - 连接手与脸
+  - 引导上下视线
+  - 强调高度差
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 好奇
+    - 震撼
+
+  narrative:
+    - 登场
+    - 信息揭示
+    - 身份揭示
+
+  psychology:
+    - 猜测
+    - 确认
+
+  relationship:
+    - 陌生
+    - 压制
+
+  rhythm:
+    - 渐进
+    - 连续
+
+  style:
+    - 悬疑
+    - 史诗
+
+  scene:
+    - 门口
+    - 厅堂
+
+  emotional_arc:
+    - 局部到全貌
+    - 未知到确认
+
+# 5. 执行参数
+parameters:
+  direction: 固定机位，绕水平横轴由下向上仰摇
+  speed: 缓慢上摇，接近面部时减速
+  stability: 保持水平方向稳定
+  start_shot: 局部近景，人物脚下与小腿入画
+  end_shot: 面部近景，停在双眼清晰的位置
+  focal_length: 全画幅等效50-70毫米，焦距保持不变
+  duration_reference: 3-5秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 上下信息有明确次序
+    - 机位可看清全程
+    - 落幅需要强调目标
+
+  avoid:
+    - 必须实际越过遮挡
+    - 身份不能提前揭示
+    - 上下两处需要同时比较
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 低机位
+    - 预置焦点
+    - 触点拟音
+    - 延迟揭示
+
+  alternatives:
+    - 垂直升降
+    - 摇臂升降
+    - 视线匹配
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    摄影机固定在同一位置，
+    绕水平横轴由下向上缓慢仰摇，
+    保持焦距和水平方向不变。
+    取景从人物脚下沿身体逐步移至面部，
+    落在双眼处平稳停住。
+
+  en: >
+    Tilt slowly upward around a fixed horizontal axis, maintaining
+    focal length and horizontal orientation. Start at the
+    subject’s feet, follow the body upward and ease to a steady
+    stop with the eyes in focus.

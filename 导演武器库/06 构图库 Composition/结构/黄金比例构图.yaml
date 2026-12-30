@@ -1,0 +1,113 @@
+id: COMP_014
+name: 黄金比例构图
+english_name: Golden Section Composition
+category: 构图
+subcategory: 结构
+
+# 1. 技巧定义
+definition: >
+  以近似三十八比六十二的分割关系安排主体位置和周围空间。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 主体重心略偏离中央
+    - 画面形成大小不同的两块区域
+    - 宽侧可容纳视线或动作
+  psychological:
+    - 观众既能辨认主体也能观察环境
+    - 适度偏移使目光在两区间移动
+    - 宽侧空间能建立方向预期
+
+# 3. 导演意图
+intentions:
+  - 平衡人物与环境
+  - 安排双重视觉重心
+  - 保留动作方向
+  - 衔接相近构图
+  - 控制留白尺度
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 平静
+    - 期待
+
+  narrative:
+    - 观察
+    - 等待
+
+  psychology:
+    - 放松
+    - 专注
+
+  relationship:
+    - 同行
+    - 陪伴
+
+  rhythm:
+    - 平稳
+    - 舒缓
+
+  style:
+    - 文艺
+    - 古典
+
+  scene:
+    - 观察
+    - 会面
+
+  emotional_arc:
+    - 紧张到放松
+    - 等待到相遇
+
+# 5. 执行参数
+parameters:
+  direction: 向主体动作方向小幅修正取景
+  speed: 低速微调，动作落稳时停止
+  stability: 维持画幅宽度约三十八比六十二的分区
+  start_shot: 中景，人物重心距一侧约百分之三十八
+  end_shot: 中景，宽侧容纳完整手势和视线
+  focal_length: 50mm定焦，保持原有主体尺度
+  duration_reference: 3-6秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 主体和周围空间都重要
+    - 画面已有可用分界
+    - 运动范围较小
+
+  avoid:
+    - 追求精确比例损失表演
+    - 竖幅裁掉主要关系
+    - 需要明显失衡感
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 平视
+    - 标准镜头
+    - 中景
+    - 引导线
+
+  alternatives:
+    - 三分法
+    - 对称构图
+    - 负空间
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    沿画幅宽度约百分之三十八的位置安排主体重心，
+    将较宽一侧留给视线与环境。
+    平稳微调取景，
+    保持两侧约三十八比六十二的分量，
+    完整容纳人物的动作。
+
+  en: >
+    Set the subject's visual center about thirty-eight percent
+    across the frame, leaving the wider side for gaze and setting.
+    Make subtle, smooth framing adjustments to preserve the
+    approximate 38:62 division and keep the full gesture visible.

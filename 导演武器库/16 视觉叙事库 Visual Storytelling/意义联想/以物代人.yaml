@@ -1,0 +1,114 @@
+id: VIS_009
+name: 以物代人
+english_name: Absence Through Objects
+category: 视觉叙事
+subcategory: 意义联想
+
+# 1. 技巧定义
+definition: >
+  通过已知归属的物件及其使用痕迹，让没有出现在画面中的人物仍影响当前场面。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 画框保留人物曾经的位置
+    - 熟悉物件替代人物成为重心
+    - 使用痕迹提供时间线索
+  psychological:
+    - 物件会唤起有关人物的具体记忆
+    - 空位强化缺席感
+    - 没有直接表情引导时观众可自行体会余韵
+
+# 3. 导演意图
+intentions:
+  - 表现人物缺席
+  - 保留告别余波
+  - 交代生活习惯
+  - 暗示时间经过
+  - 唤起人物关系
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 思念
+    - 孤独
+
+  narrative:
+    - 告别
+    - 回忆
+
+  psychology:
+    - 怀念
+    - 留恋
+
+  relationship:
+    - 分离
+    - 陪伴
+
+  rhythm:
+    - 缓慢
+    - 停留
+
+  style:
+    - 文艺
+    - 抒情
+
+  scene:
+    - 旧地
+    - 独处
+
+  emotional_arc:
+    - 热闹到冷清
+    - 现实到回忆
+
+# 5. 执行参数
+parameters:
+  direction: 对准惯用物，在原物主所在的一侧保留空位
+  speed: 按原场景节奏停留，环境声自然延续
+  stability: 机位固定，物件保持原使用位置和朝向
+  start_shot: 近景呈现可辨的使用痕迹，物主在画外
+  end_shot: 保持近景与空位，等视线从物件移向空位再切出
+  focal_length: 固定焦距，焦点落在使用痕迹上
+  duration_reference: 3-6秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 物件归属已经建立
+    - 使用痕迹可见
+    - 人物缺席具有剧情意义
+
+  avoid:
+    - 物件归属含混
+    - 观众需要看到人物当前行动
+    - 暗示与真实去向冲突
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 固定镜头
+    - 负空间
+    - 特写
+    - 环境音强化
+
+  alternatives:
+    - 视觉呼应
+    - 象征
+    - 画外隐藏
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    把人物惯用物放在原有使用位置，
+    保持物主在画外。
+    以固定近景呈现可辨的使用痕迹，
+    沿物主曾经所在的方向保留空位，
+    环境声自然延续，
+    稍作停留再切出。
+
+  en: >
+    Keep the owner offscreen and frame the familiar object in its
+    established position. Hold a locked close shot on recognizable
+    wear, leaving space where the owner used to be. Let the
+    ambience continue before cutting away.

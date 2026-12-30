@@ -1,0 +1,114 @@
+id: CAM_MOV_013
+name: 侧面跟拍
+english_name: Side Tracking Shot
+category: 运镜
+subcategory: 跟随类
+
+# 1. 技巧定义
+definition: >
+  摄影机在人物侧方沿平行路线同步运动，使人物与背景产生横向相对位移。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 侧身轮廓连续可见
+    - 背景随步速向后滑动
+    - 多人之间的速度差可见
+  psychological:
+    - 平行移动增强同行感
+    - 速度差暗示关系变化
+    - 持续侧看便于比较动作
+
+# 3. 导演意图
+intentions:
+  - 比较并肩步速
+  - 表现掉队
+  - 追踪交接动作
+  - 展示横向环境
+  - 保留人物体态
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 期待
+    - 失落
+
+  narrative:
+    - 赶路
+    - 掉队
+
+  psychology:
+    - 勉强
+    - 坚定
+
+  relationship:
+    - 同行
+    - 竞争
+
+  rhythm:
+    - 同速
+    - 快速
+
+  style:
+    - 运动
+    - 纪实
+
+  scene:
+    - 街道
+    - 赛场
+    - 追逐
+
+  emotional_arc:
+    - 并肩到分离
+    - 静止到加速
+
+# 5. 执行参数
+parameters:
+  direction: 在人物正侧方沿平行路线跟随
+  speed: 与人物同速
+  stability: 稳定侧向距离与机位高度
+  start_shot: 侧面全景，人物前方留出行动空间
+  end_shot: 侧面全景，人物占幅稳定，背景向后掠过
+  focal_length: 全画幅等效35-50毫米，焦距保持不变
+  duration_reference: 3-7秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 并排行动需要比较
+    - 有横向平行通道
+    - 步伐能传达关系
+
+  avoid:
+    - 侧面障碍持续遮挡
+    - 人物彼此重叠
+    - 要先交代迎面目标
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 全景
+    - 双人同框
+    - 动作匹配
+    - 跟焦
+
+  alternatives:
+    - 正面跟拍
+    - 远景
+    - 横向移动
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    摄影机在人物正侧方沿平行路线同步移动，
+    保持侧向距离、镜头高度和焦距稳定。
+    人物在画面中的大小和位置基本不变，
+    前方留有行进空间，
+    背景平稳向后掠过。
+
+  en: >
+    Track parallel to the subject from the side at a matching
+    speed, maintaining lateral distance, camera height and focal
+    length. Keep the subject nearly fixed in size and position,
+    with lead room ahead and the background flowing smoothly past.

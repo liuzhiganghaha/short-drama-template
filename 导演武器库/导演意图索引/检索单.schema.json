@@ -1,0 +1,1878 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "导演检索单",
+  "type": "object",
+  "properties": {
+    "版本": {
+      "const": "1.0"
+    },
+    "调用方": {
+      "type": "string",
+      "minLength": 1
+    },
+    "示例性质": {
+      "type": "string",
+      "minLength": 1
+    },
+    "请求编号": {
+      "type": "string",
+      "minLength": 1
+    },
+    "范围": {
+      "type": "object",
+      "properties": {
+        "序列": {
+          "type": "string",
+          "pattern": "^SEQ_[0-9]{3,}$"
+        },
+        "镜次": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "description": "剧本镜号写入节拍。镜次只指指定 L3 原步骤，填写后本次条件、禁用、同镜全部只约束该镜，规范单改存逐镜。"
+    },
+    "依据": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "编号": {
+            "type": "string",
+            "minLength": 1
+          },
+          "内容": {
+            "type": "string",
+            "minLength": 1
+          },
+          "来源": {
+            "type": "string",
+            "minLength": 1
+          },
+          "类别": {
+            "enum": [
+              "剧情事实",
+              "图片证据",
+              "导演推断",
+              "排演",
+              "未知条件",
+              "模拟证据",
+              "现场实测",
+              "用户要求",
+              "音轨"
+            ]
+          },
+          "图号": {
+            "type": "string",
+            "minLength": 1
+          },
+          "可见区域": {
+            "type": "string",
+            "minLength": 1
+          },
+          "机位": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "未核可空，不能用于确证通路。"
+          },
+          "覆盖": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "未核可空，不能用于确证通路。"
+          },
+          "尺度": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "未核可空，不能用于确证通路。"
+          },
+          "可见性": {
+            "type": "object",
+            "additionalProperties": {
+              "enum": [
+                "可见",
+                "不可见",
+                "画外",
+                "遮挡",
+                "待核"
+              ]
+            }
+          },
+          "文件名": {
+            "type": "string",
+            "minLength": 1
+          },
+          "文件摘要": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "编码": {
+            "type": "string",
+            "minLength": 1
+          },
+          "原图像素": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "场地说明": {
+            "enum": [
+              "给定条件",
+              "只述需求"
+            ],
+            "description": "用户要求中的场地实况与摄影需求分开。设备尺寸或行程要求不能单独证实机位有路。"
+          }
+        },
+        "required": [
+          "编号",
+          "来源",
+          "内容"
+        ],
+        "additionalProperties": true,
+        "allOf": [
+          {
+            "if": {
+              "anyOf": [
+                {
+                  "properties": {
+                    "来源": {
+                      "enum": [
+                        "图片证据",
+                        "图像",
+                        "场景图",
+                        "实图"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "来源"
+                  ]
+                },
+                {
+                  "properties": {
+                    "类别": {
+                      "const": "图片证据"
+                    }
+                  },
+                  "required": [
+                    "类别"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "required": [
+                "图号",
+                "可见区域"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "directorial_intent": {
+      "type": "object",
+      "properties": {
+        "emotion": {
+          "description": "情绪",
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "object",
+              "properties": {
+                "依据": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "uniqueItems": true
+                },
+                "强度": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 1,
+                  "maximum": 10
+                },
+                "检索词": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "uniqueItems": true
+                    }
+                  ]
+                }
+              },
+              "required": [],
+              "additionalProperties": true
+            },
+            {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "依据": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "uniqueItems": true
+                      },
+                      "强度": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "minimum": 1,
+                        "maximum": 10
+                      },
+                      "检索词": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "uniqueItems": true
+                          }
+                        ]
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": true
+                  }
+                ]
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "narrative": {
+          "description": "剧情事件",
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "object",
+              "properties": {
+                "依据": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "uniqueItems": true
+                },
+                "强度": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 1,
+                  "maximum": 10
+                },
+                "检索词": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "uniqueItems": true
+                    }
+                  ]
+                }
+              },
+              "required": [],
+              "additionalProperties": true
+            },
+            {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "依据": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "uniqueItems": true
+                      },
+                      "强度": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "minimum": 1,
+                        "maximum": 10
+                      },
+                      "检索词": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "uniqueItems": true
+                          }
+                        ]
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": true
+                  }
+                ]
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "psychology": {
+          "description": "心理状态",
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "object",
+              "properties": {
+                "依据": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "uniqueItems": true
+                },
+                "强度": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 1,
+                  "maximum": 10
+                },
+                "检索词": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "uniqueItems": true
+                    }
+                  ]
+                }
+              },
+              "required": [],
+              "additionalProperties": true
+            },
+            {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "依据": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "uniqueItems": true
+                      },
+                      "强度": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "minimum": 1,
+                        "maximum": 10
+                      },
+                      "检索词": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "uniqueItems": true
+                          }
+                        ]
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": true
+                  }
+                ]
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "relationship": {
+          "description": "人物关系",
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "object",
+              "properties": {
+                "依据": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "uniqueItems": true
+                },
+                "强度": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 1,
+                  "maximum": 10
+                },
+                "检索词": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "uniqueItems": true
+                    }
+                  ]
+                }
+              },
+              "required": [],
+              "additionalProperties": true
+            },
+            {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "依据": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "uniqueItems": true
+                      },
+                      "强度": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "minimum": 1,
+                        "maximum": 10
+                      },
+                      "检索词": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "uniqueItems": true
+                          }
+                        ]
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": true
+                  }
+                ]
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "intention": {
+          "description": "叙事目的",
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "object",
+              "properties": {
+                "依据": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "uniqueItems": true
+                },
+                "强度": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 1,
+                  "maximum": 10
+                },
+                "检索词": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "uniqueItems": true
+                    }
+                  ]
+                },
+                "主目的": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "minLength": 1
+                },
+                "次目的": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "uniqueItems": true
+                    }
+                  ]
+                },
+                "应避免的效果": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "uniqueItems": true
+                }
+              },
+              "required": [],
+              "additionalProperties": true
+            },
+            {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "依据": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "uniqueItems": true
+                      },
+                      "强度": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "minimum": 1,
+                        "maximum": 10
+                      },
+                      "检索词": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "uniqueItems": true
+                          }
+                        ]
+                      },
+                      "主目的": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "minLength": 1
+                      },
+                      "次目的": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "uniqueItems": true
+                          }
+                        ]
+                      },
+                      "应避免的效果": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "uniqueItems": true
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": true
+                  }
+                ]
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rhythm": {
+          "description": "节奏",
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "object",
+              "properties": {
+                "依据": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "uniqueItems": true
+                },
+                "强度": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 1,
+                  "maximum": 10
+                },
+                "检索词": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "uniqueItems": true
+                    }
+                  ]
+                }
+              },
+              "required": [],
+              "additionalProperties": true
+            },
+            {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "依据": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "uniqueItems": true
+                      },
+                      "强度": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "minimum": 1,
+                        "maximum": 10
+                      },
+                      "检索词": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "uniqueItems": true
+                          }
+                        ]
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": true
+                  }
+                ]
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "style": {
+          "description": "视觉风格",
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "object",
+              "properties": {
+                "依据": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "uniqueItems": true
+                },
+                "强度": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 1,
+                  "maximum": 10
+                },
+                "检索词": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "uniqueItems": true
+                    }
+                  ]
+                }
+              },
+              "required": [],
+              "additionalProperties": true
+            },
+            {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "依据": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "uniqueItems": true
+                      },
+                      "强度": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "minimum": 1,
+                        "maximum": 10
+                      },
+                      "检索词": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "uniqueItems": true
+                          }
+                        ]
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": true
+                  }
+                ]
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scene": {
+          "description": "场景类型",
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "object",
+              "properties": {
+                "依据": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "uniqueItems": true
+                },
+                "强度": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 1,
+                  "maximum": 10
+                },
+                "检索词": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "uniqueItems": true
+                    }
+                  ]
+                }
+              },
+              "required": [],
+              "additionalProperties": true
+            },
+            {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "依据": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "uniqueItems": true
+                      },
+                      "强度": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "minimum": 1,
+                        "maximum": 10
+                      },
+                      "检索词": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "uniqueItems": true
+                          }
+                        ]
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": true
+                  }
+                ]
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "emotional_arc": {
+          "description": "情绪变化",
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "object",
+              "properties": {
+                "依据": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "uniqueItems": true
+                },
+                "强度": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 1,
+                  "maximum": 10
+                },
+                "检索词": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "uniqueItems": true
+                    }
+                  ]
+                }
+              },
+              "required": [],
+              "additionalProperties": true
+            },
+            {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "依据": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "uniqueItems": true
+                      },
+                      "强度": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "minimum": 1,
+                        "maximum": 10
+                      },
+                      "检索词": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "uniqueItems": true
+                          }
+                        ]
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": true
+                  }
+                ]
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "information_control": {
+          "description": "信息控制",
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "object",
+              "properties": {
+                "依据": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "uniqueItems": true
+                },
+                "强度": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 1,
+                  "maximum": 10
+                },
+                "事项": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "事实": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "主项": {
+                        "type": "boolean"
+                      },
+                      "策略": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "依据": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "uniqueItems": true
+                      }
+                    },
+                    "required": [
+                      "事实"
+                    ],
+                    "additionalProperties": true
+                  },
+                  "description": "每项含一条事实，记当事人、时点和知情策略。同一拍只设一个主项。"
+                },
+                "检索词": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "uniqueItems": true
+                    }
+                  ]
+                }
+              },
+              "required": [],
+              "additionalProperties": true
+            },
+            {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "依据": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "uniqueItems": true
+                      },
+                      "强度": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "minimum": 1,
+                        "maximum": 10
+                      },
+                      "事项": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "事实": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "主项": {
+                              "type": "boolean"
+                            },
+                            "策略": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "依据": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "uniqueItems": true
+                            }
+                          },
+                          "required": [
+                            "事实"
+                          ],
+                          "additionalProperties": true
+                        },
+                        "description": "每项含一条事实，记当事人、时点和知情策略。同一拍只设一个主项。"
+                      },
+                      "检索词": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "uniqueItems": true
+                          }
+                        ]
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": true
+                  }
+                ]
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "perspective": {
+          "description": "叙事视角",
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "object",
+              "properties": {
+                "依据": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "uniqueItems": true
+                },
+                "强度": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 1,
+                  "maximum": 10
+                },
+                "检索词": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "uniqueItems": true
+                    }
+                  ]
+                }
+              },
+              "required": [],
+              "additionalProperties": true
+            },
+            {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "依据": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "uniqueItems": true
+                      },
+                      "强度": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "minimum": 1,
+                        "maximum": 10
+                      },
+                      "检索词": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "uniqueItems": true
+                          }
+                        ]
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": true
+                  }
+                ]
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "spatial_relationship": {
+          "description": "空间关系",
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "object",
+              "properties": {
+                "依据": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "uniqueItems": true
+                },
+                "强度": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 1,
+                  "maximum": 10
+                },
+                "检索词": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "uniqueItems": true
+                    }
+                  ]
+                }
+              },
+              "required": [],
+              "additionalProperties": true
+            },
+            {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "依据": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "uniqueItems": true
+                      },
+                      "强度": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "minimum": 1,
+                        "maximum": 10
+                      },
+                      "检索词": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "uniqueItems": true
+                          }
+                        ]
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": true
+                  }
+                ]
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "description": "仅填能说明来源的维度。字符串为显式检索词，对象可另带检索词、依据与主体。未经登记的原句保留在未映射。"
+    },
+    "条件": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "条件": {
+            "type": "string",
+            "minLength": 1
+          },
+          "状态": {
+            "enum": [
+              "不具备",
+              "具备",
+              "冲突",
+              "待核",
+              "无关"
+            ]
+          },
+          "依据": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "限定": {
+            "type": "string",
+            "minLength": 1
+          },
+          "更正依据": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "更正理由": {
+            "type": "string",
+            "minLength": 1
+          },
+          "对象": {
+            "type": "string",
+            "minLength": 1
+          },
+          "机位": {
+            "type": "string",
+            "minLength": 1
+          },
+          "直线复核": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "需求",
+              "净空"
+            ],
+            "description": "定轴矩形平面核对。净空相对于起始机身中心，各方向按机身朝向，左右取全段最小值。不能代替现场验收。",
+            "properties": {
+              "需求": {
+                "type": "object",
+                "properties": {
+                  "依据": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "uniqueItems": true
+                  },
+                  "机身宽厘米": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "机身长厘米": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "行程厘米": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                },
+                "required": [
+                  "依据",
+                  "机身宽厘米",
+                  "机身长厘米",
+                  "行程厘米"
+                ],
+                "additionalProperties": false
+              },
+              "净空": {
+                "type": "object",
+                "properties": {
+                  "依据": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "uniqueItems": true
+                  },
+                  "左厘米": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0
+                  },
+                  "右厘米": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0
+                  },
+                  "前厘米": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0
+                  },
+                  "后厘米": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "依据"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "required": [
+          "条件",
+          "状态"
+        ],
+        "additionalProperties": true,
+        "dependentRequired": {
+          "更正依据": [
+            "更正理由",
+            "依据"
+          ],
+          "直线复核": [
+            "机位",
+            "依据"
+          ]
+        },
+        "propertyNames": {
+          "not": {
+            "enum": [
+              "被更正",
+              "有效状态",
+              "有效依据",
+              "核查",
+              "净空复核"
+            ]
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "required": [
+                "直线复核"
+              ]
+            },
+            "then": {
+              "properties": {
+                "条件": {
+                  "enum": [
+                    "前移通道",
+                    "后退通道"
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "必守": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "偏好": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "检索范围": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "禁用": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "检索词": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      ]
+    },
+    "五问": {
+      "type": "object"
+    },
+    "锁定": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "已核前提": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "仅已核实": {
+      "type": "boolean"
+    },
+    "全匹配": {
+      "type": "boolean"
+    },
+    "扩展": {
+      "type": "boolean"
+    },
+    "同镜": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "技巧": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "取段": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      },
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^SEQ_[0-9]{3,}$"
+      },
+      "description": "只取原序列的指定步骤，递增且不重复。编号上限由当前卡决定。"
+    },
+    "禁止效果": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true,
+      "description": "填维度=标准词或信息控制词，禁止对应声画效果。禁用仅按具体卡号解释。"
+    },
+    "逐镜": {
+      "type": "array",
+      "description": "只在序列的指定镜次收紧禁用、同机同刻要求和现场条件。原可选和替代另核。",
+      "items": {
+        "type": "object",
+        "properties": {
+          "序列": {
+            "type": "string",
+            "pattern": "^SEQ_[0-9]{3,}$"
+          },
+          "镜次": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "禁用": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "同镜": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "条件": {
+            "$ref": "#/properties/条件"
+          }
+        },
+        "required": [
+          "序列",
+          "镜次"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [],
+  "additionalProperties": false
+}

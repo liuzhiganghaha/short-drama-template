@@ -1,0 +1,112 @@
+id: COMP_007
+name: 前景占据
+english_name: Foreground Dominance
+category: 构图
+subcategory: 空间分配
+
+# 1. 技巧定义
+definition: >
+  让近处人物或形体占据较大画幅，控制后方主体的可见空间。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 近层占幅显著大于远层
+    - 后方可见区域被压缩
+    - 近层小幅移动即可改变遮挡
+  psychological:
+    - 近处人物更有逼近感
+    - 远处人物像被挤到边缘
+    - 观众会格外留意剩余空间中的反应
+
+# 3. 导演意图
+intentions:
+  - 突出强势一方
+  - 压缩退路
+  - 放大体量差
+  - 建立在场感
+  - 保住受压者眼神
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 压抑
+    - 紧张
+
+  narrative:
+    - 施压
+    - 逼近
+
+  psychology:
+    - 戒备
+    - 畏惧
+
+  relationship:
+    - 压制
+    - 对峙
+
+  rhythm:
+    - 紧逼
+    - 递进
+
+  style:
+    - 犯罪
+    - 戏剧
+
+  scene:
+    - 双人
+    - 谈判
+
+  emotional_arc:
+    - 平等到失衡
+    - 安全到受困
+
+# 5. 执行参数
+parameters:
+  direction: 越过近处侧背朝后方人物拍摄
+  speed: 近处人物逐渐前倾
+  stability: 固定视点，前景不得遮住后方眼睛与嘴部
+  start_shot: 双人中近景，近侧肩背约占半幅
+  end_shot: 双人中近景，后方留白缩小
+  focal_length: 40mm定焦，焦点锁在后方眼睛
+  duration_reference: 3-5秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 双方相距有纵深
+    - 视点靠近一方
+    - 后方仍有表意空间
+
+  avoid:
+    - 近层遮住必要口型
+    - 前景亮度压过主戏
+    - 真实体量对比不应夸大
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 低机位
+    - 广角
+    - 空间侵入
+    - 过肩镜头
+
+  alternatives:
+    - 框中框
+    - 分割构图
+    - 仰拍
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    让近处人物的侧背占据约半幅，
+    后方人物的眼睛落在另一侧清晰区域。
+    近处身体向前倾时逐步压缩后方留白，
+    始终保留后方眼神和口型的可见范围。
+
+  en: >
+    Let the near figure's back and shoulder fill roughly half the
+    frame, with the farther face sharp on the opposite side. As
+    the near figure leans in, narrow the space around the far face
+    while keeping the eyes and mouth visible.

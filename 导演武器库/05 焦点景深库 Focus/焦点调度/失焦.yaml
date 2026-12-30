@@ -1,0 +1,116 @@
+id: FOCUS_005
+name: 失焦
+english_name: Defocus
+category: 焦点景深
+subcategory: 焦点调度
+
+# 1. 技巧定义
+definition: >
+  主动将焦平面移离主体，让原先清晰的图像细节逐步变得难以辨认。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 高频纹理逐渐消失
+    - 轮廓边缘变软
+    - 点状高光扩展为光斑
+  psychological:
+    - 信息消退表现感知中断
+    - 失去视觉锚点引发恍惚
+    - 声音在模糊中获得注意
+
+# 3. 导演意图
+intentions:
+  - 表现意识变化
+  - 进入主观记忆
+  - 延后信息确认
+  - 引导听觉注意
+  - 结束清晰观察
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 恍惚
+    - 眩晕
+
+  narrative:
+    - 回忆
+    - 突发
+    - 受撞
+
+  psychology:
+    - 失神
+    - 失控
+
+  relationship:
+    - 失去
+    - 疏离
+
+  rhythm:
+    - 缓慢
+    - 突变
+
+  style:
+    - 梦境
+    - 心理剧
+
+  scene:
+    - 阅读
+    - 观察
+
+  emotional_arc:
+    - 清醒到恍惚
+    - 稳定到失衡
+
+# 5. 执行参数
+parameters:
+  direction: 机位固定，焦平面从主体处逐渐移向远处
+  speed: 缓慢连续离焦，末尾短暂停留
+  stability: 固定构图，控制调焦引起的画幅变化
+  start_shot: 特写，主体纹理与轮廓清晰
+  end_shot: 同一特写，主体柔化至关键细节不可辨
+  focal_length: 全画幅等效65-85毫米，焦距保持不变
+  duration_reference: 2-4秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 主体信息已被读完
+    - 角色感知确有变化
+    - 声音能够接续观看重点
+
+  avoid:
+    - 观众尚未读清证据
+    - 无动机模糊容易被误认跑焦
+    - 模糊掩盖关键动作因果
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 主观声音
+    - 主观镜头
+    - 声音抽离
+    - 固定镜头
+
+  alternatives:
+    - 移焦
+    - 叠化
+    - 淡出
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    起幅时主体细节准确清晰，
+    摄影机位置和焦距保持不变。
+    缓慢将焦平面移离主体，
+    让纹理、轮廓和亮点依次柔化，
+    直到关键细节无法辨认，
+    短暂保持虚焦画面。
+
+  en: >
+    Begin with the subject sharply resolved and keep the camera
+    position and focal length fixed. Drift the plane of focus
+    slowly off the subject, softening texture, edges and
+    highlights until key details become unreadable, then briefly
+    hold the blur.

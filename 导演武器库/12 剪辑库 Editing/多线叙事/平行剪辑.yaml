@@ -1,0 +1,113 @@
+id: EDIT_008
+name: 平行剪辑
+english_name: Parallel Editing
+category: 剪辑
+subcategory: 多线叙事
+
+# 1. 技巧定义
+definition: >
+  把两条可相互对照的行动线交替并置，以相似或相反的细节建立意义联系。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 两个场景可相隔不同时段
+    - 姿态与构图彼此对应
+    - 行动结果形成差异
+  psychological:
+    - 诱发主动比较
+    - 让相似行为获得双重含义
+    - 放大处境反差
+
+# 3. 导演意图
+intentions:
+  - 对比人物命运
+  - 表现关系错位
+  - 连接过去与现在
+  - 展示不同选择的代价
+  - 形成主题呼应
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 惆怅
+    - 感慨
+
+  narrative:
+    - 对比
+    - 呼应
+
+  psychology:
+    - 怀念
+    - 释然
+
+  relationship:
+    - 分离
+    - 师徒
+
+  rhythm:
+    - 交替
+    - 回环
+
+  style:
+    - 剧情
+    - 文艺
+
+  scene:
+    - 双人
+    - 旧地
+    - 异地
+
+  emotional_arc:
+    - 相聚到离散
+    - 过去到现在
+
+# 5. 执行参数
+parameters:
+  direction: 在两条可对照的行动线之间切换，各自保留独立的空间方向
+  speed: 按相近手势或节拍交替，结尾分别延长停留
+  stability: 维持各自环境特征，对应动作在相近画面区域出现
+  start_shot: 中远景，先后建立两种处境
+  end_shot: 中景，依次展示两种行动结果
+  focal_length: 按各自空间独立选焦距，对照镜头保持相近的人物占幅
+  duration_reference: 每镜2-5秒，两组结果各留2-3秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 两线有明确对照点
+    - 时空标志可辨
+    - 各自行动态势不同
+
+  avoid:
+    - 观众会误判同一事件
+    - 两线对照缺乏依据
+    - 必须准确传递倒计时时序
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 匹配剪辑
+    - 视觉呼应
+    - 色彩渐变叙事
+    - 声画对位
+
+  alternatives:
+    - 交叉剪辑
+    - 蒙太奇
+    - 分割构图
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    分别呈现两段相互对照的行动，
+    用相似的姿态或节拍在两组镜头之间交替切换。
+    保留各自的环境特征，
+    最后依次停在两种不同的行动结果上。
+
+  en: >
+    Present two contrasting actions in separate sequences and
+    alternate between them on similar gestures or beats. Preserve
+    each setting’s distinct visual character and end by holding on
+    the two different outcomes in turn.

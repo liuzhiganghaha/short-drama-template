@@ -1,0 +1,112 @@
+id: COMP_005
+name: 引导线
+english_name: Leading Lines
+category: 构图
+subcategory: 方向
+
+# 1. 技巧定义
+definition: >
+  用画面中的连续边缘或重复形体将目光导向指定人物、动作或位置。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 边缘由外向内延伸
+    - 透视线朝一点收拢
+    - 目标与线条终端构成对应
+  psychological:
+    - 观众更快找到远处主体
+    - 汇聚处空着时会等待目标出现
+    - 偏离预期路线的动作更显眼
+
+# 3. 导演意图
+intentions:
+  - 引导第一眼
+  - 交代目的地
+  - 突出远处人物
+  - 预留登场位置
+  - 提示路径改变
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 期待
+    - 好奇
+
+  narrative:
+    - 寻找
+    - 登场
+
+  psychology:
+    - 搜寻
+    - 专注
+
+  relationship:
+    - 追赶
+    - 相遇
+
+  rhythm:
+    - 渐进
+    - 平稳
+
+  style:
+    - 冒险
+    - 纪实
+
+  scene:
+    - 走廊
+    - 街道
+
+  emotional_arc:
+    - 未知到发现
+    - 远到近
+
+# 5. 执行参数
+parameters:
+  direction: 从画边沿现有线条朝纵深汇聚点取景
+  speed: 人物接近汇聚点时减速
+  stability: 稳住线条走向，避开人物面部
+  start_shot: 远景，前景线条由两侧伸入
+  end_shot: 远景，主体在汇聚点附近清晰可辨
+  focal_length: 24mm定焦，保持线条与目标可辨
+  duration_reference: 4-7秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 现场线条可指向目标
+    - 主体在大范围环境中
+    - 来人将进入汇聚区域
+
+  avoid:
+    - 线条分散到无关处
+    - 终点抢先泄底
+    - 人物与背景边缘混成一片
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 远景
+    - 广角
+    - 入画
+    - 纵深调度
+
+  alternatives:
+    - 三分法
+    - 局部强调色
+    - 视线交汇
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    将摄影机对准场景中已有线条的汇聚方向，
+    让前景线条从画边向纵深延伸。
+    主体抵达汇聚点附近时保持清晰，
+    避免线条穿过面部或引向无关的亮区。
+
+  en: >
+    Aim the camera along existing converging lines, allowing them
+    to lead inward from the frame edges. Keep the subject sharp
+    near the point of convergence and the lines clear of the face
+    and unrelated highlights.

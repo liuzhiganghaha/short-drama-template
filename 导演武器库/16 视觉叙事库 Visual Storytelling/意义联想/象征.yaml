@@ -1,0 +1,113 @@
+id: VIS_002
+name: 象征
+english_name: Visual Symbol
+category: 视觉叙事
+subcategory: 意义联想
+
+# 1. 技巧定义
+definition: >
+  用一个可重复辨认的视觉元素指向已建立的情感、身份或观念。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 元素保持可识别特征
+    - 同一元素可随场景重现
+    - 使用者或状态改变时产生差异
+  psychological:
+    - 熟悉特征能唤起已有经验
+    - 反复配对让观众建立约定
+    - 改变使用方式会更新原有含义
+
+# 3. 导演意图
+intentions:
+  - 建立人物归属
+  - 让承诺具象化
+  - 连接相隔场次
+  - 暗示价值选择
+  - 回收主题
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 怀念
+    - 期待
+
+  narrative:
+    - 呼应
+    - 铺垫
+
+  psychology:
+    - 怀念
+    - 确认
+
+  relationship:
+    - 陪伴
+    - 传承
+
+  rhythm:
+    - 反复
+    - 停留
+
+  style:
+    - 剧情
+    - 抒情
+
+  scene:
+    - 旧地
+    - 交接
+
+  emotional_arc:
+    - 现实到回忆
+    - 期待到落空
+
+# 5. 执行参数
+parameters:
+  direction: 顺人物视线切向既有标志物，再切回人物
+  speed: 目光落定后切入，认出标志后切回
+  stability: 保持标志物的形状、颜色与朝向和前次出现一致
+  start_shot: 中景交代人物和标志物的位置
+  end_shot: 标志物特写之后回到人物反应近景
+  focal_length: 中景用标准焦距，特写按标志物大小选取近摄焦距
+  duration_reference: 全段4-7秒，特写保留1-2秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 元素已有剧情依据
+    - 前后出现可以互相印证
+    - 人物选择会改变元素的用途
+
+  avoid:
+    - 首次出现便要求理解私人含义
+    - 不同道具外观难以区分
+    - 反复强调却没有意义变化
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 特写
+    - 局部强调色
+    - 视觉呼应
+    - 延长停留
+
+  alternatives:
+    - 视觉隐喻
+    - 以物代人
+    - 色彩象征
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    以中景交代人物和既有标志物的空间关系，
+    再顺人物视线切到标志物特写。
+    保持其形状、颜色和朝向与前次出现一致，
+    停留到观众认出它，
+    再切回人物反应。
+
+  en: >
+    Establish the subject and the recurring visual symbol in a
+    medium shot. Cut along the eyeline to a close-up, preserving
+    the symbol’s established shape, color and orientation. Hold
+    for recognition before returning to the reaction.

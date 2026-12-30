@@ -1,0 +1,112 @@
+id: EDIT_012
+name: 切离与返回
+english_name: Cutaway
+category: 剪辑
+subcategory: 观看对象
+
+# 1. 技巧定义
+definition: >
+  暂时切离主动作，展示同一现场的另一对象或反应，再回到已经推进的主动作。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 主动作短暂转至画外
+    - 其他人物或环境获得画面时间
+    - 返回时动作状态更新
+  psychological:
+    - 引导观众等待结果
+    - 通过旁观者感知压力
+    - 给被省略的部分留下想象
+
+# 3. 导演意图
+intentions:
+  - 表现事件影响
+  - 隐藏瞬间结果
+  - 维持并行动作
+  - 补充现场反应
+  - 改变观众判断
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 担心
+    - 紧张
+
+  narrative:
+    - 知情差
+    - 信息隐藏
+
+  psychology:
+    - 猜测
+    - 戒备
+
+  relationship:
+    - 群体
+    - 保护
+
+  rhythm:
+    - 交替
+    - 停顿
+
+  style:
+    - 剧情
+    - 悬疑
+
+  scene:
+    - 群戏
+    - 对峙
+
+  emotional_arc:
+    - 安静到紧张
+    - 未知到怀疑
+
+# 5. 执行参数
+parameters:
+  direction: 从主动作转向同场旁观者，再回原观察位置
+  speed: 按真实时间并行推进，旁观者反应出现后切回
+  stability: 主动作原声连续，回接时核对主体已推进的位置
+  start_shot: 中景，主要动作刚展开
+  end_shot: 切过旁观者近景后回到原中景，接续当前动作
+  focal_length: 旁观者镜头按表情大小选焦距，返回时恢复主镜焦距
+  duration_reference: 切离1-3秒，按同期主动作的进度调整
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 旁观者反应有戏剧价值
+    - 主动作允许暂时离画
+    - 画外进展能按真实时间复原
+
+  avoid:
+    - 必须明确施力责任
+    - 切回后动作无法衔接
+    - 旁观者没有反应依据
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 反应镜头
+    - 画外声
+    - 声音桥
+    - 群体调度
+
+  alternatives:
+    - 前后景调度
+    - 移焦
+    - 插入镜头
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    主要动作展开后短暂切到同一现场的旁观者，
+    保留主动作的画外声。
+    旁观者出现反应后切回原机位，
+    按实际经过的时间接续主动作和人物位置。
+
+  en: >
+    Briefly cut away from the main action to an observer in the
+    same space, keeping the action audible offscreen. After the
+    observer reacts, return to the original angle with the
+    movement and positions advanced by the elapsed time.

@@ -1,0 +1,114 @@
+id: SOUND_006
+name: 环境音强化
+english_name: Ambient Emphasis
+category: 声音设计
+subcategory: 空间层次
+
+# 1. 技巧定义
+definition: >
+  通过前景声退让或细调已有底声，让环境中原本不显眼的声音变得可辨。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 前景声音竞争减弱
+    - 持续的环境纹理浮现
+    - 声源的节奏与方位保持稳定
+  psychological:
+    - 感到空间忽然变空
+    - 察觉等待时间变长
+    - 意识到人物之外的世界仍在继续
+
+# 3. 导演意图
+intentions:
+  - 放大独处感
+  - 显出人物缺席
+  - 延续场景真实感
+  - 强调长久等待
+  - 让对话停顿可被听见
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 孤独
+    - 失落
+
+  narrative:
+    - 被抛弃
+    - 告别
+
+  psychology:
+    - 空落
+    - 留恋
+
+  relationship:
+    - 分离
+    - 独处
+    - 孤立
+
+  rhythm:
+    - 缓慢
+    - 停留
+
+  style:
+    - 写实
+    - 文艺
+
+  scene:
+    - 独处
+    - 室内
+
+  emotional_arc:
+    - 热闹到冷清
+    - 期待到落空
+
+# 5. 执行参数
+parameters:
+  direction: 从近处对白转向环境中先前被盖住的声响
+  speed: 对白和动作收住后缓慢提高环境细节的清晰度
+  stability: 声源原有的距离、方向与节奏保持连续
+  start_shot: 宽景交代近处人物和远处环境
+  end_shot: 保持宽景，人物安静下来，远处细节可听清
+  focal_length: 固定广角或标准焦距，保留空间层次
+  duration_reference: 3-6秒，尾部留一段独立环境声
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 现场已有连续底声
+    - 前景声刚刚退去
+    - 空间状态具有情绪价值
+
+  avoid:
+    - 临时添加无依据的设备声
+    - 底声增幅明显像声源靠近
+    - 遮蔽人物低声反应
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 缓慢拉远
+    - 人物独处
+    - 负空间
+    - 延长停留
+
+  alternatives:
+    - 静默
+    - 声音透视
+    - 画外声
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    在对白与近处动作声逐渐收住时，
+    让原本位于背景的环境声自然浮到前景。
+    保持声源原有的方向、节奏和距离，
+    缓慢提升细节清晰度，
+    留住空间的连续感。
+
+  en: >
+    As dialogue and nearby movement subside, let the existing
+    ambience come to the foreground. Keep its direction, rhythm
+    and distance consistent, gradually bringing out subtle detail
+    while maintaining spatial continuity.

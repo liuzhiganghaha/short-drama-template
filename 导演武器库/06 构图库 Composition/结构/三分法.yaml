@@ -1,0 +1,114 @@
+id: COMP_002
+name: 三分法
+english_name: Rule of Thirds
+category: 构图
+subcategory: 结构
+
+# 1. 技巧定义
+definition: >
+  以两条水平和两条竖直三分线为参照，在分界或交点附近安排视觉重心。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 主体重心偏向一侧
+    - 视线前后空间不等
+    - 余下区域可承载第二个目标
+  psychological:
+    - 观众容易沿人物朝向寻找信息
+    - 偏心构图为后续行动留下期待
+    - 两区呼应有助于理解距离
+
+# 3. 导演意图
+intentions:
+  - 安排主体位置
+  - 保留视线空间
+  - 容纳横向动作
+  - 预示人物入画
+  - 兼顾环境信息
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 期待
+    - 平静
+
+  narrative:
+    - 等待
+    - 交谈
+
+  psychology:
+    - 观察
+    - 放松
+
+  relationship:
+    - 相遇
+    - 同行
+
+  rhythm:
+    - 舒缓
+    - 平稳
+
+  style:
+    - 日常
+    - 纪实
+
+  scene:
+    - 对话
+    - 行走
+
+  emotional_arc:
+    - 等待到相遇
+    - 陌生到熟悉
+
+# 5. 执行参数
+parameters:
+  direction: 沿主体行进方向平行跟随
+  speed: 与人物同步，起落平缓
+  stability: 眼睛靠近上三分线，主体占幅稳定
+  start_shot: 中景，主体靠近竖向三分线
+  end_shot: 中景，行进方向仍有充足空间
+  focal_length: 50mm定焦，保持相对拍摄距离
+  duration_reference: 4-7秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 视线有明确方向
+    - 主体即将横移
+    - 另一侧环境有用
+
+  avoid:
+    - 空区中的亮点抢戏
+    - 机械对齐造成切头
+    - 需要强烈中轴秩序
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 中景
+    - 入画
+    - 侧面跟拍
+    - 平视
+
+  alternatives:
+    - 黄金比例构图
+    - 对称构图
+    - 负空间
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    将人物靠近一侧的竖向三分线，
+    眼睛落在上方三分线附近，
+    面朝较宽的一侧。
+    人物行进时平稳跟随，
+    保持眼高和主体占幅，
+    始终给前方留出行进空间。
+
+  en: >
+    Place the figure along a vertical third with the eyes near the
+    upper third, facing the wider side of the frame. Track
+    smoothly at eye level, holding subject size and leaving room
+    ahead throughout the movement.

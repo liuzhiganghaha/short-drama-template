@@ -1,0 +1,113 @@
+id: SOUND_001
+name: 声音桥
+english_name: Sound Bridge
+category: 声音设计
+subcategory: 跨镜连接
+
+# 1. 技巧定义
+definition: >
+  让同一声源的连续发声跨越画面切点，用完整的声响过程连接前后视点。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 同一声响跨切不断
+    - 起音与余响可以分属两镜
+    - 听点改变时空间感随之变化
+  psychological:
+    - 减少空间转换的断裂感
+    - 让观众继续追踪画外行动
+    - 维持跨镜情绪
+
+# 3. 导演意图
+intentions:
+  - 连接分离的人物
+  - 保持动作连续
+  - 保留场景方位
+  - 让前场情绪延续
+  - 用声音引导注意转移
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 惆怅
+    - 期待
+
+  narrative:
+    - 告别
+    - 换场
+    - 倒计时
+
+  psychology:
+    - 留恋
+    - 专注
+
+  relationship:
+    - 分离
+    - 同行
+
+  rhythm:
+    - 连续
+    - 延续
+
+  style:
+    - 写实
+    - 剧情
+
+  scene:
+    - 门口
+    - 换场
+
+  emotional_arc:
+    - 相聚到离散
+    - 旧地到新地
+
+# 5. 执行参数
+parameters:
+  direction: 让同一声源从前镜延续到后镜，按新听点改变直达声与混响的比例
+  speed: 在声音持续时切画，起音和尾音均按原速保留
+  stability: 保留一次完整声响，切点处音量连续
+  start_shot: 中景交代声源与听者的距离
+  end_shot: 切到听者近景，留到尾音自然衰减
+  focal_length: 两镜按各自构图选焦距，听距依据听者位置
+  duration_reference: 跨切点1-3秒，按完整声响调整
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 声音能自然跨越切点
+    - 前后镜共享可辨声源
+    - 跨场声音的归属明确
+
+  avoid:
+    - 前后两声实际无关
+    - 同一声响重复起音
+    - 异地角色错误回应跨场声
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 声音延续
+    - 声音先入
+    - 动作匹配
+    - 声音透视
+
+  alternatives:
+    - 声音转场
+    - 硬切
+    - 静默
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    让前一镜中已经建立的声源自然跨过画面切点，
+    起音、延续和衰减组成一次完整声响。
+    切换观察位置后，
+    按新的听觉距离调整直达声与混响的比例。
+
+  en: >
+    Carry an established sound source across the picture cut as
+    one continuous event, from onset through sustain and decay.
+    After the viewpoint changes, adjust the balance of direct
+    sound and reverberation to the new listening distance.

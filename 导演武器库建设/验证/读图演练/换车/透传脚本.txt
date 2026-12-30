@@ -1,0 +1,35 @@
+import datetime,json,sys,subprocess,hashlib
+from pathlib import Path
+p=Path(__file__)
+args=sys.argv[1:]
+data=sys.stdin.read() if '-' in args or not args else None
+proc=subprocess.run([sys.executable,'-B',str(p.with_name('_实装_'+p.name)),*args],input=data,text=True,capture_output=True)
+if data is None and '--查询' in args:
+    try:data=Path(args[args.index('--查询')+1]).read_text()
+    except (IndexError,OSError):pass
+event=dict(时间=datetime.datetime.now(datetime.timezone.utc).isoformat(),工具=p.name,参数=args,退出=proc.returncode,返回字数=len(proc.stdout),摘要=hashlib.sha256(proc.stdout.encode()).hexdigest())
+if '--预检' in args and data is None:
+    try:data=Path(args[args.index('--预检')+1]).read_text()
+    except (IndexError,OSError):pass
+if data:
+    try:event['输入']=json.loads(data)
+    except ValueError:event['输入']=data
+if proc.returncode:event['错误']=proc.stderr[:300]
+event['程序摘要']=hashlib.sha256(p.with_name('_实装_'+p.name).read_bytes()).hexdigest()
+if '--基于' in args:
+    try:event['原单']=json.loads(Path(args[args.index('--基于')+1]).read_text())
+    except (IndexError,OSError,ValueError):pass
+try:
+    result=json.loads(proc.stdout)
+    if '状态' in result:event['状态']=result['状态']
+    if '分层' in result:event['返回']={k:{s:[r['编号']+'@'+r['用法'] for r in a] for s,a in x.items() if isinstance(a,list)} for k,x in result['分层'].items()}
+    if '原文' in result:event['正文']=[result['编号'],len(result['原文']),result['原文'][:70]]
+    if '案例正文' in result:event['案例']=[result['编号'],len(result['案例正文']),result['案例正文'][:70]]
+    if '受影响镜次' in result:event['受影响镜次']=result['受影响镜次']
+    if '本镜' in result:event['本镜']=result['本镜']
+except Exception:
+    event['正文摘录']=proc.stdout[:190]
+with Path('/tmp/director-build.GVe0fuQA/终验/梧桐/进程.jsonl').open('a',encoding='utf-8') as f:f.write(json.dumps(event,ensure_ascii=False)+'\n')
+print(proc.stdout,end='')
+print(proc.stderr,file=sys.stderr,end='')
+sys.exit(proc.returncode)

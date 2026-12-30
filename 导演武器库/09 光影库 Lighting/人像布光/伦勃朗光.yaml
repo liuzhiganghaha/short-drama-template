@@ -1,0 +1,113 @@
+id: LIGHT_008
+name: 伦勃朗光
+english_name: Rembrandt Lighting
+category: 光影
+subcategory: 人像布光
+
+# 1. 技巧定义
+definition: >
+  让斜上方主光形成相接的鼻影和颊影，在暗侧眼睛下方保留小块三角亮区。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 脸部两侧亮度不同
+    - 暗侧颧骨保留局部亮面
+    - 转脸会改变三角亮区形状
+  psychological:
+    - 局部明暗引导观众观察双眼
+    - 暗侧可见但不完全显露使表情保留余地
+    - 眼下亮区消失可改变人物的可接近感
+
+# 3. 导演意图
+intentions:
+  - 呈现复杂心绪
+  - 保留暗侧眼神
+  - 突出颧骨体积
+  - 让转头改变心理距离
+  - 塑造安静的人像
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 凝重
+    - 忧郁
+
+  narrative:
+    - 试探
+    - 回忆
+
+  psychology:
+    - 犹豫
+    - 隐忍
+
+  relationship:
+    - 疏离
+    - 试探
+
+  rhythm:
+    - 停顿
+    - 缓慢
+
+  style:
+    - 古典
+    - 剧情
+
+  scene:
+    - 窗边
+    - 独处
+
+  emotional_arc:
+    - 平静到不安
+    - 隐藏到坦白
+
+# 5. 执行参数
+parameters:
+  direction: 主光从脸部前侧斜上方照入
+  speed: 人物小幅缓慢转脸
+  stability: 主光位置不变，鼻影与颊影自然衔接
+  start_shot: 近景，暗侧眼下留小三角亮区
+  end_shot: 近景，三角亮区随角度变化，眼神仍可读
+  focal_length: 85mm定焦，焦点在眼睛
+  duration_reference: 3-5秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 人物有相对稳定的面向
+    - 前侧上方能布置主光
+    - 眼下亮区能够自然形成
+
+  avoid:
+    - 人物快速转动却要求亮区固定
+    - 鼻影压住嘴角
+    - 暗侧眼睛完全失去必要细节
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 中近景
+    - 浅景深
+    - 缓慢推镜
+    - 低调照明
+
+  alternatives:
+    - 侧光
+    - 分割光
+    - 蝴蝶光
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    让主光从人物前侧斜上方照入，
+    使鼻影与面颊暗部相接，
+    在背光侧眼下留出一小块三角亮区。
+    保持光源位置稳定，
+    人物轻微转脸时让亮区随面部角度自然变化。
+
+  en: >
+    Set the key high and off to one side in front of the subject
+    so the nose shadow joins the cheek shadow, leaving a small
+    triangle of light below the far eye. Keep the source fixed and
+    let the patch change naturally with a slight head turn.

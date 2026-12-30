@@ -1,0 +1,118 @@
+id: COMP_003
+name: 负空间
+english_name: Negative Space
+category: 构图
+subcategory: 空间分配
+
+# 1. 技巧定义
+definition: >
+  在主体周围保留成片低信息区域，通过空处的位置与尺度组织画面。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 主体偏离画面中心
+    - 空处细节和反差较少
+    - 人物朝向改变空处的指向
+  psychological:
+    - 空处可能唤起对缺席者的记忆
+    - 观众会期待有人进入
+    - 较小的主体容易显得孤立
+
+# 3. 导演意图
+intentions:
+  - 表现人物孤立
+  - 保留缺席位置
+  - 预示画外变化
+  - 延长等待感
+  - 建立心理距离
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 孤独
+    - 失落
+
+  narrative:
+    - 被抛弃
+    - 等待
+
+  psychology:
+    - 空落
+    - 留恋
+
+  relationship:
+    - 分离
+    - 疏离
+    - 孤立
+    - 群体排斥
+
+  rhythm:
+    - 缓慢
+    - 停留
+
+  style:
+    - 极简
+    - 文艺
+
+  scene:
+    - 独处
+    - 站台
+    - 等候
+
+  emotional_arc:
+    - 期待到落空
+    - 热闹到冷清
+    - 拥挤到孤立
+
+# 5. 执行参数
+parameters:
+  direction: 朝画幅一侧的人物取景，另一侧大幅留空
+  speed: 人物渐停，停后继续留一拍
+  stability: 固定画框，空处亮度与纹理保持克制
+  start_shot: 远景，主体偏居一侧
+  end_shot: 远景，主体停住，另一侧仍然空置
+  focal_length: 35mm定焦，保持原有环境占幅
+  duration_reference: 5-9秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 空位原有用途清楚
+    - 人物正在等待
+    - 环境尺度有表现力
+
+  avoid:
+    - 空处有抢眼高光
+    - 留白挤掉有效动作
+    - 主体已小到无法辨认
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 大远景
+    - 人物独处
+    - 固定镜头
+    - 缓慢拉远
+
+  alternatives:
+    - 开放式构图
+    - 独立单人镜头
+    - 框中框
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    将主体置于画面一侧，
+    在另一侧保留大片低反差、少细节的空间。
+    固定画框和焦距，
+    主体停下后继续保留原有留白，
+    避免额外人物、亮点或纹理抢走注意。
+
+  en: >
+    Place the subject to one side and reserve a broad area of low
+    contrast and sparse detail on the other. Lock the frame and
+    focal length. Preserve the empty space after the subject
+    stops, keeping it free of other figures and distracting
+    highlights or textures.

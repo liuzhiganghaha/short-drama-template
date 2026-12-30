@@ -1,0 +1,114 @@
+id: CAM_MOV_022
+name: 光轴滚转
+english_name: Camera Roll
+category: 运镜
+subcategory: 旋转类
+
+# 1. 技巧定义
+definition: >
+  保持摄影机位置和主观察方向稳定，让画幅绕镜头光轴连续旋转。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 背景垂线角度连续改变
+    - 画面边缘沿弧线移动
+    - 靠近旋转中心的主体位移较小
+  psychological:
+    - 稳定参照丧失引起眩晕
+    - 中心与边缘反差强化失衡
+    - 停止转动提示恢复控制
+
+# 3. 导演意图
+intentions:
+  - 表现主观眩晕
+  - 模拟身体失衡
+  - 暗示局势突变
+  - 改变空间方向感
+  - 强化感知恢复
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 眩晕
+    - 不安
+
+  narrative:
+    - 突发
+    - 反转
+
+  psychology:
+    - 失控
+    - 恍惚
+
+  relationship:
+    - 受困
+    - 冲突
+
+  rhythm:
+    - 渐进
+    - 突变
+
+  style:
+    - 心理惊悚
+    - 奇幻
+
+  scene:
+    - 室内
+    - 观察
+
+  emotional_arc:
+    - 稳定到失衡
+    - 清醒到恍惚
+
+# 5. 执行参数
+parameters:
+  direction: 固定机位和光轴指向，绕光轴顺时针旋转
+  speed: 缓慢滚转，达到预定倾角后减速停稳
+  stability: 人物眼睛接近旋转中心，机身不横移
+  start_shot: 水平近景，背景垂线可辨
+  end_shot: 倾斜近景，人物占幅不变
+  focal_length: 全画幅等效35-50毫米，焦距保持不变
+  duration_reference: 2-5秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 旋转中心能持续辨认
+    - 背景有明确垂线
+    - 人物感知发生方向变化
+
+  avoid:
+    - 场面必须保持准确方位
+    - 旋转裁掉关键信息
+    - 没有可解释的失衡动机
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 主观声音
+    - 主观镜头
+    - 近景
+    - 失焦
+
+  alternatives:
+    - 荷兰角
+    - 身体固定摄影
+    - 滑动变焦
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    摄影机保持位置、拍摄方向和焦距不变，
+    围绕镜头光轴缓慢顺时针滚转。
+    人物眼睛靠近旋转中心，
+    背景垂线连续倾斜，
+    达到预定倾角后柔和制动并保持稳定。
+
+  en: >
+    Hold camera position, viewing direction and focal length
+    constant while rolling slowly clockwise around the optical
+    axis. Keep the eyes near the center of rotation as background
+    verticals tilt continuously, then ease to a stop and hold the
+    chosen angle.

@@ -1,0 +1,112 @@
+id: SOUND_007
+name: 触点拟音
+english_name: Contact Foley
+category: 声音设计
+subcategory: 动作与材质
+
+# 1. 技巧定义
+definition: >
+  按画面中真实的物理接触过程，为触碰、滑动或释放配置材质和力度相符的动作声。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 起音贴合接触帧
+    - 音色对应表面材质
+    - 响度与余响随施力变化
+  psychological:
+    - 增强触觉联想
+    - 确认动作是否真正发生
+    - 让微小动作获得分量
+
+# 3. 导演意图
+intentions:
+  - 标定接触时机
+  - 强调持物变化
+  - 展示材料差异
+  - 强化力度感
+  - 建立动作节奏
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 紧张
+    - 好奇
+    - 心虚
+
+  narrative:
+    - 交接
+    - 查验
+
+  psychology:
+    - 专注
+    - 确认
+
+  relationship:
+    - 协作
+    - 对抗
+
+  rhythm:
+    - 同步
+    - 短促
+
+  style:
+    - 写实
+    - 动作
+
+  scene:
+    - 交接
+    - 案头
+
+  emotional_arc:
+    - 未知到确认
+    - 紧张到释放
+
+# 5. 执行参数
+parameters:
+  direction: 沿实际接触点定位，分清触碰、摩擦和松开后的余响
+  speed: 起音对齐首次接触帧，摩擦节奏随相对移动速度变化
+  stability: 以接触材质确定音色，以施力轻重调整响度
+  start_shot: 局部特写，两个接触面即将相碰
+  end_shot: 保持特写，分离后留出余响
+  focal_length: 固定近摄焦距，接触面始终清楚
+  duration_reference: 1-3秒，依接触动作完整长度调整
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 接触阶段可辨
+    - 材质与重量有依据
+    - 动作声能提供新增信息
+
+  avoid:
+    - 物件尚未碰触就提前起声
+    - 同一接触在切点重复
+    - 过度放大破坏听觉距离
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 特写
+    - 微距
+    - 动作匹配
+    - 共同持物
+
+  alternatives:
+    - 环境音强化
+    - 主观声音
+    - 静默
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    把每次拟音的起音精确对齐画面中的实际接触瞬间，
+    按两种接触材质、受力轻重与移动速度调整音色和响度。
+    分开处理初次碰触、摩擦和松开后的余响。
+
+  en: >
+    Synchronize each Foley onset to the exact frame of contact.
+    Shape timbre and level around the two surfaces, the force
+    applied and the speed of movement. Separate the initial
+    impact, friction and residual resonance after release.

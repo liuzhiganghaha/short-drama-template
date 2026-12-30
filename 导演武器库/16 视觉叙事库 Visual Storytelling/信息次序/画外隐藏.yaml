@@ -1,0 +1,115 @@
+id: VIS_006
+name: 画外隐藏
+english_name: Offscreen Concealment
+category: 视觉叙事
+subcategory: 信息次序
+
+# 1. 技巧定义
+definition: >
+  把事件源留在取景边界外，仅通过可见反应和已有声源交代它的存在。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 画内只呈现事件的影响
+    - 人物朝向指向画外方位
+    - 同一边界持续排除目标
+  psychological:
+    - 观众根据反应想象原因
+    - 未见目标会延长期待
+    - 观看者暂时依赖人物判断
+
+# 3. 导演意图
+intentions:
+  - 保留来者身份
+  - 制造不可见威胁
+  - 把注意力留给听者
+  - 延后答案
+  - 扩展画外空间
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 不安
+    - 好奇
+    - 悬念
+
+  narrative:
+    - 等待
+    - 信息隐藏
+    - 延迟揭示
+
+  psychology:
+    - 猜测
+    - 警觉
+
+  relationship:
+    - 隐瞒
+    - 试探
+
+  rhythm:
+    - 持续
+    - 停顿
+
+  style:
+    - 悬疑
+    - 剧情
+
+  scene:
+    - 室内
+    - 门口
+
+  emotional_arc:
+    - 安静到紧张
+    - 未知到怀疑
+
+# 5. 执行参数
+parameters:
+  direction: 沿观察者的视线留出空间，事件源始终在画外
+  speed: 依次呈现目光、停顿和身体转向
+  stability: 固定机位，人物转向时画框不随之移动
+  start_shot: 观察者中近景，视线一侧留空
+  end_shot: 原中近景保留至反应结束，画外事件依然不可见
+  focal_length: 固定中长焦，焦点留在人物眼睛
+  duration_reference: 3-5秒，完整保留一次反应
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 画内反应能提示方向
+    - 声源距离有依据
+    - 事件本身暂时不宜出现
+
+  avoid:
+    - 动作责任需要实证
+    - 人物没有感知依据
+    - 观众无法确认画外方位
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 独立单人镜头
+    - 画外声
+    - 固定镜头
+    - 反应镜头
+
+  alternatives:
+    - 前景遮挡
+    - 窥视视角
+    - 信息隐藏
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    将事件源始终留在画框外，
+    以稳定的中近景拍摄观察者。
+    沿视线方向保留空间，
+    利用目光、停顿和身体朝向指示画外位置，
+    保持机位不动直至反应结束。
+
+  en: >
+    Keep the source of the event offscreen. Frame the observer in
+    a steady medium close-up with looking room. Use the gaze,
+    pause and body angle to locate the unseen event, holding the
+    camera still through the reaction.

@@ -1,0 +1,1195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AtomicTechnique",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Z_]+_\\d{3,}$"
+    },
+    "name": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "english_name": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "category": {
+      "enum": [
+        "景别",
+        "机位",
+        "运镜",
+        "镜头光学",
+        "焦点景深",
+        "构图",
+        "视角",
+        "场面调度",
+        "光影",
+        "色彩",
+        "时间表现",
+        "剪辑",
+        "转场",
+        "声音设计",
+        "特殊摄影",
+        "视觉叙事"
+      ]
+    },
+    "subcategory": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "uniqueItems": true,
+      "minItems": 0
+    },
+    "legacy": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "\\S"
+      }
+    },
+    "definition": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "principle": {
+      "type": "object",
+      "properties": {
+        "visual": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "auditory": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "psychological": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        }
+      },
+      "required": [
+        "visual",
+        "auditory",
+        "psychological"
+      ],
+      "additionalProperties": false
+    },
+    "intentions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "uniqueItems": true,
+      "minItems": 1
+    },
+    "tags": {
+      "type": "object",
+      "properties": {
+        "emotion": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "uniqueItems": true,
+          "minItems": 0
+        },
+        "narrative": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "uniqueItems": true,
+          "minItems": 0
+        },
+        "psychology": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "uniqueItems": true,
+          "minItems": 0
+        },
+        "relationship": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "uniqueItems": true,
+          "minItems": 0
+        },
+        "rhythm": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "uniqueItems": true,
+          "minItems": 0
+        },
+        "style": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "uniqueItems": true,
+          "minItems": 0
+        },
+        "scene": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "uniqueItems": true,
+          "minItems": 0
+        },
+        "emotional_arc": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "uniqueItems": true,
+          "minItems": 0
+        }
+      },
+      "required": [
+        "emotion",
+        "narrative",
+        "psychology",
+        "relationship",
+        "rhythm",
+        "style",
+        "scene",
+        "emotional_arc"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "direction": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "speed": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "stability": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "start_shot": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "end_shot": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "focal_length": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "duration_reference": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "controls": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "intensity": {
+          "type": "object",
+          "properties": {
+            "reduce": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "increase": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "reduce",
+            "increase"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "direction",
+        "speed",
+        "stability",
+        "start_shot",
+        "end_shot",
+        "focal_length",
+        "duration_reference",
+        "controls",
+        "intensity"
+      ],
+      "additionalProperties": false
+    },
+    "conditions": {
+      "type": "object",
+      "properties": {
+        "recommended": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "avoid": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        }
+      },
+      "required": [
+        "recommended",
+        "avoid"
+      ],
+      "additionalProperties": false
+    },
+    "technical_limit": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "distinction": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "requires": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "uniqueItems": true,
+      "minItems": 0
+    },
+    "on_set": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "uniqueItems": true,
+      "minItems": 1
+    },
+    "relations": {
+      "type": "object",
+      "properties": {
+        "compatible": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z_]+_\\d{3,}$"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "alternatives": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z_]+_\\d{3,}$"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        }
+      },
+      "required": [
+        "compatible",
+        "alternatives"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": {
+      "type": "object",
+      "properties": {
+        "zh": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "en": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "image_zh": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "sound_zh": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "zh",
+        "en",
+        "image_zh",
+        "sound_zh"
+      ],
+      "additionalProperties": false
+    },
+    "review": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "待专业复核",
+                "需修订"
+              ]
+            },
+            "check": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "status",
+            "check"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "const": "已专业复核"
+            },
+            "check": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "reviewer": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "evidence": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "status",
+            "check",
+            "reviewer",
+            "evidence"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "granularity": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "AtomicTechnique"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "TechniqueParameter"
+            },
+            "base_id": {
+              "type": "string",
+              "pattern": "^[A-Z_]+_\\d{3,}$"
+            },
+            "preset": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "minProperties": 1
+            }
+          },
+          "required": [
+            "type",
+            "base_id",
+            "preset"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "TechniqueCombination"
+            },
+            "components": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Z_]+_\\d{3,}$"
+              },
+              "uniqueItems": true,
+              "minItems": 2
+            }
+          },
+          "required": [
+            "type",
+            "components"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "ExpressionStrategy"
+            },
+            "reason": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "type",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "combination_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z_]+_\\d{3,}$"
+      },
+      "uniqueItems": true,
+      "minItems": 0
+    },
+    "directorial_intent": {
+      "type": [
+        "null",
+        "object"
+      ],
+      "properties": {
+        "emotion": {
+          "type": "object"
+        },
+        "narrative": {
+          "type": "object"
+        },
+        "psychology": {
+          "type": "object"
+        },
+        "relationship": {
+          "type": "object"
+        },
+        "intention": {
+          "type": "object"
+        },
+        "rhythm": {
+          "type": "object"
+        },
+        "style": {
+          "type": "object"
+        },
+        "scene": {
+          "type": "object"
+        },
+        "emotional_arc": {
+          "type": "array"
+        },
+        "information_control": {
+          "type": "object"
+        },
+        "perspective": {
+          "type": "object"
+        },
+        "spatial_relationship": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "english_name",
+    "category",
+    "subcategory",
+    "aliases",
+    "legacy",
+    "definition",
+    "principle",
+    "intentions",
+    "tags",
+    "parameters",
+    "conditions",
+    "technical_limit",
+    "distinction",
+    "requires",
+    "on_set",
+    "relations",
+    "prompt",
+    "review",
+    "granularity",
+    "combination_ids",
+    "directorial_intent"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "category": {
+            "const": "景别"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "id": {
+            "pattern": "^SHOT_SIZE_\\d{3,}$"
+          },
+          "parameters": {
+            "properties": {
+              "controls": {
+                "type": "object",
+                "properties": {
+                  "取景边界": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "保留信息": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "取景边界",
+                  "保留信息"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "category": {
+            "const": "机位"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "id": {
+            "pattern": "^CAM_ANG_\\d{3,}$"
+          },
+          "parameters": {
+            "properties": {
+              "controls": {
+                "type": "object",
+                "properties": {
+                  "机位位置": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "朝向参照": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "机位位置",
+                  "朝向参照"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "category": {
+            "const": "运镜"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "id": {
+            "pattern": "^CAM_MOV_\\d{3,}$"
+          },
+          "parameters": {
+            "properties": {
+              "controls": {
+                "type": "object",
+                "properties": {
+                  "运动路径": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "起停依据": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "运动路径",
+                  "起停依据"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "category": {
+            "const": "镜头光学"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "id": {
+            "pattern": "^LENS_\\d{3,}$"
+          },
+          "parameters": {
+            "properties": {
+              "controls": {
+                "type": "object",
+                "properties": {
+                  "机位与视角": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "成像控制": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "机位与视角",
+                  "成像控制"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "category": {
+            "const": "焦点景深"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "id": {
+            "pattern": "^FOCUS_\\d{3,}$"
+          },
+          "parameters": {
+            "properties": {
+              "controls": {
+                "type": "object",
+                "properties": {
+                  "焦点目标": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "清晰范围": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "焦点目标",
+                  "清晰范围"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "category": {
+            "const": "构图"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "id": {
+            "pattern": "^COMP_\\d{3,}$"
+          },
+          "parameters": {
+            "properties": {
+              "controls": {
+                "type": "object",
+                "properties": {
+                  "画内位置": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "视线路径": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "画内位置",
+                  "视线路径"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "category": {
+            "const": "视角"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "id": {
+            "pattern": "^POV_\\d{3,}$"
+          },
+          "parameters": {
+            "properties": {
+              "controls": {
+                "type": "object",
+                "properties": {
+                  "观察位置": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "可见范围": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "观察位置",
+                  "可见范围"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "category": {
+            "const": "场面调度"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "id": {
+            "pattern": "^BLOCK_\\d{3,}$"
+          },
+          "parameters": {
+            "properties": {
+              "controls": {
+                "type": "object",
+                "properties": {
+                  "动作路线": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "交接时点": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "动作路线",
+                  "交接时点"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "category": {
+            "const": "光影"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "id": {
+            "pattern": "^LIGHT_\\d{3,}$"
+          },
+          "parameters": {
+            "properties": {
+              "controls": {
+                "type": "object",
+                "properties": {
+                  "光位与受光面": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "明暗控制": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "光位与受光面",
+                  "明暗控制"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "category": {
+            "const": "色彩"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "id": {
+            "pattern": "^COLOR_\\d{3,}$"
+          },
+          "parameters": {
+            "properties": {
+              "controls": {
+                "type": "object",
+                "properties": {
+                  "配色关系": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "校色参照": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "配色关系",
+                  "校色参照"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "category": {
+            "const": "时间表现"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "id": {
+            "pattern": "^TIME_\\d{3,}$"
+          },
+          "parameters": {
+            "properties": {
+              "controls": {
+                "type": "object",
+                "properties": {
+                  "时间处理": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "连续性参照": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "时间处理",
+                  "连续性参照"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "category": {
+            "const": "剪辑"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "id": {
+            "pattern": "^EDIT_\\d{3,}$"
+          },
+          "parameters": {
+            "properties": {
+              "controls": {
+                "type": "object",
+                "properties": {
+                  "剪接依据": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "接续参照": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "剪接依据",
+                  "接续参照"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "category": {
+            "const": "转场"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "id": {
+            "pattern": "^TRANS_\\d{3,}$"
+          },
+          "parameters": {
+            "properties": {
+              "controls": {
+                "type": "object",
+                "properties": {
+                  "交接方式": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "过渡边界": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "交接方式",
+                  "过渡边界"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "category": {
+            "const": "声音设计"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "id": {
+            "pattern": "^SOUND_\\d{3,}$"
+          },
+          "parameters": {
+            "properties": {
+              "controls": {
+                "type": "object",
+                "properties": {
+                  "声源与听点": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "混音控制": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "声源与听点",
+                  "混音控制"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "category": {
+            "const": "特殊摄影"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "id": {
+            "pattern": "^SPECIAL_\\d{3,}$"
+          },
+          "parameters": {
+            "properties": {
+              "controls": {
+                "type": "object",
+                "properties": {
+                  "实现方式": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "稳定参照": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "实现方式",
+                  "稳定参照"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "category": {
+            "const": "视觉叙事"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "id": {
+            "pattern": "^VIS_\\d{3,}$"
+          },
+          "parameters": {
+            "properties": {
+              "controls": {
+                "type": "object",
+                "properties": {
+                  "可见线索": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "揭示条件": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "可见线索",
+                  "揭示条件"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

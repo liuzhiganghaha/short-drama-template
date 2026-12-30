@@ -1,0 +1,114 @@
+id: CAM_MOV_010
+name: 弧线移动
+english_name: Arc Shot
+category: 运镜
+subcategory: 移动类
+
+# 1. 技巧定义
+definition: >
+  机位沿连续弧线改变观看方位，让人物与背景的相对位置逐步重排。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 侧面逐渐转为斜正面
+    - 背景线条连续错开
+    - 主体占幅可相对稳定
+  psychological:
+    - 角度变化暗示立场转移
+    - 轮廓展开增加亲近感
+    - 连续视差维持空间连贯
+
+# 3. 导演意图
+intentions:
+  - 接住转身
+  - 显出侧后表情
+  - 重排双人关系
+  - 绕过近景
+  - 改变观察立场
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 期待
+    - 亲密
+
+  narrative:
+    - 转身
+    - 接近
+
+  psychology:
+    - 探究
+    - 动摇
+
+  relationship:
+    - 亲近
+    - 试探
+
+  rhythm:
+    - 流动
+    - 平稳
+
+  style:
+    - 爱情
+    - 剧情
+
+  scene:
+    - 双人
+    - 会面
+
+  emotional_arc:
+    - 防备到靠近
+    - 试探到接受
+
+# 5. 执行参数
+parameters:
+  direction: 沿人物身侧的浅弧移至斜前方
+  speed: 平滑滑行，接近落幅时减速
+  stability: 保持高度稳定，焦点跟住近眼
+  start_shot: 正侧面中近景
+  end_shot: 中近景，斜前方四分之三侧脸
+  focal_length: 全画幅等效50-70毫米，焦距保持不变
+  duration_reference: 3-6秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 小幅绕行能看清新表情
+    - 主体需要保留稳定占幅
+    - 现场有一段弧形通道
+
+  avoid:
+    - 绕行会露出穿帮区
+    - 关键动作被肩挡住
+    - 方向变化缺乏叙事依据
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 中近景
+    - 跟焦
+    - 侧光
+    - 双人同框
+
+  alternatives:
+    - 环绕
+    - 斜向移动
+    - 侧面机位
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    摄影机沿人物身侧的一段浅弧线平稳滑行，
+    从侧面逐渐移至斜前方。
+    镜头始终朝向人物，
+    保持机位高度和焦距稳定，
+    让背景轮廓自然错开，
+    最后停在四分之三侧脸。
+
+  en: >
+    Glide along a shallow arc from the subject’s side to a front
+    three-quarter view. Keep the lens aimed at the subject with
+    constant height and focal length, allowing the background to
+    shift naturally before settling on the three-quarter face.

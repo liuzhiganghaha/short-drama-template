@@ -1,0 +1,113 @@
+id: FOCUS_004
+name: 跟焦
+english_name: Follow Focus
+category: 焦点景深
+subcategory: 焦点调度
+
+# 1. 技巧定义
+definition: >
+  根据目标与镜头距离的变化连续调整对焦，使所选部位在运动中保持清晰。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 主体细节持续可辨
+    - 焦平面随主体移动
+    - 背景虚化程度随距离变化
+  psychological:
+    - 清晰稳定维持情绪联系
+    - 连续注视增强追随感
+    - 短暂遮挡后迅速认回目标
+
+# 3. 导演意图
+intentions:
+  - 持续读清运动表情
+  - 稳定近距观察
+  - 跟住关键动作
+  - 保持主体身份
+  - 穿越遮挡后恢复清晰
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 紧张
+    - 期待
+
+  narrative:
+    - 接近
+    - 追赶
+
+  psychology:
+    - 专注
+    - 警觉
+
+  relationship:
+    - 同行
+    - 追击
+
+  rhythm:
+    - 连续
+    - 快速
+
+  style:
+    - 动作
+    - 纪实
+
+  scene:
+    - 行走
+    - 通道
+
+  emotional_arc:
+    - 远到近
+    - 静止到加速
+
+# 5. 执行参数
+parameters:
+  direction: 沿人物运动方向连续调整对焦距离
+  speed: 匹配人物与镜头之间的距离变化
+  stability: 平滑跟焦，遮挡时维持原目标，避免焦点来回搜索
+  start_shot: 中景，近眼清晰，前方有活动空间
+  end_shot: 中近景，人物靠近并经过遮挡后近眼仍清晰
+  focal_length: 全画幅等效50-85毫米，焦距保持不变
+  duration_reference: 3-7秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 人物持续改变距离
+    - 近眼或接触点必须清晰
+    - 遮挡前后能预测目标位置
+
+  avoid:
+    - 需要刻意丢失目标
+    - 对焦在多人之间无意跳变
+    - 固定落点更能控制揭示
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 正面跟拍
+    - 缓慢推镜
+    - 浅景深
+    - 稳定器穿行
+
+  alternatives:
+    - 预置焦点
+    - 深景深
+    - 移焦
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    根据人物与镜头之间不断变化的距离连续调整对焦，
+    使近眼始终清晰。
+    前景短暂遮挡时沿人物运动轨迹保持对焦，
+    遮挡消失后眼睛立即清楚可见，
+    焦点不来回搜索。
+
+  en: >
+    Pull focus continuously with the changing subject distance to
+    keep the nearer eye sharp. During a brief foreground
+    occlusion, follow the subject’s trajectory so the eye
+    reappears in sharp focus without hunting.

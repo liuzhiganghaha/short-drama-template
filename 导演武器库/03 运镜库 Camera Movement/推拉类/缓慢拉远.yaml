@@ -1,0 +1,119 @@
+id: CAM_MOV_002
+name: 缓慢拉远
+english_name: Slow Dolly Out
+category: 运镜
+subcategory: 推拉类
+
+# 1. 技巧定义
+definition: >
+  摄影机以恒定焦距沿拍摄轴线缓慢后退，从人物局部逐渐展开周围空间。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 主体占幅减小
+    - 画面边缘引入环境
+    - 前后景相对尺度变化
+  psychological:
+    - 心理距离逐渐拉开
+    - 新露出的空位强化缺席
+    - 视野打开也可带来释然
+
+# 3. 导演意图
+intentions:
+  - 展现环境
+  - 建立心理距离
+  - 强调人物渺小
+  - 揭示缺席
+  - 结束一段叙事
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 孤独
+    - 释然
+    - 绝望
+
+  narrative:
+    - 告别
+    - 被抛弃
+    - 人物死亡
+    - 展现环境
+    - 结束一段叙事
+
+  psychology:
+    - 留恋
+    - 放下
+
+  relationship:
+    - 分离
+    - 孤立
+    - 疏离
+
+  rhythm:
+    - 缓慢
+    - 舒缓
+
+  style:
+    - 写实
+    - 文艺
+
+  scene:
+    - 独处
+    - 尾声
+
+  emotional_arc:
+    - 相聚到离散
+    - 热闹到冷清
+
+# 5. 执行参数
+parameters:
+  direction: 沿拍摄轴线向后
+  speed: 缓慢，临近落幅柔和减速
+  stability: 保持机位高度稳定，连续跟焦人物
+  start_shot: 中近景
+  end_shot: 全景，周围环境由画框两侧展开
+  focal_length: 焦距保持不变
+  duration_reference: 4-8秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 环境改变对人物的理解
+    - 人物动作结束仍有余波
+    - 后退通道和落幅均可用
+
+  avoid:
+    - 新露区域提前泄底
+    - 退距不足
+    - 表情过早缩小
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 负空间
+    - 人物独处
+    - 环境音强化
+    - 延长停留
+
+  alternatives:
+    - 固定镜头
+    - 远景
+    - 光学变焦
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    摄影机从人物中近景开始，
+    沿拍摄轴线平稳缓慢地后退，
+    逐渐展开至全景。
+    保持焦距和机位高度不变，
+    持续跟焦人物，
+    让周围环境从画面边缘自然显露。
+
+  en: >
+    Begin in a medium close-up and dolly slowly and steadily
+    backward along the lens axis to a full shot. Maintain a
+    constant focal length and camera height, tracking focus on the
+    subject as the surroundings emerge at the edges of the frame.

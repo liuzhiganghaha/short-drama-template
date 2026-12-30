@@ -1,0 +1,113 @@
+id: CAM_MOV_016
+name: 摇臂升降
+english_name: Crane Shot
+category: 运镜
+subcategory: 升降类
+
+# 1. 技巧定义
+definition: >
+  摄影机随摇臂沿空间弧线升降，在改变高度的同时调整前后距离与观察角度。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 机位高度连续变化
+    - 近景遮挡逐层越过
+    - 局部与整体关系逐渐展开
+  psychological:
+    - 视野展开带来规模感
+    - 观察高度变化增强抽离
+    - 下降靠近可聚焦个人
+
+# 3. 导演意图
+intentions:
+  - 从个体揭示群体
+  - 引出空间格局
+  - 越过前排遮挡
+  - 从环境落到人物
+  - 完成段落收束
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 震撼
+    - 感慨
+
+  narrative:
+    - 规模
+    - 展现环境
+
+  psychology:
+    - 期待
+    - 释然
+
+  relationship:
+    - 群体
+    - 孤立
+
+  rhythm:
+    - 舒展
+    - 渐进
+
+  style:
+    - 史诗
+    - 戏剧
+
+  scene:
+    - 广场
+    - 群戏
+
+  emotional_arc:
+    - 个体到群体
+    - 局部到全貌
+
+# 5. 执行参数
+parameters:
+  direction: 沿摇臂弧线向上并略向前，镜头随高度下俯
+  speed: 平缓起升，越过前景后逐步减速
+  stability: 保持水平，俯角连续调整
+  start_shot: 低位中景，前景遮挡部分主体
+  end_shot: 高位展开环境，视距增幅足够时落到远景，否则保留较近景别
+  focal_length: 全画幅等效24-35毫米，焦距保持不变
+  duration_reference: 5-10秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 起落画面均有独立价值
+    - 摇臂全程净空充分
+    - 需要跨越近处障碍
+
+  avoid:
+    - 场地无法容纳扫过范围
+    - 只需原地转向
+    - 人物面部必须全程可辨
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 大远景
+    - 纵深调度
+    - 群体调度
+    - 深景深
+
+  alternatives:
+    - 垂直升降
+    - 航拍升降
+    - 顶拍
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    摄影机沿摇臂轨迹平滑向上升起并略向前移动，
+    越过近处前景后逐渐俯视主体。
+    保持焦距固定，
+    平稳调整俯仰角，
+    让画面从局部关系展开至完整空间。
+
+  en: >
+    Crane smoothly upward and slightly forward, clearing the near
+    foreground before gradually looking down on the subject. Keep
+    focal length fixed and adjust tilt fluidly as the shot opens
+    from a partial view to the full space.

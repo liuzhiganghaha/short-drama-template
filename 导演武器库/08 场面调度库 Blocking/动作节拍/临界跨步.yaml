@@ -1,0 +1,113 @@
+id: BLOCK_015
+name: 临界跨步
+english_name: Threshold Step
+category: 场面调度
+subcategory: 动作节拍
+
+# 1. 技巧定义
+definition: >
+  以可辨认的空间边界为参照，把迈脚、试探落地和身体越界分成有先后的动作。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 前脚与后脚分处边界两侧
+    - 承重从后向前转移
+    - 躯干越界晚于脚尖
+  psychological:
+    - 脚已探出而身体未动可显出迟疑
+    - 重心前移会让人预期决定落实
+    - 跨越完成能改变对归属的理解
+
+# 3. 导演意图
+intentions:
+  - 表现犹豫
+  - 明确进入时刻
+  - 区分试探与决定
+  - 标记空间归属变化
+  - 交代是否真正离开
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 紧张
+    - 期待
+
+  narrative:
+    - 退让
+    - 做出决定
+
+  psychology:
+    - 犹豫
+    - 决断
+
+  relationship:
+    - 陌生
+    - 分离
+
+  rhythm:
+    - 停顿
+    - 递进
+
+  style:
+    - 写实
+    - 剧情
+
+  scene:
+    - 门口
+    - 行走
+
+  emotional_arc:
+    - 犹豫到决定
+    - 防备到靠近
+
+# 5. 执行参数
+parameters:
+  direction: 从侧面垂直于人物越界方向取景
+  speed: 前脚试探落地，重心移交后后脚跟上
+  stability: 守住地面边界和双脚接触点
+  start_shot: 侧面全景，后脚承重
+  end_shot: 侧面全景，后脚越过分界，身体站稳
+  focal_length: 50mm定焦，双脚与边界同时清楚
+  duration_reference: 3-5秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 现场有真实分界
+    - 跨越带来后果
+    - 落脚和承重可见
+
+  avoid:
+    - 地面与脚被挡住
+    - 人物尚未落地就转移全部重量
+    - 跨线与否不影响叙事
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 侧面机位
+    - 全景
+    - 动作停顿
+    - 动作匹配
+
+  alternatives:
+    - 入画
+    - 出画
+    - 身体反应调度
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    从侧面完整拍到人物双脚和前方已有的空间分界。
+    让前脚先越过边界试探落地，
+    后脚仍支撑身体，
+    待重心移至前脚后再提起后脚，
+    连续拍完整个跨越过程。
+
+  en: >
+    Frame both feet and the existing boundary in profile. Let the
+    leading foot cross and touch down lightly while the rear foot
+    supports the body. Show the weight transfer before the
+    trailing foot lifts and follows in one continuous shot.

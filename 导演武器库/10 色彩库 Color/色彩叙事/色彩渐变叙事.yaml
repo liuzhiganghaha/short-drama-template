@@ -1,0 +1,114 @@
+id: COLOR_007
+name: 色彩渐变叙事
+english_name: Progressive Color Arc
+category: 色彩
+subcategory: 色彩叙事
+
+# 1. 技巧定义
+definition: >
+  让主色、色彩面积或饱和度随人物行动及故事阶段连续变化，在时间中形成可追踪的色彩进程。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 起始与结束的主色比例不同
+    - 中段颜色随受光和构图渐变
+    - 稳定参照物保留前后色差
+  psychological:
+    - 逐步感知心理转折
+    - 比较人物离开前后的处境
+    - 从残留色彩中感受旧状态的余韵
+
+# 3. 导演意图
+intentions:
+  - 铺垫关系变化
+  - 表现逐渐疏离
+  - 连接两段情绪
+  - 标记故事阶段
+  - 把转折留在环境里
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 惆怅
+    - 失落
+
+  narrative:
+    - 告别
+    - 反转
+
+  psychology:
+    - 留恋
+    - 戒备
+
+  relationship:
+    - 分离
+    - 疏离
+
+  rhythm:
+    - 缓慢
+    - 递进
+
+  style:
+    - 文艺
+    - 剧情
+
+  scene:
+    - 室内
+    - 旧地
+
+  emotional_arc:
+    - 亲近到疏离
+    - 热闹到冷清
+
+# 5. 执行参数
+parameters:
+  direction: 随主体离开暖区，逐步扩大冷色环境的占幅
+  speed: 缓慢连续过渡，随人物走位改变冷暖比例
+  stability: 稳定机身、肤色与黑位，原有暖光位置不变
+  start_shot: 中景，暖色占主导，远处可见少量冷色
+  end_shot: 中远景，冷色占主导，原处保留一小片暖色
+  focal_length: 选择能容纳两片光区的固定焦距，以取景变化控制色彩面积
+  duration_reference: 6-10秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 剧情状态存在可感知的起止
+    - 环境或走位支持渐变
+    - 不同阶段具有可比较的参照
+
+  avoid:
+    - 白平衡或黑位无故漂移
+    - 颜色变化先于应当保密的转折
+    - 反复变色掩盖人物表演
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 冷暖对比
+    - 人物走位
+    - 缓慢拉远
+    - 延长停留
+
+  alternatives:
+    - 色彩象征
+    - 视觉呼应
+    - 平行剪辑
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    以温暖的主色调开始，
+    随着主体逐渐离开原有暖光区，
+    让冷色环境占据更大画幅。
+    过渡中保留自然肤色与稳定黑位，
+    最终只在原先受光的位置留下一小片暖色。
+
+  en: >
+    Begin with a predominantly warm palette. As the subject leaves
+    the established pool of warm light, let cooler surroundings
+    fill more of the frame. Preserve natural skin tones and stable
+    blacks, ending with a small area of warmth at the original
+    position.

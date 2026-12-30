@@ -1,0 +1,113 @@
+id: BLOCK_004
+name: 入画
+english_name: Frame Entry
+category: 场面调度
+subcategory: 画框边界
+
+# 1. 技巧定义
+definition: >
+  让人物沿有据可循的画外路径进入画幅，控制身体首次出现和完整可辨的时刻。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 画边先出现局部
+    - 空置区域逐步被占据
+    - 进入速度改变主体可辨时间
+  psychological:
+    - 空处被填满能兑现等待
+    - 不同进入方向可制造意外
+    - 延迟露脸使观众先猜身份
+
+# 3. 导演意图
+intentions:
+  - 组织人物登场
+  - 兑现等待
+  - 改变构图重心
+  - 建立画外空间
+  - 控制身份揭露
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 欣喜
+    - 意外
+
+  narrative:
+    - 登场
+    - 归来
+
+  psychology:
+    - 期待
+    - 惊觉
+
+  relationship:
+    - 重逢
+    - 相遇
+
+  rhythm:
+    - 渐进
+    - 突变
+
+  style:
+    - 日常
+    - 悬疑
+
+  scene:
+    - 门口
+    - 街道
+
+  emotional_arc:
+    - 等待到相遇
+    - 未知到确认
+
+# 5. 执行参数
+parameters:
+  direction: 从画外沿通路走向画内预留位置
+  speed: 自然步速，身体完整入画后减速
+  stability: 固定机位和朝向，保持入口方位
+  start_shot: 全景，一侧预留空位
+  end_shot: 全景，人物进入空位并站稳
+  focal_length: 35mm定焦，预先对焦至人物落点
+  duration_reference: 3-6秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 存在可走的画外通路
+    - 首次出现时间重要
+    - 空位已经准备好接人
+
+  avoid:
+    - 人物无来路突然出现
+    - 反光提前暴露身份
+    - 入画后立即被前景挡死
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 固定镜头
+    - 三分法
+    - 画外声
+    - 延迟揭示
+
+  alternatives:
+    - 水平摇摄
+    - 横向移动
+    - 声音先入
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    摄影机固定在人物将要进入的空间，
+    起幅保留一侧空处。
+    让人物从画外沿连贯动线越过画边，
+    以自然步速进入预留位置，
+    身体完全入画后再减速停稳。
+
+  en: >
+    Lock the camera on the space the figure will enter, leaving
+    one side of the frame open. Let the figure cross the edge at a
+    natural walking pace, reach the reserved area and slow to a
+    stop only once fully in view.

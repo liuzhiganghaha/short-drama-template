@@ -1,0 +1,115 @@
+id: SOUND_003
+name: 主观声音
+english_name: Subjective Sound
+category: 声音设计
+subcategory: 主观听觉
+
+# 1. 技巧定义
+definition: >
+  按人物当下的听觉感受重新分配不同声源的清晰度、远近与响度。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 人物身体声音靠近
+    - 外界声源频色发生变化
+    - 注意对象可以先恢复清晰
+  psychological:
+    - 进入角色感知
+    - 感受生理压力
+    - 跟随人物重新辨认环境
+
+# 3. 导演意图
+intentions:
+  - 表现眩晕
+  - 突出呼吸紧迫
+  - 聚焦特定声音
+  - 呈现听觉误判
+  - 划分主客观视点
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 慌乱
+    - 恍惚
+
+  narrative:
+    - 逼近
+    - 误判
+    - 受撞
+
+  psychology:
+    - 失控
+    - 警觉
+
+  relationship:
+    - 围困
+    - 孤立
+
+  rhythm:
+    - 断续
+    - 蓄力
+
+  style:
+    - 心理惊悚
+    - 动作
+
+  scene:
+    - 人群
+    - 独处
+
+  emotional_arc:
+    - 镇静到慌乱
+    - 清醒到恍惚
+
+# 5. 执行参数
+parameters:
+  direction: 听点移近视点人物，先突出呼吸，再转向其注视的声源
+  speed: 周围人声渐远，高频逐渐减弱，注意力恢复时先还原目标声
+  stability: 人物呼吸与胸肩起伏同步，声源方位不跳变
+  start_shot: 人物头肩近景，周围人的轮廓可辨
+  end_shot: 保持近景，目光落定时目标声变清晰
+  focal_length: 中长焦固定，保留目光所向的空间
+  duration_reference: 4-7秒，跟随一次分神和重新聚焦
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 听觉视点已有明确归属
+    - 人物感知与客观现场存在差异
+    - 回到常态有触发依据
+
+  avoid:
+    - 观众必须客观辨清全部声源
+    - 不同人物听点混杂
+    - 处理让关键语义无法辨认
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 主观镜头
+    - 声音抽离
+    - 身体固定摄影
+    - 失焦
+
+  alternatives:
+    - 声音透视
+    - 环境音强化
+    - 声音遮蔽
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    将听觉位置贴近人物，
+    突出呼吸与身体细微动作的近距离质感。
+    周围人声逐渐变远、变闷，
+    人物重新集中注意时，
+    让目光所向的声源先恢复清晰。
+
+  en: >
+    Place the listening perspective close to the character,
+    bringing breath and subtle body movements into intimate
+    detail. Let surrounding voices grow distant and muffled. As
+    attention returns, restore clarity first to the source in the
+    character’s line of sight.

@@ -1,0 +1,113 @@
+id: TIME_006
+name: 延长停留
+english_name: Lingering Hold
+category: 时间表现
+subcategory: 时间停驻
+
+# 1. 技巧定义
+definition: >
+  主体动作结束后延迟剪点，使同一画面中的余势与现场声音继续按真实时间展开。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 主要动作已结束
+    - 细小动作仍在进行
+    - 原有环境声逐渐可辨
+  psychological:
+    - 延续情绪余波
+    - 增加等待回应的压力
+    - 让观众察觉表面反应之外的变化
+
+# 3. 导演意图
+intentions:
+  - 看见表情卸力
+  - 留出理解时间
+  - 强化缺席
+  - 延迟下一场进入
+  - 让沉默成为回答
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 孤独
+    - 失落
+
+  narrative:
+    - 告别
+    - 被抛弃
+
+  psychology:
+    - 留恋
+    - 忍耐
+
+  relationship:
+    - 分离
+    - 疏离
+    - 孤立
+
+  rhythm:
+    - 缓慢
+    - 停留
+
+  style:
+    - 文艺
+    - 写实
+
+  scene:
+    - 站台
+    - 独处
+
+  emotional_arc:
+    - 热闹到冷清
+    - 期待到落空
+
+# 5. 执行参数
+parameters:
+  direction: 留在原观察位置，动作结束后仍守住主体
+  speed: 常速延续至最后一处细微变化落稳
+  stability: 机位与构图保持稳定，不随目光偏移
+  start_shot: 中近景，主体刚完成主要动作
+  end_shot: 同一中近景，视线与身体余势逐渐落稳
+  focal_length: 沿用主动作结束时的焦距
+  duration_reference: 动作结束后续留2-5秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 动作结束后还有反应
+    - 现场留下新的关注点
+    - 刻意保持期待
+
+  avoid:
+    - 后镜已重复相同反应
+    - 停留提前泄露秘密
+    - 追逐节奏须保持连续
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 固定镜头
+    - 负空间
+    - 静默
+    - 环境音强化
+
+  alternatives:
+    - 反应镜头
+    - 定格
+    - 淡出
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    主要动作完成后保持原机位、景别与焦距，
+    继续常速拍摄。
+    让人物的呼吸、视线和身体余势自然延续，
+    等最后一次细微变化落稳再切走。
+
+  en: >
+    Hold the same camera position, shot size and focal length
+    after the main action ends. Continue in real time through the
+    subject’s breathing, shifting gaze and residual movement. Cut
+    only after the last small change settles.

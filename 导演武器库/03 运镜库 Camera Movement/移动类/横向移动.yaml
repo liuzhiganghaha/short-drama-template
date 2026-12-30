@@ -1,0 +1,112 @@
+id: CAM_MOV_007
+name: 横向移动
+english_name: Truck
+category: 运镜
+subcategory: 移动类
+
+# 1. 技巧定义
+definition: >
+  摄影机沿与主要拍摄方向近乎垂直的路线平移，从侧面改变观察位置。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 近景横移速度快于远景
+    - 遮挡边界逐步错开
+    - 主体距离可基本保持
+  psychological:
+    - 视差增强空间实感
+    - 逐层显露制造期待
+    - 旁移带来寻找视角的主动感
+
+# 3. 导演意图
+intentions:
+  - 绕开近景遮挡
+  - 呈现横向空间
+  - 突出纵深关系
+  - 引出隐藏人物
+  - 改变人物重叠
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 好奇
+    - 紧张
+
+  narrative:
+    - 信息揭示
+    - 寻找
+
+  psychology:
+    - 观察
+    - 警觉
+
+  relationship:
+    - 隐瞒
+    - 监视
+
+  rhythm:
+    - 平稳
+    - 渐进
+
+  style:
+    - 悬疑
+    - 纪实
+
+  scene:
+    - 柱廊
+    - 室内
+
+  emotional_arc:
+    - 遮蔽到显露
+    - 未知到发现
+
+# 5. 执行参数
+parameters:
+  direction: 沿直线轨道从左向右平移
+  speed: 匀速横移，近景划过速度快于远景
+  stability: 镜头朝向与机位高度固定
+  start_shot: 中景，近景与远景轮廓错开
+  end_shot: 中景，前景向左滑开，主体清晰
+  focal_length: 全画幅等效28-50毫米，焦距保持不变
+  duration_reference: 3-6秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 近远层次清楚
+    - 有连续横移通路
+    - 侧移后能获得新信息
+
+  avoid:
+    - 没有可用侧向空间
+    - 近景会盖住关键动作
+    - 落点仍被遮挡
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 前景遮挡
+    - 纵深分层
+    - 深景深
+    - 延迟揭示
+
+  alternatives:
+    - 水平摇摄
+    - 斜向移动
+    - 视线匹配
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    摄影机沿直线轨道从左向右匀速横移，
+    保持镜头朝向、机位高度和焦距不变。
+    近处景物向画面左侧滑过的速度明显快于远景，
+    主体保持清晰。
+
+  en: >
+    Truck from left to right at a constant speed, keeping camera
+    orientation, height and focal length fixed. Let nearby
+    elements slide left across the frame noticeably faster than
+    the distant background while the subject stays sharp.

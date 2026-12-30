@@ -1,0 +1,113 @@
+id: COMP_013
+name: 对角线构图
+english_name: Diagonal Composition
+category: 构图
+subcategory: 方向
+
+# 1. 技巧定义
+definition: >
+  借场景边缘、人体姿态或动线沿画面对角方向组织视觉重心。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 斜线跨越不同画面高度
+    - 两端可串起远近位置
+    - 沿线运动同时改变横纵坐标
+  psychological:
+    - 观众倾向于预判运动去向
+    - 斜向关系增加未稳定的感觉
+    - 高低落差可使行进显得费力
+
+# 3. 导演意图
+intentions:
+  - 带出运动方向
+  - 表现高差
+  - 组织追逐
+  - 连接远近两点
+  - 强调失衡
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 紧迫
+    - 期待
+
+  narrative:
+    - 追赶
+    - 接近
+
+  psychology:
+    - 专注
+    - 警觉
+
+  relationship:
+    - 竞争
+    - 追击
+
+  rhythm:
+    - 快速
+    - 渐进
+
+  style:
+    - 动作
+    - 运动
+
+  scene:
+    - 行走
+    - 街道
+
+  emotional_arc:
+    - 远到近
+    - 平静到危险
+
+# 5. 执行参数
+parameters:
+  direction: 沿画面左下至右上的斜向结构取景
+  speed: 人物沿斜线匀速行进
+  stability: 锁定机位与斜线两端
+  start_shot: 远景，主体靠近斜线起点
+  end_shot: 远景，主体移至斜线中段的视觉重心
+  focal_length: 28mm定焦，保留斜向纵深
+  duration_reference: 4-8秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 现场已有连续斜面
+    - 追赶双方有明显落差
+    - 动作沿斜线展开
+
+  avoid:
+    - 线条直穿关键面部
+    - 斜线指向无关亮点
+    - 换角度后上下方向混乱
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 广角
+    - 全景
+    - 人物走位
+    - 斜向移动
+
+  alternatives:
+    - 引导线
+    - 荷兰角
+    - 纵深分层
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    利用现场已有的斜向结构，
+    从画面左下方向右上方组织纵深。
+    让主体沿斜线方向进入画面重心，
+    机位保持稳定，
+    保留起点与终点之间连续可辨的斜向轮廓。
+
+  en: >
+    Use an existing diagonal in the setting to carry depth from
+    the lower left toward the upper right. Hold the camera steady
+    as the subject follows that diagonal into the visual center,
+    keeping the line readable from end to end.

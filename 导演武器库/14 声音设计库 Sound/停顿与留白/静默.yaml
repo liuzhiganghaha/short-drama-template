@@ -1,0 +1,115 @@
+id: SOUND_004
+name: 静默
+english_name: Silence
+category: 声音设计
+subcategory: 停顿与留白
+
+# 1. 技巧定义
+definition: >
+  在特定时间内停止主要对白和前景动作声，保留与现场相符的微弱空间底声。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 突出声源相继停止
+    - 低响度环境层仍存在
+    - 下一次发声的起点更清楚
+  psychological:
+    - 激发等待回应的心理
+    - 增加停顿压力
+    - 让情绪有消化时间
+
+# 3. 导演意图
+intentions:
+  - 表现无言回应
+  - 延缓决定
+  - 保留事后余波
+  - 拉开响度反差
+  - 突出下一声动作
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 紧张
+    - 平静
+    - 尴尬
+
+  narrative:
+    - 等待
+    - 做出决定
+
+  psychology:
+    - 忍耐
+    - 犹豫
+    - 无人理解
+
+  relationship:
+    - 对峙
+    - 疏离
+    - 隔阂
+
+  rhythm:
+    - 停顿
+    - 蓄力
+
+  style:
+    - 写实
+    - 心理剧
+
+  scene:
+    - 对话
+    - 尾声
+
+  emotional_arc:
+    - 安静到紧张
+    - 激烈到平静
+
+# 5. 执行参数
+parameters:
+  direction: 从最后一句话和动作的尾音退至现场底声
+  speed: 自然收尾，下一次动作发生才重新起声
+  stability: 保持底声轻微且连续
+  start_shot: 人物中近景，口型闭合，手部停住
+  end_shot: 原景别留到人物再次出声或动作
+  focal_length: 固定焦距，保留脸部与手部
+  duration_reference: 静留一次自然呼吸，约2-4秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 人物确有停止动作的时机
+    - 前声已自然收尾
+    - 停顿仍有可见期待
+
+  avoid:
+    - 持续动作理应发声
+    - 无依据切断全部现场底声
+    - 静默遮去必要信息
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 固定镜头
+    - 延长停留
+    - 动作停顿
+    - 反应镜头
+
+  alternatives:
+    - 声音抽离
+    - 环境音强化
+    - 声画对位
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    让最后一句对白和主要动作声自然收尾，
+    在人物停顿期间只保留微弱、稳定的现场底声。
+    留足一次自然呼吸的时间，
+    等下一次真实动作发生再恢复前景声。
+
+  en: >
+    Let the final line and main movement sounds decay naturally.
+    During the pause, retain only faint, steady location ambience.
+    Leave room for one natural breath and bring foreground sound
+    back with the next visible action.

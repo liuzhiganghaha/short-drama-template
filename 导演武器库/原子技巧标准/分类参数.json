@@ -1,0 +1,130 @@
+{
+  "景别": {
+    "directory": "01 景别库 Shot Size",
+    "prefix": "SHOT_SIZE_",
+    "controls": [
+      "取景边界",
+      "保留信息"
+    ]
+  },
+  "机位": {
+    "directory": "02 机位库 Camera Angle",
+    "prefix": "CAM_ANG_",
+    "controls": [
+      "机位位置",
+      "朝向参照"
+    ]
+  },
+  "运镜": {
+    "directory": "03 运镜库 Camera Movement",
+    "prefix": "CAM_MOV_",
+    "controls": [
+      "运动路径",
+      "起停依据"
+    ]
+  },
+  "镜头光学": {
+    "directory": "04 镜头光学库 Lens",
+    "prefix": "LENS_",
+    "controls": [
+      "机位与视角",
+      "成像控制"
+    ]
+  },
+  "焦点景深": {
+    "directory": "05 焦点景深库 Focus",
+    "prefix": "FOCUS_",
+    "controls": [
+      "焦点目标",
+      "清晰范围"
+    ]
+  },
+  "构图": {
+    "directory": "06 构图库 Composition",
+    "prefix": "COMP_",
+    "controls": [
+      "画内位置",
+      "视线路径"
+    ]
+  },
+  "视角": {
+    "directory": "07 视角库 Perspective",
+    "prefix": "POV_",
+    "controls": [
+      "观察位置",
+      "可见范围"
+    ]
+  },
+  "场面调度": {
+    "directory": "08 场面调度库 Blocking",
+    "prefix": "BLOCK_",
+    "controls": [
+      "动作路线",
+      "交接时点"
+    ]
+  },
+  "光影": {
+    "directory": "09 光影库 Lighting",
+    "prefix": "LIGHT_",
+    "controls": [
+      "光位与受光面",
+      "明暗控制"
+    ]
+  },
+  "色彩": {
+    "directory": "10 色彩库 Color",
+    "prefix": "COLOR_",
+    "controls": [
+      "配色关系",
+      "校色参照"
+    ]
+  },
+  "时间表现": {
+    "directory": "11 时间表现库 Time",
+    "prefix": "TIME_",
+    "controls": [
+      "时间处理",
+      "连续性参照"
+    ]
+  },
+  "剪辑": {
+    "directory": "12 剪辑库 Editing",
+    "prefix": "EDIT_",
+    "controls": [
+      "剪接依据",
+      "接续参照"
+    ]
+  },
+  "转场": {
+    "directory": "13 转场库 Transition",
+    "prefix": "TRANS_",
+    "controls": [
+      "交接方式",
+      "过渡边界"
+    ]
+  },
+  "声音设计": {
+    "directory": "14 声音设计库 Sound",
+    "prefix": "SOUND_",
+    "controls": [
+      "声源与听点",
+      "混音控制"
+    ]
+  },
+  "特殊摄影": {
+    "directory": "15 特殊摄影库 Special Techniques",
+    "prefix": "SPECIAL_",
+    "controls": [
+      "实现方式",
+      "稳定参照"
+    ]
+  },
+  "视觉叙事": {
+    "directory": "16 视觉叙事库 Visual Storytelling",
+    "prefix": "VIS_",
+    "controls": [
+      "可见线索",
+      "揭示条件"
+    ]
+  }
+}

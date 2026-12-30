@@ -1,0 +1,115 @@
+id: CAM_ANG_008
+name: 背面机位
+english_name: Rear View
+category: 机位
+subcategory: 观察方位
+
+# 1. 技巧定义
+definition: >
+  从人物身后观察身体及其朝向的空间，让正面表情暂时留在画外。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 背部轮廓成为视觉主体
+    - 肩线和头部朝向可辨
+    - 人物面前的空间部分可见
+  psychological:
+    - 表情缺席促使猜测
+    - 共享朝向增强同行感
+    - 背部反应保留心理悬念
+
+# 3. 导演意图
+intentions:
+  - 延后揭示表情
+  - 观察肩背反应
+  - 保留前路未知
+  - 隐藏人物身份
+  - 表现拒绝交流
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 不安
+    - 孤独
+    - 疏离
+
+  narrative:
+    - 隐瞒
+    - 离去
+
+  psychology:
+    - 隐忍
+    - 戒备
+
+  relationship:
+    - 疏离
+    - 分离
+    - 主动疏远
+
+  rhythm:
+    - 克制
+    - 停留
+
+  style:
+    - 悬疑
+    - 剧情
+
+  scene:
+    - 门口
+    - 独处
+
+  emotional_arc:
+    - 平静到不安
+    - 亲近到疏离
+
+# 5. 执行参数
+parameters:
+  direction: 从人物正后方朝其面向的空间取景
+  speed: 定机，保留自然呼吸与重心变化
+  stability: 画框稳定，肩背居中
+  start_shot: 背面中景，后脑和肩背完整入画
+  end_shot: 背面中景，身体两侧轮廓可辨，正脸留在画外
+  focal_length: 全画幅等效40-60毫米，焦距保持不变
+  duration_reference: 3-7秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 正脸需要保密
+    - 身体能传达反馈
+    - 观众需要跟人物看向同一处
+
+  avoid:
+    - 倒影提前泄露身份
+    - 嘴形决定信息归属
+    - 背部完全挡住目标
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 背面跟拍
+    - 画外声
+    - 负空间
+    - 动作停顿
+
+  alternatives:
+    - 侧面机位
+    - 主观镜头
+    - 过肩镜头
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    摄影机从人物正后方拍摄，
+    保留后脑、肩背和身体两侧的轮廓。
+    画框始终以背部为中心，
+    让肩线、呼吸和重心的变化清晰可见，
+    正脸始终留在画外。
+
+  en: >
+    Film from directly behind the subject, including the back of
+    the head, shoulders and both sides of the body. Keep the back
+    centered so changes in the shoulder line, breathing and weight
+    are visible while the face stays out of view.

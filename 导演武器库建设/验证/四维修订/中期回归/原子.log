@@ -1,0 +1,22 @@
+test_aliases_and_ids (__main__.Phase02.test_aliases_and_ids) ... ok
+test_associations (__main__.Phase02.test_associations) ... ok
+test_category (__main__.Phase02.test_category) ... ok
+test_cli (__main__.Phase02.test_cli) ... ok
+test_duplicate_content (__main__.Phase02.test_duplicate_content) ... ok
+test_duplicate_keys (__main__.Phase02.test_duplicate_keys) ... ok
+test_duplicate_yaml_id (__main__.Phase02.test_duplicate_yaml_id) ... ok
+test_export_schema (__main__.Phase02.test_export_schema) ... ok
+test_full_coverage (__main__.Phase02.test_full_coverage) ... ok
+test_generated_files_and_handoffs (__main__.Phase02.test_generated_files_and_handoffs) ... ok
+test_invalid_types_categories_and_aliases (__main__.Phase02.test_invalid_types_categories_and_aliases) ... ok
+test_legacy_format_and_template (__main__.Phase02.test_legacy_format_and_template) ... ok
+test_missing_and_extra_fields (__main__.Phase02.test_missing_and_extra_fields) ... ok
+test_missing_reference_and_self_reference (__main__.Phase02.test_missing_reference_and_self_reference) ... ok
+test_parameter_conflicts (__main__.Phase02.test_parameter_conflicts) ... ok
+test_parameters_prompts (__main__.Phase02.test_parameters_prompts) ... ok
+test_professional_review (__main__.Phase02.test_professional_review) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 2.022s
+
+OK

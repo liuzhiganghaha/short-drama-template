@@ -1,0 +1,114 @@
+id: EDIT_002
+name: 交叉剪辑
+english_name: Cross-Cutting
+category: 剪辑
+subcategory: 多线叙事
+
+# 1. 技巧定义
+definition: >
+  将同一时段内相互关联的多条行动线交替呈现，随事件进度改变切换时机。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 两个空间轮流出现
+    - 每次切回都能看到进展
+    - 时间线索逐步汇合
+  psychological:
+    - 迫使观众比较剩余时间
+    - 形成预期与担心
+    - 临近结果时加剧紧迫感
+
+# 3. 导演意图
+intentions:
+  - 并行推进追逃
+  - 建立倒计时
+  - 制造知情差
+  - 延迟相遇结果
+  - 比较双方行动速度
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 紧张
+    - 焦急
+    - 悬念
+
+  narrative:
+    - 逼近
+    - 逃离
+    - 倒计时
+
+  psychology:
+    - 警觉
+    - 期待
+
+  relationship:
+    - 追赶
+    - 竞争
+
+  rhythm:
+    - 交替
+    - 加速
+
+  style:
+    - 悬疑
+    - 动作
+
+  scene:
+    - 街道
+    - 群戏
+
+  emotional_arc:
+    - 平静到危险
+    - 紧张到释放
+
+# 5. 执行参数
+parameters:
+  direction: 在两处同时发生的行动之间往返，分别保持各自的运动方向
+  speed: 两线按真实时间推进，接近关键时刻时逐步缩短镜长
+  stability: 每处保留固定地标，切回时接上画外已推进的进度
+  start_shot: 两处分别用全景建立人物与目标的距离
+  end_shot: 中近景交替呈现双方接近关键时刻的动作
+  focal_length: 两处依实际距离独立选焦距，重复视点保持一致
+  duration_reference: 前段每镜2-4秒，临近交汇时每镜0.5-2秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 两条行动确实同时发生
+    - 进度可以比较
+    - 切回后方位明确
+
+  avoid:
+    - 两地时间关系含混
+    - 人物错误听见异地声源
+    - 重复切换没有新进展
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 远景
+    - 知情差
+    - 硬切
+    - 声音桥
+
+  alternatives:
+    - 平行剪辑
+    - 前后景调度
+    - 镜内长镜头
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    先分别交代两处同时发生的行动，
+    再按同一时间线交替切换。
+    每次切回都从该处行动已推进的位置接起，
+    随着双方接近关键时刻逐渐缩短镜头时长。
+
+  en: >
+    Establish two simultaneous actions in separate spaces, then
+    intercut them on a shared timeline. On each return, pick up
+    the action where it has advanced to. Gradually shorten the
+    shots as both actions approach the decisive moment.

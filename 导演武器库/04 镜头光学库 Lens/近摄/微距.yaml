@@ -1,0 +1,116 @@
+id: LENS_004
+name: 微距
+english_name: Macro
+category: 镜头光学
+subcategory: 近摄
+
+# 1. 技巧定义
+definition: >
+  以较高的实际成像放大倍率近距离拍摄细小主体，使肉眼易忽略的结构清楚可见。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 细小纹理充满画面
+    - 可用景深通常很窄
+    - 轻微位移就会明显改变构图和焦点
+  psychological:
+    - 细节放大强化触觉联想
+    - 狭小清晰区集中注意力
+    - 微小变化获得悬念
+
+# 3. 导演意图
+intentions:
+  - 辨认微小证据
+  - 强调材质纹理
+  - 观察接触过程
+  - 放大生理细节
+  - 突出细微位移
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 好奇
+    - 紧张
+
+  narrative:
+    - 查验
+    - 发现
+
+  psychology:
+    - 专注
+    - 怀疑
+
+  relationship:
+    - 调查
+    - 隐瞒
+
+  rhythm:
+    - 缓慢
+    - 停顿
+
+  style:
+    - 悬疑
+    - 写实
+
+  scene:
+    - 案头
+    - 交接
+    - 操作台
+
+  emotional_arc:
+    - 未知到确认
+    - 怀疑到确认
+
+# 5. 执行参数
+parameters:
+  direction: 贴近主体，将焦平面对准关键纹理
+  speed: 定机，随毫米级位移细调焦点
+  stability: 机身稳固，放大倍率接近一比一
+  start_shot: 局部极特写，主体纹理填满画幅
+  end_shot: 极特写，关键细节清楚，焦外自然过渡
+  focal_length: 全画幅等效90-105毫米微距镜头，焦距保持不变
+  duration_reference: 2-5秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 局部纹理承担信息
+    - 近摄距离与照明允许
+    - 主体归属已明确
+
+  avoid:
+    - 主体移动超出清晰范围
+    - 镜头遮住必要光线
+    - 需要同时看到人物反应
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 极特写
+    - 预置焦点
+    - 固定镜头
+    - 触点拟音
+
+  alternatives:
+    - 特写
+    - 插入镜头
+    - 慢动作
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    使用微距镜头以接近一比一的放大倍率拍摄主体局部，
+    让细小纹理充满画面。
+    稳固机位，
+    将焦平面对准关键细节，
+    随极小的距离变化精细跟焦，
+    保留自然的焦外过渡。
+
+  en: >
+    Use a macro lens at nearly life-size magnification to fill the
+    frame with fine surface texture. Stabilize the camera, align
+    the focus plane with the key detail and make minute focus
+    adjustments as distance changes, preserving natural focus
+    falloff.

@@ -1,0 +1,114 @@
+id: BLOCK_005
+name: 出画
+english_name: Frame Exit
+category: 场面调度
+subcategory: 画框边界
+
+# 1. 技巧定义
+definition: >
+  让人物沿连续方向越过画边离开视野，并把画面交给留下的人或空间。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 人体轮廓依次越界
+    - 原位置出现空缺
+    - 剩余人物成为新的视觉中心
+  psychological:
+    - 观众会意识到离去已经发生
+    - 空位可使缺席更具体
+    - 仍能听见的脚步让联系逐渐消退
+
+# 3. 导演意图
+intentions:
+  - 完成离场
+  - 转移叙事视点
+  - 留下情绪余韵
+  - 建立画外去向
+  - 显出关系中断
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 孤独
+    - 失落
+
+  narrative:
+    - 被抛弃
+    - 离去
+
+  psychology:
+    - 空落
+    - 留恋
+
+  relationship:
+    - 分离
+    - 疏离
+    - 主动疏远
+
+  rhythm:
+    - 停顿
+    - 缓慢
+
+  style:
+    - 剧情
+    - 文艺
+
+  scene:
+    - 门口
+    - 街道
+
+  emotional_arc:
+    - 相聚到离散
+    - 热闹到冷清
+
+# 5. 执行参数
+parameters:
+  direction: 人物沿既定动线越过画边
+  speed: 持续走出，完全离画后多停一拍
+  stability: 锁定机位，不追随离开的人物
+  start_shot: 全景，人物与离开路径同框
+  end_shot: 全景，人物完全离画，留下原有空间
+  focal_length: 35mm定焦，保持空处清晰度稳定
+  duration_reference: 4-7秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 离开后仍有画内反应
+    - 人物有实际去路
+    - 需要比较离场前后
+
+  avoid:
+    - 离画方向与后镜相冲突
+    - 画外动作决定重要事实
+    - 人物越界时身体无故消失
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 固定镜头
+    - 负空间
+    - 声音透视
+    - 延长停留
+
+  alternatives:
+    - 背面跟拍
+    - 切离与返回
+    - 缓慢拉远
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    以固定机位保留人物通向画边的完整路径。
+    人物沿既定方向连续走出画面，
+    镜头保持原有朝向，
+    直到身体轮廓完全越过边界后，
+    继续停留在余下的空间。
+
+  en: >
+    Lock the camera with the path to the frame edge in view. Let
+    the figure walk out in one continuous movement. Maintain the
+    original angle until the entire silhouette clears the edge,
+    then linger on the remaining space.

@@ -1,0 +1,112 @@
+id: SHOT_SIZE_002
+name: 远景
+english_name: Long Shot
+category: 景别
+subcategory: 环境尺度
+
+# 1. 技巧定义
+definition: >
+  在可辨人物全身与主要动作的同时，完整容纳周围环境和行动路线。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 全身与去向同框
+    - 位置变化有固定地标参照
+    - 前后人物的距离可比较
+  psychological:
+    - 清楚路线减少迷失感
+    - 剩余距离引发预期
+    - 观看距离保留旁观立场
+
+# 3. 导演意图
+intentions:
+  - 建立空间方位
+  - 显示追赶差距
+  - 说明出口关系
+  - 保留群体反应
+  - 交代入场路线
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 期待
+    - 紧张
+
+  narrative:
+    - 赶路
+    - 追赶
+
+  psychology:
+    - 搜寻
+    - 警觉
+
+  relationship:
+    - 同行
+    - 追击
+
+  rhythm:
+    - 持续
+    - 平稳
+
+  style:
+    - 纪实
+    - 动作
+
+  scene:
+    - 街道
+    - 走廊
+
+  emotional_arc:
+    - 远到近
+    - 安静到紧张
+
+# 5. 执行参数
+parameters:
+  direction: 从行进路线一侧朝向人物和目的地
+  speed: 定机，保留人物自然步速
+  stability: 锁定视点，画面两侧留足行动范围
+  start_shot: 远景，完整交代人物全身与来路
+  end_shot: 远景，保住人物去向和方位参照
+  focal_length: 全画幅等效28-50毫米，焦距保持不变
+  duration_reference: 4-8秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 人物行动指向明确
+    - 需要预先展示出口
+    - 多人路线即将汇合
+
+  avoid:
+    - 对白依赖细微口型
+    - 环境会提前泄露答案
+    - 行动路径被遮断
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 引导线
+    - 深景深
+    - 侧面跟拍
+    - 人物走位
+
+  alternatives:
+    - 大远景
+    - 全景
+    - 俯拍
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    以远景完整呈现人物全身和周围的空间关系，
+    画面两侧保留足够的行动范围。
+    维持这一观察距离，
+    让人物的位置变化始终有清晰的环境参照。
+
+  en: >
+    Use a long shot that includes the entire figure and its
+    surroundings, with ample room for movement on either side.
+    Maintain this viewing distance so fixed features in the
+    setting make every change of position clear.

@@ -1,0 +1,116 @@
+id: BLOCK_013
+name: 共同持物
+english_name: Shared Prop Handling
+category: 场面调度
+subcategory: 物件接触
+
+# 1. 技巧定义
+definition: >
+  呈现物件从一人控制转向另一人控制时，双方短暂同时接触和承担重量的阶段。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 双方接触位置可以核对
+    - 承重改变手腕姿态
+    - 松手发生在接稳之后
+  psychological:
+    - 观众可以判断谁不愿放手
+    - 共同持有使交接结果暂时悬而未决
+    - 真实受力提升触感可信度
+
+# 3. 导演意图
+intentions:
+  - 明确物件归属
+  - 表现不舍
+  - 建立触觉联系
+  - 区分交接与争夺
+  - 保证动作连续
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 紧张
+    - 亲密
+
+  narrative:
+    - 交接
+    - 告别
+
+  psychology:
+    - 犹豫
+    - 留恋
+    - 信任
+
+  relationship:
+    - 合作
+    - 分离
+    - 信任
+
+  rhythm:
+    - 停顿
+    - 连续
+
+  style:
+    - 写实
+    - 爱情
+
+  scene:
+    - 交接
+    - 双人
+
+  emotional_arc:
+    - 犹豫到决定
+    - 亲近到疏离
+
+# 5. 执行参数
+parameters:
+  direction: 从双手接触面可见的一侧取景
+  speed: 先接触再共持，握稳后逐指松开
+  stability: 机位稳定，物件朝向与重量转移连续
+  start_shot: 手部近景，接收者刚触到物件
+  end_shot: 手部近景，递出者松开，接收者独立承重
+  focal_length: 70mm定焦，清晰范围覆盖双方手指
+  duration_reference: 3-6秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 物件确实需要递接
+    - 双方手部可见
+    - 松手先后影响判断
+
+  avoid:
+    - 持物手与前镜不符
+    - 双方都未承重时物件悬空
+    - 无对抗依据却突然拉扯
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 特写
+    - 触点拟音
+    - 动作匹配
+    - 双人同框
+
+  alternatives:
+    - 中景
+    - 动作停顿
+    - 插入镜头
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    用手部近景完整呈现两人交接物件的过程。
+    接收者先接触并托住物件，
+    双方短暂共同承重，
+    待接收者握稳后递出者才逐指松开，
+    保持物件位置和朝向连续。
+
+  en: >
+    Frame both sets of hands closely through the entire handoff.
+    The receiver makes contact and supports the object, both
+    briefly share its weight, and the giver releases finger by
+    finger only after the receiver has a secure grip. Preserve the
+    object's position and orientation.

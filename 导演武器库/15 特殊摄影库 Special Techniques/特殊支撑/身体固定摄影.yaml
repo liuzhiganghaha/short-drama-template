@@ -1,0 +1,115 @@
+id: SPECIAL_006
+name: 身体固定摄影
+english_name: Body-Mounted Camera
+category: 特殊摄影
+subcategory: 特殊支撑
+
+# 1. 技巧定义
+definition: >
+  把摄影机与人物躯干刚性连接并朝向自身，使身体相对画框稳定而周围空间随人转动。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 肩线位置相对稳定
+    - 背景随转身快速位移
+    - 头部仍可相对躯干活动
+  psychological:
+    - 稳定面孔与晃动空间产生矛盾感
+    - 观众持续面对人物的即时反应
+    - 无法转看前路可强化失控感
+
+# 3. 导演意图
+intentions:
+  - 放大惊慌反应
+  - 表现方向感丧失
+  - 保持奔跑中的面部占幅
+  - 隔离环境中的人物
+  - 把运动冲击传给观众
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 慌乱
+    - 眩晕
+
+  narrative:
+    - 逃离
+    - 追赶
+
+  psychology:
+    - 失控
+    - 戒备
+
+  relationship:
+    - 追击
+    - 孤立
+
+  rhythm:
+    - 急促
+    - 持续
+
+  style:
+    - 动作
+    - 心理惊悚
+
+  scene:
+    - 行走
+    - 人群
+
+  emotional_arc:
+    - 镇静到慌乱
+    - 稳定到失衡
+
+# 5. 执行参数
+parameters:
+  direction: 摄影机固定在躯干前方朝向人物面部，随身体转向
+  speed: 跟随躯干同步转动，保留头部自然起伏
+  stability: 机身与躯干刚性连接，两肩距画边相对稳定
+  start_shot: 正面头肩近景，背景地标可辨
+  end_shot: 保持人物占幅，转身后背景掠过并停稳
+  focal_length: 按支架距离选定广角焦距，脸部保持在画面中心
+  duration_reference: 2-5秒，覆盖一次完整转身
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 人物正脸是主要信息
+    - 身体转动能带动背景
+    - 固定位置不会妨碍动作
+
+  avoid:
+    - 必须看见人物眼前所见
+    - 旋转过密造成持续不适
+    - 安装或模拟方式限制人物安全动作
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 主观声音
+    - 近景
+    - 广角
+    - 声音抽离
+
+  alternatives:
+    - 正面跟拍
+    - 手持跟拍
+    - 主观镜头
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    将摄影机固定在人物躯干前方，
+    镜头朝向面部，
+    取头肩近景。
+    机位随躯干同步转动，
+    肩线和画边距离保持稳定，
+    头部保留自然起伏，
+    背景随转身快速掠过。
+
+  en: >
+    Mount the camera rigidly in front of the torso, facing the
+    subject in a head-and-shoulders close-up. Keep the shoulders
+    steady relative to the frame as the torso turns, allowing
+    natural head motion while the background sweeps past.

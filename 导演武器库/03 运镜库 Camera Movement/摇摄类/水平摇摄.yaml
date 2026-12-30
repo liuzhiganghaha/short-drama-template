@@ -1,0 +1,114 @@
+id: CAM_MOV_004
+name: 水平摇摄
+english_name: Pan
+category: 运镜
+subcategory: 摇摄类
+
+# 1. 技巧定义
+definition: >
+  摄影机位置固定，镜头绕垂直轴向左或向右转动，连续改变观察方向。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 横向空间逐步显露
+    - 视点位置不变
+    - 前后重叠关系受同一视线限制
+  psychological:
+    - 转向模拟主动寻找
+    - 连续空间维持方向感
+    - 停下的位置成为注意终点
+
+# 3. 导演意图
+intentions:
+  - 展示横向布局
+  - 跟随目光
+  - 引出画外声源
+  - 连接左右人物
+  - 扫描行动路线
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 好奇
+    - 警觉
+
+  narrative:
+    - 发现
+    - 寻找
+
+  psychology:
+    - 搜寻
+    - 怀疑
+
+  relationship:
+    - 同行
+    - 监视
+
+  rhythm:
+    - 平稳
+    - 连续
+
+  style:
+    - 纪实
+    - 悬疑
+
+  scene:
+    - 走廊
+    - 观察
+
+  emotional_arc:
+    - 未知到确认
+    - 遮蔽到显露
+
+# 5. 执行参数
+parameters:
+  direction: 固定机位，绕垂直轴从左向右摇摄
+  speed: 轻缓起摇，中段匀速，落幅前减速
+  stability: 高度与俯仰角保持不变
+  start_shot: 中景，先见左侧主体
+  end_shot: 中景，在右侧目标处停稳
+  focal_length: 全画幅等效35-50毫米，焦距保持不变
+  duration_reference: 3-6秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 目标分居横向两侧
+    - 可从同一机位看全
+    - 转向过程值得保留
+
+  avoid:
+    - 需要绕开实体遮挡
+    - 扫过区域提前泄密
+    - 摇速使沿途信息难辨
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 视线调度
+    - 画外声
+    - 深景深
+    - 入画
+
+  alternatives:
+    - 横向移动
+    - 快速甩镜
+    - 视线匹配
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    摄影机固定在原地，
+    绕垂直轴从左向右平稳摇摄，
+    保持镜头高度、俯仰角和焦距不变。
+    起幅轻缓加速，
+    接近目标时逐渐减速，
+    落幅准确停稳。
+
+  en: >
+    Pan smoothly from left to right around a fixed vertical axis,
+    maintaining camera height, tilt and focal length. Ease into
+    the pan, decelerate as the target comes into view and settle
+    precisely on it.

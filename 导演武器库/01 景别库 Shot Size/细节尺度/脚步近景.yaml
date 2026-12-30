@@ -1,0 +1,92 @@
+id: SHOT_SIZE_011
+name: 脚步近景
+english_name: Footwork Close Shot
+category: 景别
+subcategory: 细节尺度
+
+# 1. 技巧定义
+definition: >
+  取小腿下段到地面，让双脚、落脚点和相邻地标同框，保留重心转移所需的横向或纵向空间。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 鞋跟离地能和另一脚对照
+    - 地线提供脚尖位置基准
+    - 一小步的去向仍在画内
+  psychological:
+    - 先抬脚再收回能传达犹豫
+    - 迟迟没有落地声会延长等待
+    - 不见脸时只能判断动作结果
+
+# 3. 导演意图
+intentions:
+  - 看清停步在哪一侧
+  - 分辨试探和跨过
+  - 辨认重心有没有跟上
+  - 让地面边界成为选择
+  - 用鞋声交代动作完成
+
+# 4. 多维度检索标签
+tags:
+  emotion: []
+
+  narrative:
+    - 退让
+
+  psychology:
+    - 犹豫
+
+  relationship: []
+
+  rhythm:
+    - 突停
+
+  style: []
+
+  scene:
+    - 门口
+
+  emotional_arc:
+    - 临界到悬置
+
+# 5. 执行参数
+parameters:
+  direction: 侧向对准门槛，地线斜穿下半幅
+  speed: 锁住地线，等一脚试出再撤回
+  stability: 两脚前后略错，鞋尖轮廓分开
+  start_shot: 木门前一双白鞋停在深色门槛内侧，露出两段小腿和门槛外的空地
+  end_shot: 前脚退回，两脚仍在门内
+  focal_length: 固定焦距，按起幅边界确定视角
+  duration_reference: 门外催促一声，鞋尖逼近门槛却收了回来。落幅留一拍。
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 地面有能定位的边线
+    - 鞋和地面轮廓分明
+    - 决定落在一步之内
+  avoid:
+    - 必须同时辨认人物身份
+    - 需要看清连续长距离奔跑
+    - 两脚完全重叠无法分清支点
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 侧面机位
+    - 临界跨步
+    - 触点拟音
+    - 插入镜头
+  alternatives:
+    - 全景
+    - 特写
+    - 膝上景
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    固定侧面脚步近景，木门内一双白鞋错开站定。画外一声“走吧”，后脚不动，前脚擦地靠近深色门槛，停在线内再收回。鞋底轻擦结束后切，不露脸。
+
+  en: >
+    Hold a side close shot of two staggered white shoes inside a wooden doorway. On an offscreen “Let’s go,” keep the back foot planted. Slide the front shoe toward the dark sill, stop short and draw it back. Cut after the scrape. No face in frame.

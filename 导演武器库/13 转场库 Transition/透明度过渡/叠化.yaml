@@ -1,0 +1,113 @@
+id: TRANS_002
+name: 叠化
+english_name: Cross Dissolve
+category: 转场
+subcategory: 透明度过渡
+
+# 1. 技巧定义
+definition: >
+  让前镜逐渐减弱的同时使后镜逐渐显现，在一段重叠时间内完成两幅画面的交接。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 前后影像短暂共存
+    - 两层轮廓出现重合
+    - 画面权重连续转移
+  psychological:
+    - 减缓场景断裂感
+    - 唤起记忆关联
+    - 延长前场情绪
+
+# 3. 导演意图
+intentions:
+  - 表示时间经过
+  - 连接现实与回忆
+  - 对照同一地点
+  - 延续离别余韵
+  - 建立形态联想
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 思念
+    - 惆怅
+
+  narrative:
+    - 回忆
+    - 时间流逝
+
+  psychology:
+    - 怀念
+    - 留恋
+
+  relationship:
+    - 失去
+    - 分离
+
+  rhythm:
+    - 舒缓
+    - 延续
+
+  style:
+    - 抒情
+    - 文艺
+
+  scene:
+    - 旧地
+    - 换场
+
+  emotional_arc:
+    - 现实到回忆
+    - 过去到现在
+
+# 5. 执行参数
+parameters:
+  direction: 从前镜主要轮廓渐变到后镜同位置的对应轮廓
+  speed: 前镜逐渐淡去，后镜同步显现
+  stability: 重叠期间两幅画面保持平稳，主要轮廓对齐
+  start_shot: 中景，前镜轮廓清晰完整
+  end_shot: 对应中景，后镜完全显现并稳定停留
+  focal_length: 按两幅画面的轮廓占幅分别选择，重叠期间各自保持不变
+  duration_reference: 叠化0.5-2秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 两镜有可对应的轮廓
+    - 需要渐进过渡
+    - 重叠期间没有关键文字
+
+  avoid:
+    - 两张脸重合引发错认
+    - 动作冲击需要直接保留
+    - 亮暗叠加遮住线索
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 固定镜头
+    - 视觉呼应
+    - 闪回
+    - 声音桥
+
+  alternatives:
+    - 淡出
+    - 匹配剪辑
+    - 硬切
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    保持前后两镜的主要轮廓在画面中对齐，
+    让前镜逐渐淡去，
+    同时让后镜连续显现。
+    两幅画面短暂重叠，
+    过渡结束后只保留清晰稳定的后镜。
+
+  en: >
+    Align the dominant contours in both frames. Gradually fade
+    down the outgoing shot while bringing up the incoming shot in
+    a continuous cross-dissolve. Let the images overlap briefly,
+    ending on a clear, stable view of the second shot alone.

@@ -1,0 +1,113 @@
+id: CAM_MOV_021
+name: 稳定器穿行
+english_name: Stabilized Walkthrough
+category: 运镜
+subcategory: 跟随类
+
+# 1. 技巧定义
+definition: >
+  用稳定器抑制机身抖动，让摄影机沿可通行路径平滑穿过多个空间层次。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 水平线较稳定
+    - 近景边缘连续掠过
+    - 转弯前后空间保持连贯
+  psychological:
+    - 平稳穿行增强沉浸感
+    - 连续路线建立空间记忆
+    - 越过障碍引发探索期待
+
+# 3. 导演意图
+intentions:
+  - 展示连通空间
+  - 保持长距离跟随
+  - 穿过狭窄区域
+  - 平滑交接主体
+  - 控制进入新空间时机
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 期待
+    - 好奇
+
+  narrative:
+    - 寻找
+    - 接近
+
+  psychology:
+    - 探究
+    - 专注
+
+  relationship:
+    - 同行
+    - 跟踪
+
+  rhythm:
+    - 流动
+    - 连续
+
+  style:
+    - 纪实
+    - 剧情
+
+  scene:
+    - 通道
+    - 走廊
+
+  emotional_arc:
+    - 未知到发现
+    - 遮蔽到显露
+
+# 5. 执行参数
+parameters:
+  direction: 从右肩外侧前移穿过空隙，缓转回肩侧
+  speed: 行进匀畅，转弯略减速
+  stability: 视平线保持水平，焦点平滑跟随
+  start_shot: 肩后中景，前方通路可见
+  end_shot: 肩侧中景，转弯后的空间清楚
+  focal_length: 全画幅等效24-35毫米，焦距保持不变
+  duration_reference: 5-10秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 转弯净宽充分
+    - 前后空间连续
+    - 主体经过多个可辨地标
+
+  avoid:
+    - 实景没有穿行通道
+    - 关键动作发生在遮挡期间
+    - 过度平滑削弱慌乱感
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 背面跟拍
+    - 广角
+    - 跟焦
+    - 镜内长镜头
+
+  alternatives:
+    - 手持跟拍
+    - 固定镜头
+    - 动作匹配
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    摄影机通过稳定器沿人物行进方向连续穿行，
+    从人物右肩外侧平滑移向前方空隙。
+    缓转经过狭窄处后回到肩侧，
+    保持视平线稳定，
+    跟焦过程连贯自然。
+
+  en: >
+    Glide forward on a stabilized rig from just outside the
+    subject’s right shoulder toward the opening ahead. Round the
+    narrow section smoothly and return to the shoulder position,
+    maintaining a level horizon and continuous focus tracking.

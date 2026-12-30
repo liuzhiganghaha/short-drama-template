@@ -1,0 +1,113 @@
+id: SPECIAL_003
+name: 异常透视
+english_name: Forced Perspective
+category: 特殊摄影
+subcategory: 空间错觉
+
+# 1. 技巧定义
+definition: >
+  利用观察点与前后距离的精确安排，使相隔很远的主体在画面中呈现异常的大小或接触关系。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 近物占幅相对增大
+    - 不同距离的轮廓可在投影中相接
+    - 横向视差可使错觉失效
+  psychological:
+    - 观众借熟悉的比例推断大小
+    - 表面接触会诱发因果联想
+    - 错位揭穿后观众重新理解空间
+
+# 3. 导演意图
+intentions:
+  - 表现尺度反常
+  - 夸大逼近力量
+  - 制造隔空接触的错觉
+  - 隐藏真实距离
+  - 为喜剧反转铺垫
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 荒诞
+    - 惊讶
+
+  narrative:
+    - 误判
+    - 反转
+
+  psychology:
+    - 好奇
+    - 猜测
+
+  relationship:
+    - 压制
+    - 试探
+
+  rhythm:
+    - 凝住
+    - 突变
+
+  style:
+    - 奇幻
+    - 喜剧
+
+  scene:
+    - 外景
+    - 双人
+
+  emotional_arc:
+    - 误判到确认
+    - 稳定到失衡
+
+# 5. 执行参数
+parameters:
+  direction: 从唯一观察点沿视线对齐远近两层轮廓
+  speed: 两层动作按画面中的相对位移同步
+  stability: 锁定机位与构图，保持足够景深
+  start_shot: 前后主体轮廓在画面中相接，实际距离被隐藏
+  end_shot: 维持接触错觉，到动作完成时仍对齐
+  focal_length: 机位确定后按取景范围选焦距并固定
+  duration_reference: 3-6秒，在轮廓错开前切出
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 能精确控制观察点
+    - 前后轮廓可以同时辨认
+    - 动作可按画面位置同步
+
+  avoid:
+    - 必须准确证明身体接触
+    - 自由横移破坏错位
+    - 影子先暴露距离
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 固定镜头
+    - 深景深
+    - 广角
+    - 前景占据
+
+  alternatives:
+    - 低机位
+    - 长焦
+    - 视觉误导
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    锁定观察位置，
+    将近处主体和远处主体沿同一视线精确对齐。
+    使用足够的景深保留两层轮廓，
+    按画面中的相对位置同步动作，
+    维持近大远小的尺度错觉。
+
+  en: >
+    Lock the viewpoint and precisely align the near and distant
+    subjects along the same sightline. Keep both contours in focus
+    and coordinate their movements in screen space to sustain the
+    forced-perspective illusion.

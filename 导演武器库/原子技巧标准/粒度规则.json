@@ -1,0 +1,169 @@
+{
+  "CAM_ANG_004": {
+    "base_id": "CAM_ANG_002",
+    "preset": {
+      "俯视方向": "垂直向下"
+    },
+    "type": "TechniqueParameter"
+  },
+  "CAM_MOV_001": {
+    "base_id": "CAM_MOV_008",
+    "preset": {
+      "方向": "向前",
+      "速度": "缓慢"
+    },
+    "type": "TechniqueParameter"
+  },
+  "CAM_MOV_002": {
+    "base_id": "CAM_MOV_008",
+    "preset": {
+      "方向": "向后",
+      "速度": "缓慢"
+    },
+    "type": "TechniqueParameter"
+  },
+  "CAM_MOV_011": {
+    "base_id": "CAM_MOV_028",
+    "preset": {
+      "观察方位": "正面"
+    },
+    "type": "TechniqueParameter"
+  },
+  "CAM_MOV_012": {
+    "base_id": "CAM_MOV_028",
+    "preset": {
+      "观察方位": "背面"
+    },
+    "type": "TechniqueParameter"
+  },
+  "CAM_MOV_013": {
+    "base_id": "CAM_MOV_028",
+    "preset": {
+      "观察方位": "侧面"
+    },
+    "type": "TechniqueParameter"
+  },
+  "CAM_MOV_014": {
+    "base_id": "CAM_MOV_028",
+    "preset": {
+      "跟随距离": "贴身"
+    },
+    "type": "TechniqueParameter"
+  },
+  "CAM_MOV_019": {
+    "components": [
+      "CAM_MOV_018",
+      "CAM_MOV_015"
+    ],
+    "type": "TechniqueCombination"
+  },
+  "CAM_MOV_020": {
+    "base_id": "CAM_MOV_028",
+    "preset": {
+      "支撑方式": "手持"
+    },
+    "type": "TechniqueParameter"
+  },
+  "CAM_MOV_023": {
+    "base_id": "CAM_MOV_008",
+    "preset": {
+      "方向": "向前",
+      "速度": "快速"
+    },
+    "type": "TechniqueParameter"
+  },
+  "CAM_MOV_024": {
+    "base_id": "CAM_MOV_008",
+    "preset": {
+      "方向": "向后",
+      "速度": "快速"
+    },
+    "type": "TechniqueParameter"
+  },
+  "CAM_MOV_025": {
+    "base_id": "CAM_MOV_015",
+    "preset": {
+      "方向": "下降"
+    },
+    "type": "TechniqueParameter"
+  },
+  "CAM_MOV_026": {
+    "base_id": "CAM_MOV_018",
+    "preset": {
+      "圆心角": "180°"
+    },
+    "type": "TechniqueParameter"
+  },
+  "CAM_MOV_027": {
+    "base_id": "CAM_MOV_018",
+    "preset": {
+      "圆心角": "360°"
+    },
+    "type": "TechniqueParameter"
+  },
+  "COLOR_005": {
+    "reason": "依赖色彩与意义的先前关联",
+    "type": "ExpressionStrategy"
+  },
+  "COLOR_007": {
+    "reason": "需要跨阶段比较颜色变化",
+    "type": "ExpressionStrategy"
+  },
+  "EDIT_004": {
+    "reason": "由镜头组之间的进展或对照产生意义",
+    "type": "ExpressionStrategy"
+  },
+  "TIME_001": {
+    "base_id": "TIME_010",
+    "preset": {
+      "播放倍率": "大于零且低于原速"
+    },
+    "type": "TechniqueParameter"
+  },
+  "TIME_002": {
+    "base_id": "TIME_010",
+    "preset": {
+      "播放倍率": "高于原速"
+    },
+    "type": "TechniqueParameter"
+  },
+  "TRANS_009": {
+    "components": [
+      "CAM_MOV_006",
+      "TRANS_001"
+    ],
+    "type": "TechniqueCombination"
+  },
+  "VIS_001": {
+    "reason": "依赖画面关系和人物处境之间的类比",
+    "type": "ExpressionStrategy"
+  },
+  "VIS_002": {
+    "reason": "需要既有语境赋予可见物意义",
+    "type": "ExpressionStrategy"
+  },
+  "VIS_003": {
+    "reason": "细节必须能在后文被重新辨认",
+    "type": "ExpressionStrategy"
+  },
+  "VIS_005": {
+    "reason": "以控制可见信息为目的，可通过多种动作执行",
+    "type": "ExpressionStrategy"
+  },
+  "VIS_007": {
+    "reason": "由前后揭示时机构成",
+    "type": "ExpressionStrategy"
+  },
+  "VIS_008": {
+    "reason": "需要建立判断后再让观众修正判断",
+    "type": "ExpressionStrategy"
+  },
+  "VIS_009": {
+    "reason": "依赖物件与缺席人物的已知关系",
+    "type": "ExpressionStrategy"
+  },
+  "VIS_010": {
+    "reason": "需比较不同主体的已知信息",
+    "type": "ExpressionStrategy"
+  }
+}

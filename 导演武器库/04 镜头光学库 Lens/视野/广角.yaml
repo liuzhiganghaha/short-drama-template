@@ -1,0 +1,114 @@
+id: LENS_001
+name: 广角
+english_name: Wide Angle
+category: 镜头光学
+subcategory: 视野
+
+# 1. 技巧定义
+definition: >
+  使用相对较短焦距取得宽广视野，可在靠近主体的机位保留较多环境信息。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 同机位可见范围较宽
+    - 近机位放大近远尺度差
+    - 边缘物体容易产生拉伸
+  psychological:
+    - 近处动作增强侵入感
+    - 周边环境提升在场感
+    - 纵深变化强化移动速度
+
+# 3. 导演意图
+intentions:
+  - 交代狭窄空间
+  - 保留人与环境
+  - 强调近物压迫
+  - 增强跟拍速度
+  - 表现纵深关系
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 紧张
+    - 好奇
+
+  narrative:
+    - 逼近
+    - 追赶
+
+  psychology:
+    - 警觉
+    - 专注
+
+  relationship:
+    - 侵入
+    - 同行
+
+  rhythm:
+    - 快速
+    - 流动
+
+  style:
+    - 动作
+    - 纪实
+
+  scene:
+    - 室内
+    - 走廊
+
+  emotional_arc:
+    - 平静到危险
+    - 远到近
+
+# 5. 执行参数
+parameters:
+  direction: 从较近位置沿场景纵深正对人物
+  speed: 机位固定，主体以自然速度靠近
+  stability: 画框稳定，人物面部保持在中部
+  start_shot: 全景，近景和远景同时可辨
+  end_shot: 中景，人物放大，环境仍清楚可辨
+  focal_length: 全画幅等效24毫米广角，焦距保持不变
+  duration_reference: 3-6秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 机位靠近仍需保留环境
+    - 动作向镜头方向推进
+    - 前后层次有表现价值
+
+  avoid:
+    - 人脸靠近极边变形
+    - 背景信息需要隐藏
+    - 近物彻底挡住脸部
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 纵深调度
+    - 引导线
+    - 贴身跟拍
+    - 低机位
+
+  alternatives:
+    - 标准镜头
+    - 远景
+    - 鱼眼
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    使用全画幅等效二十四毫米广角镜头，
+    在较近距离同时容纳人物与周围空间。
+    人物面部保持在画面中部，
+    近景与远景的大小差异明显，
+    靠近镜头的动作具有清晰纵深感。
+
+  en: >
+    Use a 24 mm full-frame equivalent wide-angle lens at close
+    range to include both the person and the surrounding space.
+    Keep the face near the center, with pronounced near-to-far
+    scale differences and a clear sense of depth in movement
+    toward the lens.

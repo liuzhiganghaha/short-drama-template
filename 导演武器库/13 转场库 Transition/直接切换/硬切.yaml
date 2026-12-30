@@ -1,0 +1,113 @@
+id: TRANS_001
+name: 硬切
+english_name: Hard Cut
+category: 转场
+subcategory: 直接切换
+
+# 1. 技巧定义
+definition: >
+  在一个明确帧位直接用下一镜替换前镜，两幅画面之间没有重叠或渐变。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 前后画面相邻出现
+    - 切点不占额外时长
+    - 声音可以独立于画面延续
+  psychological:
+    - 即时改变注意目标
+    - 通过反差制造意外
+    - 顺动作时保持流畅感
+
+# 3. 导演意图
+intentions:
+  - 快速更换信息
+  - 加强冲击
+  - 切断情绪
+  - 突出场景反差
+  - 压缩过场
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 震惊
+    - 意外
+
+  narrative:
+    - 反转
+    - 换场
+
+  psychology:
+    - 惊觉
+    - 专注
+
+  relationship:
+    - 对抗
+    - 分离
+
+  rhythm:
+    - 短促
+    - 突变
+
+  style:
+    - 动作
+    - 喜剧
+
+  scene:
+    - 换场
+    - 对峙
+
+  emotional_arc:
+    - 平静到危险
+    - 紧张到平静
+
+# 5. 执行参数
+parameters:
+  direction: 从前镜动作落点直接切向后镜的视觉重心
+  speed: 相邻两帧直接替换，切点没有重叠帧
+  stability: 前镜落点可辨，后镜起幅稳定清晰
+  start_shot: 中景，主体动作到达明确落点
+  end_shot: 近景，新的视觉重点完整入画
+  focal_length: 两镜按所需信息独立选取，切换时保持重点易辨
+  duration_reference: 转场0秒，后镜起幅留1-2秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 新画面第一眼可辨
+    - 需要清楚界定前后时刻
+    - 动作或声音有明确落点
+
+  avoid:
+    - 镜位过近造成意外跳切
+    - 新场所缺少辨认参照
+    - 前镜必要反应尚未发生
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 动作匹配
+    - 反应镜头
+    - 声音延续
+    - 声画对位
+
+  alternatives:
+    - 叠化
+    - 遮挡转场
+    - 淡出
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    在主体动作到达明确落点的那一帧结束前镜，
+    紧接下一镜的清晰起幅。
+    两镜直接逐帧相接，
+    画面没有重叠、溶解或额外过渡帧，
+    切入后稳住新的视觉重心。
+
+  en: >
+    End the first shot on the exact frame where the action lands
+    and follow immediately with a clear opening frame of the next
+    shot. Use a straight cut with no overlap, dissolve or
+    intervening frames. Settle on the new point of interest.

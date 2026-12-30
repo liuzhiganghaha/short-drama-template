@@ -1,0 +1,113 @@
+id: POV_005
+name: 物件视角
+english_name: Object POV
+category: 视角
+subcategory: 视点归属
+
+# 1. 技巧定义
+definition: >
+  将摄影机视点绑定在物件的某个固定位置，让取景随物件运动而改变。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 物件自身边缘相对固定
+    - 周围景物随物件转向而移位
+    - 物件开合搬动改变可见范围
+  psychological:
+    - 陌生方位能引起好奇
+    - 观众更容易感受物件经历的动作
+    - 有限视野让揭示时刻附着在操作上
+
+# 3. 导演意图
+intentions:
+  - 呈现操作路径
+  - 突出交接触点
+  - 隐藏操作者
+  - 建立特殊空间体验
+  - 随动作揭开线索
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 好奇
+    - 惊讶
+
+  narrative:
+    - 交接
+    - 信息揭示
+
+  psychology:
+    - 搜寻
+    - 专注
+
+  relationship:
+    - 调查
+    - 隐瞒
+
+  rhythm:
+    - 连续
+    - 突变
+
+  style:
+    - 风格化
+    - 悬疑
+
+  scene:
+    - 案头
+    - 交接
+
+  emotional_arc:
+    - 遮蔽到显露
+    - 未知到发现
+
+# 5. 执行参数
+parameters:
+  direction: 随物件同向平移和旋转
+  speed: 与物件实际运动完全同步
+  stability: 附着点与相对角度不变，自身边缘保持固定
+  start_shot: 物件起始视野，画角带自身轮廓
+  end_shot: 物件到位后的视野，周围环境方位改变
+  focal_length: 24mm定焦，保留近缘与周围空间
+  duration_reference: 2-5秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 物件位置发生有意义变化
+    - 附着点有可用视野
+    - 物件边缘可作稳定参照
+
+  avoid:
+    - 看不到必要接触
+    - 方向变化剧烈难辨
+    - 将物件所见误作人物已知
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 广角
+    - 共同持物
+    - 触点拟音
+    - 信息隐藏
+
+  alternatives:
+    - 插入镜头
+    - 主观镜头
+    - 微距
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    将摄影机视点固定在物件表面，
+    画边保留一小段自身轮廓作为参照。
+    视点与物件同步平移和旋转，
+    保持附着位置、相对角度和焦距不变，
+    让周围环境随之改变方位。
+
+  en: >
+    Anchor the viewpoint to an object with a small part of its
+    outline visible at the frame edge. Move and rotate with it,
+    keeping the attachment point, relative angle and focal length
+    fixed as the surrounding world shifts in view.

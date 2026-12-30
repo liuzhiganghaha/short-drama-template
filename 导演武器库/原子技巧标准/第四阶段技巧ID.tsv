@@ -1,0 +1,193 @@
+技巧ID	中文名	分类	子分类	对象类型	独立原子ID	预设或组件	已引用组合ID	复核状态	主卡路径
+SHOT_SIZE_001	大远景	景别	环境尺度	AtomicTechnique	SHOT_SIZE_001		MIX_001	待专业复核	01 景别库 Shot Size/环境尺度/大远景.yaml
+SHOT_SIZE_002	远景	景别	环境尺度	AtomicTechnique	SHOT_SIZE_002		MIX_025、MIX_042、MIX_056	待专业复核	01 景别库 Shot Size/环境尺度/远景.yaml
+SHOT_SIZE_003	全景	景别	身体尺度	AtomicTechnique	SHOT_SIZE_003		MIX_025、MIX_041、MIX_071	待专业复核	01 景别库 Shot Size/身体尺度/全景.yaml
+SHOT_SIZE_004	中景	景别	身体尺度	AtomicTechnique	SHOT_SIZE_004		MIX_008、MIX_018、MIX_056、MIX_059	待专业复核	01 景别库 Shot Size/身体尺度/中景.yaml
+SHOT_SIZE_005	中近景	景别	表情尺度	AtomicTechnique	SHOT_SIZE_005		MIX_010、MIX_023	待专业复核	01 景别库 Shot Size/表情尺度/中近景.yaml
+SHOT_SIZE_006	近景	景别	表情尺度	AtomicTechnique	SHOT_SIZE_006		MIX_013、MIX_030、MIX_056	待专业复核	01 景别库 Shot Size/表情尺度/近景.yaml
+SHOT_SIZE_007	特写	景别	细节尺度	AtomicTechnique	SHOT_SIZE_007		MIX_004、MIX_016、MIX_027、MIX_035、MIX_055	待专业复核	01 景别库 Shot Size/细节尺度/特写.yaml
+SHOT_SIZE_008	极特写	景别	细节尺度	AtomicTechnique	SHOT_SIZE_008		MIX_012	待专业复核	01 景别库 Shot Size/细节尺度/极特写.yaml
+SHOT_SIZE_009	膝上景	景别	身体尺度	AtomicTechnique	SHOT_SIZE_009			待专业复核	01 景别库 Shot Size/身体尺度/膝上景.yaml
+SHOT_SIZE_010	牛仔景	景别	身体尺度	AtomicTechnique	SHOT_SIZE_010		MIX_068	待专业复核	01 景别库 Shot Size/身体尺度/牛仔景.yaml
+SHOT_SIZE_011	脚步近景	景别	细节尺度	AtomicTechnique	SHOT_SIZE_011		MIX_068、MIX_071	待专业复核	01 景别库 Shot Size/细节尺度/脚步近景.yaml
+CAM_ANG_001	平视	机位	相对高度	AtomicTechnique	CAM_ANG_001		MIX_018	待专业复核	02 机位库 Camera Angle/相对高度/平视.yaml
+CAM_ANG_002	俯拍	机位	俯仰	AtomicTechnique	CAM_ANG_002			待专业复核	02 机位库 Camera Angle/俯仰/俯拍.yaml
+CAM_ANG_003	仰拍	机位	俯仰	AtomicTechnique	CAM_ANG_003			待专业复核	02 机位库 Camera Angle/俯仰/仰拍.yaml
+CAM_ANG_004	顶拍	机位	垂直	TechniqueParameter	CAM_ANG_002	俯视方向=垂直向下	MIX_021、MIX_040	待专业复核	02 机位库 Camera Angle/垂直/顶拍.yaml
+CAM_ANG_005	低机位	机位	相对高度	AtomicTechnique	CAM_ANG_005		MIX_005、MIX_045、MIX_062	待专业复核	02 机位库 Camera Angle/相对高度/低机位.yaml
+CAM_ANG_006	荷兰角	机位	横滚	AtomicTechnique	CAM_ANG_006			待专业复核	02 机位库 Camera Angle/横滚/荷兰角.yaml
+CAM_ANG_007	侧面机位	机位	观察方位	AtomicTechnique	CAM_ANG_007			待专业复核	02 机位库 Camera Angle/观察方位/侧面机位.yaml
+CAM_ANG_008	背面机位	机位	观察方位	AtomicTechnique	CAM_ANG_008			待专业复核	02 机位库 Camera Angle/观察方位/背面机位.yaml
+CAM_ANG_009	正面机位	机位	观察方位	AtomicTechnique	CAM_ANG_009			待专业复核	02 机位库 Camera Angle/观察方位/正面机位.yaml
+CAM_ANG_010	前侧机位	机位	观察方位	AtomicTechnique	CAM_ANG_010		MIX_068	待专业复核	02 机位库 Camera Angle/观察方位/前侧机位.yaml
+CAM_ANG_011	后侧机位	机位	观察方位	AtomicTechnique	CAM_ANG_011		MIX_068、MIX_070	待专业复核	02 机位库 Camera Angle/观察方位/后侧机位.yaml
+CAM_MOV_001	缓慢推镜	运镜	推拉类	TechniqueParameter	CAM_MOV_008	方向=向前、速度=缓慢	MIX_002、MIX_051	待专业复核	03 运镜库 Camera Movement/推拉类/缓慢推镜.yaml
+CAM_MOV_002	缓慢拉远	运镜	推拉类	TechniqueParameter	CAM_MOV_008	方向=向后、速度=缓慢	MIX_007、MIX_052	待专业复核	03 运镜库 Camera Movement/推拉类/缓慢拉远.yaml
+CAM_MOV_003	固定镜头	运镜	固定类	AtomicTechnique	CAM_MOV_003		MIX_001、MIX_021、MIX_022、MIX_028、MIX_029、MIX_037、MIX_038、MIX_040、MIX_048、MIX_055、MIX_060、MIX_071、MIX_072	待专业复核	03 运镜库 Camera Movement/固定类/固定镜头.yaml
+CAM_MOV_004	水平摇摄	运镜	摇摄类	AtomicTechnique	CAM_MOV_004		MIX_013	待专业复核	03 运镜库 Camera Movement/摇摄类/水平摇摄.yaml
+CAM_MOV_005	垂直摇摄	运镜	摇摄类	AtomicTechnique	CAM_MOV_005		MIX_020、MIX_054	待专业复核	03 运镜库 Camera Movement/摇摄类/垂直摇摄.yaml
+CAM_MOV_006	快速甩镜	运镜	摇摄类	AtomicTechnique	CAM_MOV_006		MIX_047	待专业复核	03 运镜库 Camera Movement/摇摄类/快速甩镜.yaml
+CAM_MOV_007	横向移动	运镜	移动类	AtomicTechnique	CAM_MOV_007		MIX_053	待专业复核	03 运镜库 Camera Movement/移动类/横向移动.yaml
+CAM_MOV_008	纵向移动	运镜	移动类	AtomicTechnique	CAM_MOV_008			待专业复核	03 运镜库 Camera Movement/移动类/纵向移动.yaml
+CAM_MOV_009	斜向移动	运镜	移动类	AtomicTechnique	CAM_MOV_009			待专业复核	03 运镜库 Camera Movement/移动类/斜向移动.yaml
+CAM_MOV_010	弧线移动	运镜	移动类	AtomicTechnique	CAM_MOV_010			待专业复核	03 运镜库 Camera Movement/移动类/弧线移动.yaml
+CAM_MOV_011	正面跟拍	运镜	跟随类	TechniqueParameter	CAM_MOV_028	观察方位=正面		待专业复核	03 运镜库 Camera Movement/跟随类/正面跟拍.yaml
+CAM_MOV_012	背面跟拍	运镜	跟随类	TechniqueParameter	CAM_MOV_028	观察方位=背面	MIX_011、MIX_053、MIX_064	待专业复核	03 运镜库 Camera Movement/跟随类/背面跟拍.yaml
+CAM_MOV_013	侧面跟拍	运镜	跟随类	TechniqueParameter	CAM_MOV_028	观察方位=侧面	MIX_019	待专业复核	03 运镜库 Camera Movement/跟随类/侧面跟拍.yaml
+CAM_MOV_014	贴身跟拍	运镜	跟随类	TechniqueParameter	CAM_MOV_028	跟随距离=贴身	MIX_026	待专业复核	03 运镜库 Camera Movement/跟随类/贴身跟拍.yaml
+CAM_MOV_015	垂直升降	运镜	升降类	AtomicTechnique	CAM_MOV_015		MIX_017、MIX_052、MIX_054	待专业复核	03 运镜库 Camera Movement/升降类/垂直升降.yaml
+CAM_MOV_016	摇臂升降	运镜	升降类	AtomicTechnique	CAM_MOV_016			待专业复核	03 运镜库 Camera Movement/升降类/摇臂升降.yaml
+CAM_MOV_017	航拍升降	运镜	升降类	AtomicTechnique	CAM_MOV_017			待专业复核	03 运镜库 Camera Movement/升降类/航拍升降.yaml
+CAM_MOV_018	环绕	运镜	环绕类	AtomicTechnique	CAM_MOV_018		MIX_051	待专业复核	03 运镜库 Camera Movement/环绕类/环绕.yaml
+CAM_MOV_019	螺旋环绕	运镜	环绕类	TechniqueCombination		CAM_MOV_018、CAM_MOV_015		待专业复核	03 运镜库 Camera Movement/环绕类/螺旋环绕.yaml
+CAM_MOV_020	手持跟拍	运镜	跟随类	TechniqueParameter	CAM_MOV_028	支撑方式=手持		待专业复核	03 运镜库 Camera Movement/跟随类/手持跟拍.yaml
+CAM_MOV_021	稳定器穿行	运镜	跟随类	AtomicTechnique	CAM_MOV_021			待专业复核	03 运镜库 Camera Movement/跟随类/稳定器穿行.yaml
+CAM_MOV_022	光轴滚转	运镜	旋转类	AtomicTechnique	CAM_MOV_022			待专业复核	03 运镜库 Camera Movement/旋转类/光轴滚转.yaml
+CAM_MOV_023	快速推进	运镜	推拉类	TechniqueParameter	CAM_MOV_008	方向=向前、速度=快速		待专业复核	03 运镜库 Camera Movement/推拉类/快速推进.yaml
+CAM_MOV_024	快速拉远	运镜	推拉类	TechniqueParameter	CAM_MOV_008	方向=向后、速度=快速		待专业复核	03 运镜库 Camera Movement/推拉类/快速拉远.yaml
+CAM_MOV_025	垂直下降	运镜	升降类	TechniqueParameter	CAM_MOV_015	方向=下降		待专业复核	03 运镜库 Camera Movement/升降类/垂直下降.yaml
+CAM_MOV_026	180度环绕	运镜	环绕类	TechniqueParameter	CAM_MOV_018	圆心角=180°		待专业复核	03 运镜库 Camera Movement/环绕类/180度环绕.yaml
+CAM_MOV_027	360度环绕	运镜	环绕类	TechniqueParameter	CAM_MOV_018	圆心角=360°		待专业复核	03 运镜库 Camera Movement/环绕类/360度环绕.yaml
+CAM_MOV_028	跟拍	运镜	跟随类	AtomicTechnique	CAM_MOV_028		MIX_069	待专业复核	03 运镜库 Camera Movement/跟随类/跟拍.yaml
+CAM_MOV_029	原地手持观察	运镜	固定类	AtomicTechnique	CAM_MOV_029			待专业复核	03 运镜库 Camera Movement/固定类/原地手持观察.yaml
+CAM_MOV_030	跟摇	运镜	摇摄类	AtomicTechnique	CAM_MOV_030		MIX_070、MIX_071	待专业复核	03 运镜库 Camera Movement/摇摄类/跟摇.yaml
+CAM_MOV_031	超越跟拍	运镜	跟随类	AtomicTechnique	CAM_MOV_031		MIX_069	待专业复核	03 运镜库 Camera Movement/跟随类/超越跟拍.yaml
+CAM_MOV_032	接力跟拍	运镜	跟随类	AtomicTechnique	CAM_MOV_032		MIX_070	待专业复核	03 运镜库 Camera Movement/跟随类/接力跟拍.yaml
+CAM_MOV_033	脱离跟拍	运镜	跟随类	AtomicTechnique	CAM_MOV_033		MIX_069	待专业复核	03 运镜库 Camera Movement/跟随类/脱离跟拍.yaml
+CAM_MOV_034	横移反摇	运镜	复合运动类	AtomicTechnique	CAM_MOV_034		MIX_072	待专业复核	03 运镜库 Camera Movement/复合运动类/横移反摇.yaml
+LENS_001	广角	镜头光学	视野	AtomicTechnique	LENS_001		MIX_011、MIX_045	待专业复核	04 镜头光学库 Lens/视野/广角.yaml
+LENS_002	标准镜头	镜头光学	视野	AtomicTechnique	LENS_002		MIX_023	待专业复核	04 镜头光学库 Lens/视野/标准镜头.yaml
+LENS_003	长焦	镜头光学	视野	AtomicTechnique	LENS_003		MIX_003、MIX_062	待专业复核	04 镜头光学库 Lens/视野/长焦.yaml
+LENS_004	微距	镜头光学	近摄	AtomicTechnique	LENS_004		MIX_012	待专业复核	04 镜头光学库 Lens/近摄/微距.yaml
+LENS_005	鱼眼	镜头光学	特殊成像	AtomicTechnique	LENS_005		MIX_046	待专业复核	04 镜头光学库 Lens/特殊成像/鱼眼.yaml
+LENS_006	变形宽银幕	镜头光学	特殊成像	AtomicTechnique	LENS_006			待专业复核	04 镜头光学库 Lens/特殊成像/变形宽银幕.yaml
+LENS_007	光学变焦	镜头光学	光学取景	AtomicTechnique	LENS_007			待专业复核	04 镜头光学库 Lens/光学取景/光学变焦.yaml
+FOCUS_001	浅景深	焦点景深	清晰范围	AtomicTechnique	FOCUS_001		MIX_003、MIX_009	待专业复核	05 焦点景深库 Focus/清晰范围/浅景深.yaml
+FOCUS_002	深景深	焦点景深	清晰范围	AtomicTechnique	FOCUS_002		MIX_008、MIX_014、MIX_063、MIX_072	待专业复核	05 焦点景深库 Focus/清晰范围/深景深.yaml
+FOCUS_003	移焦	焦点景深	焦点调度	AtomicTechnique	FOCUS_003		MIX_010、MIX_070、MIX_072	待专业复核	05 焦点景深库 Focus/焦点调度/移焦.yaml
+FOCUS_004	跟焦	焦点景深	焦点调度	AtomicTechnique	FOCUS_004		MIX_069	待专业复核	05 焦点景深库 Focus/焦点调度/跟焦.yaml
+FOCUS_005	失焦	焦点景深	焦点调度	AtomicTechnique	FOCUS_005		MIX_026	待专业复核	05 焦点景深库 Focus/焦点调度/失焦.yaml
+FOCUS_006	预置焦点	焦点景深	焦点调度	AtomicTechnique	FOCUS_006			待专业复核	05 焦点景深库 Focus/焦点调度/预置焦点.yaml
+COMP_001	对称构图	构图	结构	AtomicTechnique	COMP_001		MIX_028	待专业复核	06 构图库 Composition/结构/对称构图.yaml
+COMP_002	三分法	构图	结构	AtomicTechnique	COMP_002			待专业复核	06 构图库 Composition/结构/三分法.yaml
+COMP_003	负空间	构图	空间分配	AtomicTechnique	COMP_003		MIX_001、MIX_034、MIX_037	待专业复核	06 构图库 Composition/空间分配/负空间.yaml
+COMP_004	框中框	构图	边界	AtomicTechnique	COMP_004		MIX_002、MIX_063	待专业复核	06 构图库 Composition/边界/框中框.yaml
+COMP_005	引导线	构图	方向	AtomicTechnique	COMP_005		MIX_011	待专业复核	06 构图库 Composition/方向/引导线.yaml
+COMP_006	前景遮挡	构图	遮挡	AtomicTechnique	COMP_006		MIX_003、MIX_015、MIX_065	待专业复核	06 构图库 Composition/遮挡/前景遮挡.yaml
+COMP_007	前景占据	构图	空间分配	AtomicTechnique	COMP_007		MIX_005	待专业复核	06 构图库 Composition/空间分配/前景占据.yaml
+COMP_008	分割构图	构图	边界	AtomicTechnique	COMP_008		MIX_006、MIX_050	待专业复核	06 构图库 Composition/边界/分割构图.yaml
+COMP_009	双人同框	构图	人物数量	AtomicTechnique	COMP_009		MIX_008、MIX_017、MIX_070	待专业复核	06 构图库 Composition/人物数量/双人同框.yaml
+COMP_010	独立单人镜头	构图	人物数量	AtomicTechnique	COMP_010		MIX_006	待专业复核	06 构图库 Composition/人物数量/独立单人镜头.yaml
+COMP_011	三角构图	构图	人物关系	AtomicTechnique	COMP_011			待专业复核	06 构图库 Composition/人物关系/三角构图.yaml
+COMP_012	纵深分层	构图	空间分配	AtomicTechnique	COMP_012		MIX_060、MIX_072	待专业复核	06 构图库 Composition/空间分配/纵深分层.yaml
+COMP_013	对角线构图	构图	方向	AtomicTechnique	COMP_013			待专业复核	06 构图库 Composition/方向/对角线构图.yaml
+COMP_014	黄金比例构图	构图	结构	AtomicTechnique	COMP_014			待专业复核	06 构图库 Composition/结构/黄金比例构图.yaml
+COMP_015	开放式构图	构图	画框边界	AtomicTechnique	COMP_015			待专业复核	06 构图库 Composition/画框边界/开放式构图.yaml
+COMP_016	视线交汇	构图	方向	AtomicTechnique	COMP_016			待专业复核	06 构图库 Composition/方向/视线交汇.yaml
+COMP_017	平面化构图	构图	结构	AtomicTechnique	COMP_017			待专业复核	06 构图库 Composition/结构/平面化构图.yaml
+COMP_018	视线余量	构图	空间分配	AtomicTechnique	COMP_018			待专业复核	06 构图库 Composition/空间分配/视线余量.yaml
+COMP_019	运动留白	构图	空间分配	AtomicTechnique	COMP_019		MIX_071	待专业复核	06 构图库 Composition/空间分配/运动留白.yaml
+POV_001	主观镜头	视角	视点归属	AtomicTechnique	POV_001		MIX_016、MIX_046	待专业复核	07 视角库 Perspective/视点归属/主观镜头.yaml
+POV_002	客观镜头	视角	视点归属	AtomicTechnique	POV_002		MIX_014	待专业复核	07 视角库 Perspective/视点归属/客观镜头.yaml
+POV_003	过肩镜头	视角	关系视角	AtomicTechnique	POV_003		MIX_009	待专业复核	07 视角库 Perspective/关系视角/过肩镜头.yaml
+POV_004	窥视视角	视角	关系视角	AtomicTechnique	POV_004		MIX_015、MIX_046	待专业复核	07 视角库 Perspective/关系视角/窥视视角.yaml
+POV_005	物件视角	视角	视点归属	AtomicTechnique	POV_005			待专业复核	07 视角库 Perspective/视点归属/物件视角.yaml
+BLOCK_001	人物走位	场面调度	动线	AtomicTechnique	BLOCK_001		MIX_028、MIX_033	待专业复核	08 场面调度库 Blocking/动线/人物走位.yaml
+BLOCK_002	纵深调度	场面调度	空间层次	AtomicTechnique	BLOCK_002			待专业复核	08 场面调度库 Blocking/空间层次/纵深调度.yaml
+BLOCK_003	前后景调度	场面调度	空间层次	AtomicTechnique	BLOCK_003		MIX_014、MIX_022、MIX_044	待专业复核	08 场面调度库 Blocking/空间层次/前后景调度.yaml
+BLOCK_004	入画	场面调度	画框边界	AtomicTechnique	BLOCK_004		MIX_018、MIX_072	待专业复核	08 场面调度库 Blocking/画框边界/入画.yaml
+BLOCK_005	出画	场面调度	画框边界	AtomicTechnique	BLOCK_005		MIX_019、MIX_070	待专业复核	08 场面调度库 Blocking/画框边界/出画.yaml
+BLOCK_006	人物独处	场面调度	人数关系	AtomicTechnique	BLOCK_006		MIX_007、MIX_029	待专业复核	08 场面调度库 Blocking/人数关系/人物独处.yaml
+BLOCK_007	动作停顿	场面调度	动作节拍	AtomicTechnique	BLOCK_007		MIX_004、MIX_010、MIX_021、MIX_030、MIX_043、MIX_059	待专业复核	08 场面调度库 Blocking/动作节拍/动作停顿.yaml
+BLOCK_008	空间侵入	场面调度	距离关系	AtomicTechnique	BLOCK_008		MIX_005	待专业复核	08 场面调度库 Blocking/距离关系/空间侵入.yaml
+BLOCK_009	拉开距离	场面调度	距离关系	AtomicTechnique	BLOCK_009		MIX_006、MIX_066	待专业复核	08 场面调度库 Blocking/距离关系/拉开距离.yaml
+BLOCK_010	改变高度	场面调度	距离关系	AtomicTechnique	BLOCK_010		MIX_017	待专业复核	08 场面调度库 Blocking/距离关系/改变高度.yaml
+BLOCK_011	群体调度	场面调度	群体行动	AtomicTechnique	BLOCK_011			待专业复核	08 场面调度库 Blocking/群体行动/群体调度.yaml
+BLOCK_012	反应传播	场面调度	群体行动	AtomicTechnique	BLOCK_012			待专业复核	08 场面调度库 Blocking/群体行动/反应传播.yaml
+BLOCK_013	共同持物	场面调度	物件接触	AtomicTechnique	BLOCK_013			待专业复核	08 场面调度库 Blocking/物件接触/共同持物.yaml
+BLOCK_014	让路	场面调度	动线	AtomicTechnique	BLOCK_014		MIX_064	待专业复核	08 场面调度库 Blocking/动线/让路.yaml
+BLOCK_015	临界跨步	场面调度	动作节拍	AtomicTechnique	BLOCK_015			待专业复核	08 场面调度库 Blocking/动作节拍/临界跨步.yaml
+BLOCK_016	视线调度	场面调度	注意力	AtomicTechnique	BLOCK_016			待专业复核	08 场面调度库 Blocking/注意力/视线调度.yaml
+BLOCK_017	身体反应调度	场面调度	动作节拍	AtomicTechnique	BLOCK_017		MIX_047、MIX_061、MIX_068	待专业复核	08 场面调度库 Blocking/动作节拍/身体反应调度.yaml
+LIGHT_001	逆光	光影	方向	AtomicTechnique	LIGHT_001		MIX_031	待专业复核	09 光影库 Lighting/方向/逆光.yaml
+LIGHT_002	侧光	光影	方向	AtomicTechnique	LIGHT_002		MIX_020、MIX_057	待专业复核	09 光影库 Lighting/方向/侧光.yaml
+LIGHT_003	顶光	光影	方向	AtomicTechnique	LIGHT_003		MIX_030	待专业复核	09 光影库 Lighting/方向/顶光.yaml
+LIGHT_004	剪影	光影	轮廓	AtomicTechnique	LIGHT_004		MIX_031	待专业复核	09 光影库 Lighting/轮廓/剪影.yaml
+LIGHT_005	低调照明	光影	明暗组织	AtomicTechnique	LIGHT_005		MIX_002	待专业复核	09 光影库 Lighting/明暗组织/低调照明.yaml
+LIGHT_006	硬光	光影	光质	AtomicTechnique	LIGHT_006			待专业复核	09 光影库 Lighting/光质/硬光.yaml
+LIGHT_007	柔光	光影	光质	AtomicTechnique	LIGHT_007		MIX_033	待专业复核	09 光影库 Lighting/光质/柔光.yaml
+LIGHT_008	伦勃朗光	光影	人像布光	AtomicTechnique	LIGHT_008			待专业复核	09 光影库 Lighting/人像布光/伦勃朗光.yaml
+LIGHT_009	三点布光	光影	人像布光	AtomicTechnique	LIGHT_009			待专业复核	09 光影库 Lighting/人像布光/三点布光.yaml
+LIGHT_010	高调照明	光影	明暗组织	AtomicTechnique	LIGHT_010			待专业复核	09 光影库 Lighting/明暗组织/高调照明.yaml
+LIGHT_011	分割光	光影	人像布光	AtomicTechnique	LIGHT_011			待专业复核	09 光影库 Lighting/人像布光/分割光.yaml
+LIGHT_012	蝴蝶光	光影	人像布光	AtomicTechnique	LIGHT_012			待专业复核	09 光影库 Lighting/人像布光/蝴蝶光.yaml
+LIGHT_013	负补光	光影	明暗组织	AtomicTechnique	LIGHT_013			待专业复核	09 光影库 Lighting/明暗组织/负补光.yaml
+COLOR_001	冷暖对比	色彩	色彩关系	AtomicTechnique	COLOR_001		MIX_033	待专业复核	10 色彩库 Color/色彩关系/冷暖对比.yaml
+COLOR_002	互补色	色彩	色彩关系	AtomicTechnique	COLOR_002		MIX_035	待专业复核	10 色彩库 Color/色彩关系/互补色.yaml
+COLOR_003	单色调	色彩	色彩范围	AtomicTechnique	COLOR_003		MIX_036	待专业复核	10 色彩库 Color/色彩范围/单色调.yaml
+COLOR_004	低饱和	色彩	色彩范围	AtomicTechnique	COLOR_004		MIX_032	待专业复核	10 色彩库 Color/色彩范围/低饱和.yaml
+COLOR_005	色彩象征	色彩	色彩叙事	ExpressionStrategy		依赖色彩与意义的先前关联	MIX_034	待专业复核	10 色彩库 Color/色彩叙事/色彩象征.yaml
+COLOR_006	局部强调色	色彩	色彩叙事	AtomicTechnique	COLOR_006		MIX_035	待专业复核	10 色彩库 Color/色彩叙事/局部强调色.yaml
+COLOR_007	色彩渐变叙事	色彩	色彩叙事	ExpressionStrategy		需要跨阶段比较颜色变化		待专业复核	10 色彩库 Color/色彩叙事/色彩渐变叙事.yaml
+TIME_001	慢动作	时间表现	速度	TechniqueParameter	TIME_010	播放倍率=大于零且低于原速	MIX_027	待专业复核	11 时间表现库 Time/速度/慢动作.yaml
+TIME_002	快动作	时间表现	速度	TechniqueParameter	TIME_010	播放倍率=高于原速	MIX_040	待专业复核	11 时间表现库 Time/速度/快动作.yaml
+TIME_003	定格	时间表现	时间停驻	AtomicTechnique	TIME_003		MIX_041	待专业复核	11 时间表现库 Time/时间停驻/定格.yaml
+TIME_004	延时摄影	时间表现	时间压缩	AtomicTechnique	TIME_004		MIX_037	待专业复核	11 时间表现库 Time/时间压缩/延时摄影.yaml
+TIME_005	时间跳跃	时间表现	时间省略	AtomicTechnique	TIME_005		MIX_039、MIX_048	待专业复核	11 时间表现库 Time/时间省略/时间跳跃.yaml
+TIME_006	延长停留	时间表现	时间停驻	AtomicTechnique	TIME_006		MIX_019、MIX_034、MIX_071	待专业复核	11 时间表现库 Time/时间停驻/延长停留.yaml
+TIME_007	变速	时间表现	速度	AtomicTechnique	TIME_007			待专业复核	11 时间表现库 Time/速度/变速.yaml
+TIME_008	闪回	时间表现	时间顺序	AtomicTechnique	TIME_008			待专业复核	11 时间表现库 Time/时间顺序/闪回.yaml
+TIME_009	镜内长镜头	时间表现	连续时间	AtomicTechnique	TIME_009			待专业复核	11 时间表现库 Time/连续时间/镜内长镜头.yaml
+TIME_010	恒定变速	时间表现	速度	AtomicTechnique	TIME_010			待专业复核	11 时间表现库 Time/速度/恒定变速.yaml
+EDIT_001	匹配剪辑	剪辑	对应关系	AtomicTechnique	EDIT_001		MIX_032、MIX_049	待专业复核	12 剪辑库 Editing/对应关系/匹配剪辑.yaml
+EDIT_002	交叉剪辑	剪辑	多线叙事	AtomicTechnique	EDIT_002		MIX_024、MIX_067	待专业复核	12 剪辑库 Editing/多线叙事/交叉剪辑.yaml
+EDIT_003	跳切	剪辑	时间省略	AtomicTechnique	EDIT_003		MIX_038	待专业复核	12 剪辑库 Editing/时间省略/跳切.yaml
+EDIT_004	蒙太奇	剪辑	段落组织	ExpressionStrategy		由镜头组之间的进展或对照产生意义	MIX_039、MIX_066	待专业复核	12 剪辑库 Editing/段落组织/蒙太奇.yaml
+EDIT_005	反应镜头	剪辑	观看对象	AtomicTechnique	EDIT_005		MIX_009	待专业复核	12 剪辑库 Editing/观看对象/反应镜头.yaml
+EDIT_006	视线匹配	剪辑	空间连续	AtomicTechnique	EDIT_006		MIX_016、MIX_056	待专业复核	12 剪辑库 Editing/空间连续/视线匹配.yaml
+EDIT_007	动作匹配	剪辑	动作连续	AtomicTechnique	EDIT_007		MIX_024、MIX_025	待专业复核	12 剪辑库 Editing/动作连续/动作匹配.yaml
+EDIT_008	平行剪辑	剪辑	多线叙事	AtomicTechnique	EDIT_008			待专业复核	12 剪辑库 Editing/多线叙事/平行剪辑.yaml
+EDIT_009	插入镜头	剪辑	观看对象	AtomicTechnique	EDIT_009			待专业复核	12 剪辑库 Editing/观看对象/插入镜头.yaml
+EDIT_010	正反打	剪辑	空间连续	AtomicTechnique	EDIT_010		MIX_058	待专业复核	12 剪辑库 Editing/空间连续/正反打.yaml
+EDIT_011	轴线重建	剪辑	空间连续	AtomicTechnique	EDIT_011			待专业复核	12 剪辑库 Editing/空间连续/轴线重建.yaml
+EDIT_012	切离与返回	剪辑	观看对象	AtomicTechnique	EDIT_012			待专业复核	12 剪辑库 Editing/观看对象/切离与返回.yaml
+TRANS_001	硬切	转场	直接切换	AtomicTechnique	TRANS_001		MIX_042、MIX_061	待专业复核	13 转场库 Transition/直接切换/硬切.yaml
+TRANS_002	叠化	转场	透明度过渡	AtomicTechnique	TRANS_002		MIX_036	待专业复核	13 转场库 Transition/透明度过渡/叠化.yaml
+TRANS_003	遮挡转场	转场	空间遮蔽	AtomicTechnique	TRANS_003		MIX_048	待专业复核	13 转场库 Transition/空间遮蔽/遮挡转场.yaml
+TRANS_004	动作转场	转场	动势对应	AtomicTechnique	TRANS_004		MIX_039、MIX_049	待专业复核	13 转场库 Transition/动势对应/动作转场.yaml
+TRANS_005	声音转场	转场	声源对应	AtomicTechnique	TRANS_005			待专业复核	13 转场库 Transition/声源对应/声音转场.yaml
+TRANS_006	声音先入	转场	声画错位	AtomicTechnique	TRANS_006		MIX_049、MIX_058	待专业复核	13 转场库 Transition/声画错位/声音先入.yaml
+TRANS_007	声音延续	转场	声画错位	AtomicTechnique	TRANS_007		MIX_068	待专业复核	13 转场库 Transition/声画错位/声音延续.yaml
+TRANS_008	淡出	转场	透明度过渡	AtomicTechnique	TRANS_008			待专业复核	13 转场库 Transition/透明度过渡/淡出.yaml
+TRANS_009	甩镜转场	转场	动势对应	TechniqueCombination		CAM_MOV_006、TRANS_001		待专业复核	13 转场库 Transition/动势对应/甩镜转场.yaml
+SOUND_001	声音桥	声音设计	跨镜连接	AtomicTechnique	SOUND_001		MIX_024、MIX_036	待专业复核	14 声音设计库 Sound/跨镜连接/声音桥.yaml
+SOUND_002	声音抽离	声音设计	主观听觉	AtomicTechnique	SOUND_002		MIX_004	待专业复核	14 声音设计库 Sound/主观听觉/声音抽离.yaml
+SOUND_003	主观声音	声音设计	主观听觉	AtomicTechnique	SOUND_003		MIX_026、MIX_043	待专业复核	14 声音设计库 Sound/主观听觉/主观声音.yaml
+SOUND_004	静默	声音设计	停顿与留白	AtomicTechnique	SOUND_004		MIX_042	待专业复核	14 声音设计库 Sound/停顿与留白/静默.yaml
+SOUND_005	声画对位	声音设计	声画关系	AtomicTechnique	SOUND_005		MIX_022、MIX_067	待专业复核	14 声音设计库 Sound/声画关系/声画对位.yaml
+SOUND_006	环境音强化	声音设计	空间层次	AtomicTechnique	SOUND_006		MIX_007、MIX_041	待专业复核	14 声音设计库 Sound/空间层次/环境音强化.yaml
+SOUND_007	触点拟音	声音设计	动作与材质	AtomicTechnique	SOUND_007		MIX_012、MIX_023、MIX_027、MIX_038	待专业复核	14 声音设计库 Sound/动作与材质/触点拟音.yaml
+SOUND_008	画外声	声音设计	空间层次	AtomicTechnique	SOUND_008		MIX_013、MIX_047、MIX_069	待专业复核	14 声音设计库 Sound/空间层次/画外声.yaml
+SOUND_009	声音透视	声音设计	空间层次	AtomicTechnique	SOUND_009		MIX_069	待专业复核	14 声音设计库 Sound/空间层次/声音透视.yaml
+SOUND_010	声音遮蔽	声音设计	空间层次	AtomicTechnique	SOUND_010			待专业复核	14 声音设计库 Sound/空间层次/声音遮蔽.yaml
+SOUND_011	原声回返	声音设计	跨镜连接	AtomicTechnique	SOUND_011			待专业复核	14 声音设计库 Sound/跨镜连接/原声回返.yaml
+SOUND_012	对白重音	声音设计	对白	AtomicTechnique	SOUND_012			待专业复核	14 声音设计库 Sound/对白/对白重音.yaml
+SOUND_013	房间底声衔接	声音设计	对白	AtomicTechnique	SOUND_013			待专业复核	14 声音设计库 Sound/对白/房间底声衔接.yaml
+SPECIAL_001	滑动变焦	特殊摄影	机位与焦距	AtomicTechnique	SPECIAL_001		MIX_043	待专业复核	15 特殊摄影库 Special Techniques/机位与焦距/滑动变焦.yaml
+SPECIAL_002	分焦镜	特殊摄影	分区成像	AtomicTechnique	SPECIAL_002		MIX_044	待专业复核	15 特殊摄影库 Special Techniques/分区成像/分焦镜.yaml
+SPECIAL_003	异常透视	特殊摄影	空间错觉	AtomicTechnique	SPECIAL_003		MIX_045	待专业复核	15 特殊摄影库 Special Techniques/空间错觉/异常透视.yaml
+SPECIAL_004	长曝光	特殊摄影	曝光时间	AtomicTechnique	SPECIAL_004		MIX_029	待专业复核	15 特殊摄影库 Special Techniques/曝光时间/长曝光.yaml
+SPECIAL_005	移轴摄影	特殊摄影	特殊光学	AtomicTechnique	SPECIAL_005			待专业复核	15 特殊摄影库 Special Techniques/特殊光学/移轴摄影.yaml
+SPECIAL_006	身体固定摄影	特殊摄影	特殊支撑	AtomicTechnique	SPECIAL_006			待专业复核	15 特殊摄影库 Special Techniques/特殊支撑/身体固定摄影.yaml
+SPECIAL_007	反射摄影	特殊摄影	间接视线	AtomicTechnique	SPECIAL_007			待专业复核	15 特殊摄影库 Special Techniques/间接视线/反射摄影.yaml
+SPECIAL_008	胶片颗粒	特殊摄影	影像质感	AtomicTechnique	SPECIAL_008			待专业复核	15 特殊摄影库 Special Techniques/影像质感/胶片颗粒.yaml
+VIS_001	视觉隐喻	视觉叙事	意义联想	ExpressionStrategy		依赖画面关系和人物处境之间的类比	MIX_050	待专业复核	16 视觉叙事库 Visual Storytelling/意义联想/视觉隐喻.yaml
+VIS_002	象征	视觉叙事	意义联想	ExpressionStrategy		需要既有语境赋予可见物意义	MIX_050	待专业复核	16 视觉叙事库 Visual Storytelling/意义联想/象征.yaml
+VIS_003	伏笔	视觉叙事	信息次序	ExpressionStrategy		细节必须能在后文被重新辨认	MIX_020	待专业复核	16 视觉叙事库 Visual Storytelling/信息次序/伏笔.yaml
+VIS_004	视觉呼应	视觉叙事	跨镜关系	AtomicTechnique	VIS_004		MIX_032	待专业复核	16 视觉叙事库 Visual Storytelling/跨镜关系/视觉呼应.yaml
+VIS_005	信息隐藏	视觉叙事	信息次序	ExpressionStrategy		以控制可见信息为目的，可通过多种动作执行	MIX_015、MIX_044、MIX_065	待专业复核	16 视觉叙事库 Visual Storytelling/信息次序/信息隐藏.yaml
+VIS_006	画外隐藏	视觉叙事	信息次序	AtomicTechnique	VIS_006		MIX_031、MIX_057	待专业复核	16 视觉叙事库 Visual Storytelling/信息次序/画外隐藏.yaml
+VIS_007	延迟揭示	视觉叙事	信息次序	ExpressionStrategy		由前后揭示时机构成		待专业复核	16 视觉叙事库 Visual Storytelling/信息次序/延迟揭示.yaml
+VIS_008	视觉误导	视觉叙事	信息次序	ExpressionStrategy		需要建立判断后再让观众修正判断		待专业复核	16 视觉叙事库 Visual Storytelling/信息次序/视觉误导.yaml
+VIS_009	以物代人	视觉叙事	意义联想	ExpressionStrategy		依赖物件与缺席人物的已知关系		待专业复核	16 视觉叙事库 Visual Storytelling/意义联想/以物代人.yaml
+VIS_010	知情差	视觉叙事	信息次序	ExpressionStrategy		需比较不同主体的已知信息		待专业复核	16 视觉叙事库 Visual Storytelling/信息次序/知情差.yaml

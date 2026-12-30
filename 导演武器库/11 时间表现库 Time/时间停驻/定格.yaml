@@ -1,0 +1,112 @@
+id: TIME_003
+name: 定格
+english_name: Freeze Frame
+category: 时间表现
+subcategory: 时间停驻
+
+# 1. 技巧定义
+definition: >
+  把选定的一帧持续显示一段时间，使画面中所有运动同时停止。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 主体姿态保持不变
+    - 背景运动同步冻结
+    - 画面停止时声音仍可推进
+  psychological:
+    - 悬置即将出现的结果
+    - 强化瞬间记忆
+    - 让观众补想下一步
+
+# 3. 导演意图
+intentions:
+  - 延后胜负揭晓
+  - 锁定关键表情
+  - 标记段落终点
+  - 突出相遇姿态
+  - 形成声画时间差
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 震惊
+    - 期待
+
+  narrative:
+    - 做出决定
+    - 结束一段叙事
+
+  psychology:
+    - 惊觉
+    - 猜测
+
+  relationship:
+    - 竞争
+    - 对峙
+
+  rhythm:
+    - 突停
+    - 停留
+
+  style:
+    - 运动
+    - 风格化
+
+  scene:
+    - 赛场
+    - 尾声
+
+  emotional_arc:
+    - 犹豫到悬而未决
+    - 平静到意外
+    - 临界到悬置
+
+# 5. 执行参数
+parameters:
+  direction: 沿原动作推进至结果揭晓前，整幅画面停止
+  speed: 常速转为单帧停留，再直接切黑
+  stability: 锁定同一帧，人物、背景与取景均静止
+  start_shot: 近景，动作接近完成而结果尚未显露
+  end_shot: 同一近景完全定格，随后切至纯黑
+  focal_length: 依关键轮廓大小选择，定格期间保持取景不变
+  duration_reference: 定格1秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 画面足以单独表意
+    - 关键姿态轮廓清楚
+    - 希望中止动作进程
+
+  avoid:
+    - 所选帧严重运动模糊
+    - 结果必须连续呈现
+    - 停帧误导因果
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 全景
+    - 硬切
+    - 声音延续
+    - 淡出
+
+  alternatives:
+    - 慢动作
+    - 延长停留
+    - 动作停顿
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    在主体即将完成关键动作、结果尚未显露的那一帧定格，
+    整幅画面保持完全静止。
+    维持这一帧一秒，
+    随后直接切到黑场。
+
+  en: >
+    Freeze the entire frame just before the decisive action is
+    completed, while the outcome remains unseen. Hold that exact
+    frame for one second, then cut directly to black.

@@ -1,0 +1,113 @@
+id: SHOT_SIZE_001
+name: 大远景
+english_name: Extreme Long Shot
+category: 景别
+subcategory: 环境尺度
+
+# 1. 技巧定义
+definition: >
+  以环境为画面主体，让人物缩小到只剩可辨轮廓和动势的景别。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 环境占据绝大部分画幅
+    - 人物与地标的大小反差明显
+    - 行动路径比局部表情醒目
+  psychological:
+    - 距离削弱私人感受
+    - 尺度反差放大渺小感
+    - 空旷处让视线主动寻找人物
+
+# 3. 导演意图
+intentions:
+  - 建立世界尺度
+  - 强调人物渺小
+  - 交代孤立处境
+  - 展示漫长去向
+  - 结束一段叙事
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 孤独
+    - 震撼
+
+  narrative:
+    - 被抛弃
+    - 展现环境
+
+  psychology:
+    - 无助
+    - 释然
+
+  relationship:
+    - 分离
+    - 孤立
+
+  rhythm:
+    - 缓慢
+    - 停留
+
+  style:
+    - 史诗
+    - 写实
+
+  scene:
+    - 旷野
+    - 外景
+
+  emotional_arc:
+    - 热闹到冷清
+    - 个体到群体
+
+# 5. 执行参数
+parameters:
+  direction: 远处朝向全场，沿行动路径留出纵深
+  speed: 定机，按人物实际步速观察
+  stability: 稳定，远处地标位置固定
+  start_shot: 大远景，人物全身约占画高十分之一以内
+  end_shot: 大远景，环境仍占主导，人物去向可辨
+  focal_length: 全画幅等效24-35毫米，焦距保持不变
+  duration_reference: 5-10秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 环境本身参与叙事
+    - 需要量出人与目的地的距离
+    - 情绪余波交给空间
+
+  avoid:
+    - 必须辨识微表情
+    - 人物与背景完全混同
+    - 关键手势小到无法辨别
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 负空间
+    - 固定镜头
+    - 人物独处
+    - 环境音强化
+
+  alternatives:
+    - 远景
+    - 航拍升降
+    - 缓慢拉远
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    摄影机从极远处稳定取景，
+    让辽阔的环境占据画面绝大部分，
+    人物全身只占画面高度的一小部分。
+    保持大远景，
+    人物的轮廓和移动方向依然可辨。
+
+  en: >
+    Frame a steady extreme long shot from far away, with the
+    landscape filling most of the frame and the full figure only a
+    small fraction of its height. Hold this scale so the
+    silhouette and direction of movement remain readable.

@@ -1,0 +1,112 @@
+id: LIGHT_007
+name: 柔光
+english_name: Soft Light
+category: 光影
+subcategory: 光质
+
+# 1. 技巧定义
+definition: >
+  使用相对主体视角较大的光源，使面部和物体表面的投影边缘形成平缓过渡。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 半影范围扩大
+    - 细小起伏的阴影减弱
+    - 反射高光的形状随发光面展开
+  psychological:
+    - 细腻过渡能减少无关纹理干扰
+    - 观众更容易读到表情变化
+    - 稳定的面部层次有助于形成亲近感
+
+# 3. 导演意图
+intentions:
+  - 保留眼周神态
+  - 减弱生硬投影
+  - 表现亲密距离
+  - 控制皮肤反光
+  - 维持小幅转头时的受光连续
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 温暖
+    - 平静
+
+  narrative:
+    - 和解
+    - 交谈
+
+  psychology:
+    - 放松
+    - 安心
+
+  relationship:
+    - 陪伴
+    - 亲近
+
+  rhythm:
+    - 舒缓
+    - 连续
+
+  style:
+    - 爱情
+    - 写实
+
+  scene:
+    - 窗边
+    - 对话
+
+  emotional_arc:
+    - 防备到靠近
+    - 紧张到放松
+
+# 5. 执行参数
+parameters:
+  direction: 前侧大面积漫射光包覆面部
+  speed: 人物缓慢转头，受光面柔和变化
+  stability: 曝光稳定，阴影过渡平缓，保留皮肤纹理
+  start_shot: 中近景，脸颊与下颌受光柔和
+  end_shot: 中近景，转头后暗侧层次自然
+  focal_length: 75mm定焦，近眼清晰
+  duration_reference: 4-6秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 细微表演位于近景
+    - 有大面积光源或反射面
+    - 希望保留柔和的明暗渐变
+
+  avoid:
+    - 全面填平使主体失去轮廓
+    - 需要清楚投影作为线索
+    - 反射面映入眼镜遮住眼睛
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 侧光
+    - 中近景
+    - 浅景深
+    - 高调照明
+
+  alternatives:
+    - 硬光
+    - 伦勃朗光
+    - 逆光
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    以靠近主体的大面积漫射光从前侧包覆面部，
+    使颧骨、鼻翼和下颌的阴影边缘平缓过渡。
+    人物转头时保留皮肤纹理与暗侧明度层次，
+    高光柔和连续。
+
+  en: >
+    Wrap the face in broad diffused light from a large source
+    close to the front and side. Soften shadow transitions across
+    the cheekbones, nose and jaw. Preserve skin texture, soft
+    highlights and tonal depth in the shadows as the head turns.

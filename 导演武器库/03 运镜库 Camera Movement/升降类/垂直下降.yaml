@@ -1,0 +1,113 @@
+id: CAM_MOV_025
+name: 垂直下降
+english_name: Pedestal Down
+category: 运镜
+subcategory: 升降类
+
+# 1. 技巧定义
+definition: >
+  摄影机在同一水平位置沿垂直方向平稳降低，跟随主体落座或改变视线经过前景的高度。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 观察高度随下降逐步降低
+    - 近处物体的上缘在画面内上移
+    - 同速下降时人物眼睛可留在原画面高度
+  psychological:
+    - 与人物同步降低视点能延续亲近感
+    - 前景遮挡增多可能带来局促感
+    - 落座时不再俯视人物可维持平等立场
+
+# 3. 导演意图
+intentions:
+  - 陪人物落座
+  - 保持对话视线连续
+  - 跟随身体重心下沉
+  - 让前景逐步遮住次要动作
+  - 把视点交给坐姿人物
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 疲惫
+    - 平静
+
+  narrative:
+    - 谈判
+    - 等待
+
+  psychology:
+    - 犹豫
+    - 放松
+
+  relationship:
+    - 平等
+    - 亲近
+
+  rhythm:
+    - 同步
+    - 平稳
+
+  style:
+    - 写实
+    - 剧情
+
+  scene:
+    - 会面
+    - 对话
+
+  emotional_arc:
+    - 紧张到放松
+    - 对峙到缓和
+
+# 5. 执行参数
+parameters:
+  direction: 随人物落座垂直降低至坐姿眼高
+  speed: 从重心真正下沉时开始，随身体减速停下
+  stability: 锁定水平位置和俯仰角，保留落座后的轻微回弹
+  start_shot: 站姿中近景，镜头与眼睛齐高
+  end_shot: 坐姿中近景，视线在画幅中的高度基本不变
+  focal_length: 固定全画幅等效50毫米焦距
+  duration_reference: 2-4秒，含落座后的一次停顿
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 落座过程仍要读清人物表情
+    - 机位下方有足够行程
+    - 下降途中前景不会遮住脸部
+
+  avoid:
+    - 希望保留站者俯视坐者的立场
+    - 人物只是短暂探身
+    - 下降会使桌面遮住叙事所需的手势
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 改变高度
+    - 平视
+    - 跟焦
+    - 对白重音
+
+  alternatives:
+    - 固定镜头
+    - 垂直摇摄
+    - 摇臂升降
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    摄影机从站立人物的眼睛高度开始，
+    随人物落座平稳地垂直下降。
+    保持水平位置、俯仰角和焦距不变，
+    让双眼始终位于中近景的同一高度，
+    坐稳后摄影视点平缓停住。
+
+  en: >
+    Start at the standing subject’s eye level and pedestal
+    straight down as they sit. Keep horizontal position, tilt
+    and focal length fixed. Hold the eyes at the same height in
+    a medium close-up and ease to a stop as the subject settles.

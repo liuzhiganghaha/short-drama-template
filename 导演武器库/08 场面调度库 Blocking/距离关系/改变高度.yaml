@@ -1,0 +1,114 @@
+id: BLOCK_010
+name: 改变高度
+english_name: Height Change
+category: 场面调度
+subcategory: 距离关系
+
+# 1. 技巧定义
+definition: >
+  让人物通过站起、坐下或调整支撑改变眼线高差，重排双方的观察关系。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 人物头部高度改变
+    - 对手需要改变视线俯仰
+    - 身体重心在支撑点间转移
+  psychological:
+    - 相对高度改变会引发权力判断
+    - 视线上移可表现被迫关注
+    - 降到同一高度也可能减少防备
+
+# 3. 导演意图
+intentions:
+  - 转换主动权
+  - 表现礼让
+  - 缩小心理距离
+  - 强调体量差
+  - 引出对方反应
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 愤怒
+    - 期待
+
+  narrative:
+    - 反击
+    - 退让
+
+  psychology:
+    - 坚定
+    - 戒备
+
+  relationship:
+    - 夺权
+    - 平等
+
+  rhythm:
+    - 突变
+    - 同步
+
+  style:
+    - 戏剧
+    - 写实
+
+  scene:
+    - 谈判
+    - 双人
+
+  emotional_arc:
+    - 弱势到主动
+    - 平等到失衡
+
+# 5. 执行参数
+parameters:
+  direction: 从两人侧面观察一人由坐到站
+  speed: 身体前倾后自然起身，坐者目光随之上移
+  stability: 机位高度固定，头顶留足起身空间
+  start_shot: 双人全景，坐姿眼线接近平齐
+  end_shot: 双人全景，一站一坐，眼线高差明确
+  focal_length: 40mm定焦，保留支撑面与头部轮廓
+  duration_reference: 3-6秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 人物有起落的动机
+    - 支撑面与脚下条件明确
+    - 视线差影响交流
+
+  avoid:
+    - 无支撑突然站起
+    - 起身后裁切掉头部
+    - 机位升降抵消了应保留的高差
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 侧面机位
+    - 全景
+    - 双人同框
+    - 垂直升降
+
+  alternatives:
+    - 仰拍
+    - 俯拍
+    - 空间侵入
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    从侧面用双人全景交代起初相近的眼线高度。
+    一人身体稍向前倾，
+    双脚接住重量后起身站稳，
+    另一人仍坐在原处，
+    目光随之上移，
+    镜头保持原有高度。
+
+  en: >
+    Frame both figures in a full profile two-shot with their eyes
+    initially level. One leans forward, takes weight through both
+    feet and rises to stand. The other remains seated and looks
+    up. Keep the camera at its original height.

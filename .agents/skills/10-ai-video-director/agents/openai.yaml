@@ -1,0 +1,4 @@
+interface:
+  display_name: "10 AI 视频导演创作"
+  short_description: "从剧情出发设计表演、构图、运镜、声音与剪辑，交付导演分镜表"
+  default_prompt: "请用 $10-ai-video-director 为选定剧情设计拍法并交付导演分镜表。"

@@ -1,0 +1,17 @@
+{
+  "BLOCK_009@单项": {
+    "原卡": "id: BLOCK_009\nname: 拉开距离\nenglish_name: Increase Separation\ncategory: 场面调度\nsubcategory: 距离关系\n\n# 1. 技巧定义\ndefinition: >\n  通过一方或双方的真实位移扩大彼此之间的物理间隔，并保留距离变化的参照。\n\n# 2. 视听原理\nprinciple:\n  visual:\n    - 双人之间的空隙扩大\n    - 身体接触范围发生变化\n    - 相对固定地标的位置改变\n  psychological:\n    - 观众能察觉主动退让的一方\n    - 原先可触及的人变得难以接近\n    - 留在原地的人可能显得被动\n\n# 3. 导演意图\nintentions:\n  - 表现关系疏离\n  - 明确谁先退出\n  - 切断身体联系\n  - 制造防御空间\n  - 放慢离别过程\n\n# 4. 多维度检索标签\ntags:\n\n  emotion:\n    - 失落\n    - 冷淡\n\n  narrative:\n    - 分手\n    - 退让\n\n  psychology:\n    - 疏远\n    - 自保\n\n  relationship:\n    - 决裂\n    - 分离\n    - 隔阂\n    - 疏离\n    - 主动疏远\n\n  rhythm:\n    - 缓慢\n    - 持续\n\n  style:\n    - 剧情\n    - 爱情\n\n  scene:\n    - 双人\n    - 室内\n\n  emotional_arc:\n    - 亲近到疏离\n    - 并肩到分离\n\n# 5. 执行参数\nparameters:\n  direction: 一人沿通路远离，另一人保持原位\n  speed: 由近及远自然迈步，间隔逐渐增大\n  stability: 固定画框，始终容纳双方\n  start_shot: 双人全景，两人相距较近\n  end_shot: 双人全景，双方之间空隙扩大\n  focal_length: 35mm定焦，保留两人全身与空间参照\n  duration_reference: 4-8秒\n\n# 6. 使用条件\nconditions:\n  recommended:\n    - 人物有退离动机\n    - 空间容得下移动\n    - 两人仍需同框比较\n\n  avoid:\n    - 只靠变焦伪造间距\n    - 人物实际无处后退\n    - 新位置失去必要视线\n\n# 7. 技巧关联\nrelations:\n  compatible:\n    - 双人同框\n    - 全景\n    - 固定镜头\n    - 负空间\n\n  alternatives:\n    - 分割构图\n    - 出画\n    - 独立单人镜头\n\n# 8. AI视频提示词\nprompt:\n  zh: >\n    以连续双人全景保留双方的站位。\n    一人停在原处，\n    另一人沿既有通路逐步远离，\n    摄影机不追随，\n    始终让两人的身形和中间逐渐扩大的空隙同时可见。\n\n  en: >\n    Hold both figures in a continuous full shot. Keep one in place\n    while the other moves away along an established path. Resist\n    following either one, retaining both bodies and the widening\n    space between them.\n",
+    "本次可用": {
+      "代价": "不能走远时，可借已有分隔线把两人分在两侧。能看出隔阂，无法呈现距离逐步拉开的过程。",
+      "依赖": [
+        "行走通路"
+      ],
+      "做法": "让并肩谈话逐渐变成一前一后",
+      "声画": "从斜侧留全两人的脚和肩。先听两组脚步相近，再让落脚错开，一人停在参照物前，另一人越过去。把空隙扩大的过程留全，再接下一句或回望。",
+      "失效": "只拉远机位会让两人一起变小。两人走散能说明此刻没再并肩，不能直接写成决定分手。",
+      "用法": "单项",
+      "编号": "BLOCK_009",
+      "触发": "一句话说完，一人步子收短，另一人照原速度往前走。"
+    }
+  }
+}

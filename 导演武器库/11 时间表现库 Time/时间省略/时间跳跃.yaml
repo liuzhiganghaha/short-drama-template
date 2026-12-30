@@ -1,0 +1,113 @@
+id: TIME_005
+name: 时间跳跃
+english_name: Temporal Ellipsis
+category: 时间表现
+subcategory: 时间省略
+
+# 1. 技巧定义
+definition: >
+  在叙事中省略两个时刻之间的过程，直接从前一状态进入较晚的状态。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 中段时间不在画面内展开
+    - 同一参照物产生状态差
+    - 人物位置与光影可跨切改变
+  psychological:
+    - 促使观众推算间隔
+    - 突出前后反差
+    - 引发对缺失经历的好奇
+
+# 3. 导演意图
+intentions:
+  - 略去重复过程
+  - 交代等待的代价
+  - 标出事后状态
+  - 推进人物成长
+  - 隐藏中间因果
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 失落
+    - 好奇
+
+  narrative:
+    - 时间流逝
+    - 事后
+    - 时间跳跃
+
+  psychology:
+    - 怀念
+    - 猜测
+
+  relationship:
+    - 分离
+    - 重逢
+
+  rhythm:
+    - 省略
+    - 突变
+
+  style:
+    - 剧情
+    - 写实
+
+  scene:
+    - 旧地
+    - 室内
+
+  emotional_arc:
+    - 白天到夜晚
+    - 期待到落空
+
+# 5. 执行参数
+parameters:
+  direction: 沿时间向前跳过中间过程，保持同一观察方向
+  speed: 前后段均按常速播放，切点直接跳时
+  stability: 锁定机位与构图，前后地标重合
+  start_shot: 全景，建立主体初始位置和环境状态
+  end_shot: 同一全景，主体位置及光影显出时间差
+  focal_length: 前后镜采用同一焦距和相同画幅
+  duration_reference: 切点前后各2-4秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 中间过程不必完整展示
+    - 前后时点有可辨差异
+    - 保留足够的定位依据
+
+  avoid:
+    - 省掉决定性选择
+    - 状态变化像接戏错误
+    - 时间先后必须精确交代却无依据
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 视觉呼应
+    - 硬切
+    - 叠化
+    - 动作转场
+
+  alternatives:
+    - 延时摄影
+    - 蒙太奇
+    - 快动作
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    保持前后两镜的机位、焦距和构图一致，
+    从事件的初始状态直接切至一段时间后的状态。
+    固定地标准确重合，
+    主体位置与环境光影显出时间间隔。
+
+  en: >
+    Match the camera position, focal length and framing across
+    both shots. Cut directly from the initial state to a later
+    moment. Align fixed landmarks precisely and let changes in
+    subject position and light reveal the elapsed time.

@@ -1,0 +1,113 @@
+id: COLOR_002
+name: 互补色
+english_name: Complementary Colors
+category: 色彩
+subcategory: 色彩关系
+
+# 1. 技巧定义
+definition: >
+  在同一画面中选取色相环上相对的一对颜色，通过面积与彩度分配建立视觉主次。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 两种色相形成明显差异
+    - 色块交界处轮廓更醒目
+    - 小面积高彩度区域从大面积底色中突出
+  psychological:
+    - 快速吸引第一眼
+    - 让对立双方更易区分
+    - 形成统一基调中的局部张力
+
+# 3. 导演意图
+intentions:
+  - 突出关键线索
+  - 分开主体与环境
+  - 区分对峙阵营
+  - 引导目光转移
+  - 在色相对照中强调关系变化
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 警觉
+    - 惊讶
+
+  narrative:
+    - 线索
+    - 发现
+
+  psychology:
+    - 专注
+    - 怀疑
+
+  relationship:
+    - 对抗
+    - 竞争
+
+  rhythm:
+    - 鲜明
+    - 突变
+
+  style:
+    - 风格化
+    - 悬疑
+
+  scene:
+    - 案头
+    - 对峙
+
+  emotional_arc:
+    - 遮蔽到显露
+    - 未知到发现
+
+# 5. 执行参数
+parameters:
+  direction: 随视觉重点在大面积主色背景前移动
+  speed: 平稳跟随小面积互补色，转向时缓起缓停
+  stability: 保持主次色块面积比例和自然肤色
+  start_shot: 中远景，低彩度主色覆盖大部分画幅
+  end_shot: 中景，互补色集中于主体，周围仍以主色为主
+  focal_length: 依据色块占幅确定焦距，保留足够的主色背景
+  duration_reference: 3-6秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 现场有可用的互补色物
+    - 视觉重点面积较小
+    - 需要增强色相区分
+
+  avoid:
+    - 改变已锁定的道具颜色
+    - 两色同时过饱和导致抢戏
+    - 补色处理造成肤色偏移
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 局部强调色
+    - 三分法
+    - 特写
+    - 视线匹配
+
+  alternatives:
+    - 冷暖对比
+    - 单色调
+    - 浅景深
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    在已有画面色彩中选取一对相对色相，
+    让其中一种低彩度颜色占据较大面积，
+    另一种只集中在视觉重点。
+    主体移动时维持两种色彩的面积主次，
+    保持肤色自然稳定。
+
+  en: >
+    Choose a complementary pair from the existing palette. Let a
+    muted base hue occupy most of the frame and confine its
+    complement to the focal area. Preserve that balance as the
+    subject moves, keeping skin tones natural and stable.

@@ -1,0 +1,114 @@
+id: SPECIAL_005
+name: 移轴摄影
+english_name: Tilt Lens Photography
+category: 特殊摄影
+subcategory: 特殊光学
+
+# 1. 技巧定义
+definition: >
+  通过倾斜镜头改变清晰平面方向，或平移镜头调整取景范围。此处用倾斜方式控制清晰带。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 清晰平面可斜穿空间
+    - 远近不同的主体可落在同一斜面
+    - 偏离斜面的物体逐步模糊
+  psychological:
+    - 清晰带引导观众选择观察区域
+    - 高位窄清晰带可造成微缩感
+    - 局部失焦使日常场景显得陌生
+
+# 3. 导演意图
+intentions:
+  - 沿斜向队列保持清晰
+  - 控制多人注意次序
+  - 制造微缩世界感
+  - 分离交叉动线
+  - 表现主观距离变化
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 好奇
+    - 恍惚
+
+  narrative:
+    - 观察
+    - 发现
+
+  psychology:
+    - 专注
+    - 搜寻
+
+  relationship:
+    - 群体
+    - 疏离
+
+  rhythm:
+    - 平稳
+    - 缓慢
+
+  style:
+    - 风格化
+    - 奇幻
+
+  scene:
+    - 广场
+    - 站台
+
+  emotional_arc:
+    - 局部到全貌
+    - 清醒到恍惚
+
+# 5. 执行参数
+parameters:
+  direction: 倾斜镜头，使清晰平面沿主体行进路线斜向延伸
+  speed: 主体匀速沿清晰平面移动，再逐渐偏离
+  stability: 固定机位与倾角，用光圈控制清晰带宽度
+  start_shot: 中远景，主体处于斜向清晰带内
+  end_shot: 保持构图，主体离开该平面时逐渐虚化
+  focal_length: 固定移轴镜头焦距，沿行进平面校准焦点
+  duration_reference: 4-7秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 现场有可辨斜面
+    - 人物路线与焦面能对齐
+    - 主要信息不穿越失焦区
+
+  avoid:
+    - 动作频繁离开清晰带
+    - 微缩效果破坏写实比例
+    - 只需校正建筑竖线时误用倾斜
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 俯拍
+    - 对角线构图
+    - 预置焦点
+    - 固定镜头
+
+  alternatives:
+    - 浅景深
+    - 分焦镜
+    - 深景深
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    倾斜镜头，
+    让清晰平面沿主体的行进路线斜向延伸。
+    保持机位和焦平面方向稳定，
+    主体沿该平面移动时清晰，
+    偏离时逐渐虚化，
+    画面其余区域自然过渡。
+
+  en: >
+    Tilt the lens to align the plane of focus diagonally with the
+    subject’s path. Hold the camera and plane steady. Keep the
+    subject sharp along that plane and let focus fall off
+    gradually as it moves away from it.

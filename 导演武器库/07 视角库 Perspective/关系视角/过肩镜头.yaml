@@ -1,0 +1,115 @@
+id: POV_003
+name: 过肩镜头
+english_name: Over the Shoulder
+category: 视角
+subcategory: 关系视角
+
+# 1. 技巧定义
+definition: >
+  从一名人物肩后越过其肩线观察对手，保留双方的相对位置与眼线。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 近肩占据一角
+    - 对方脸部成为清晰中心
+    - 肩线与眼线显示距离高差
+  psychological:
+    - 观众更接近近侧人物的立场
+    - 对手回应获得明确对象
+    - 肩背占幅改变可增强亲近或压迫
+
+# 3. 导演意图
+intentions:
+  - 建立对话方向
+  - 观察听者反应
+  - 保留对手在场感
+  - 表现双方距离
+  - 强调强弱关系
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 紧张
+    - 亲密
+
+  narrative:
+    - 交谈
+    - 谈判
+
+  psychology:
+    - 试探
+    - 戒备
+
+  relationship:
+    - 对峙
+    - 陪伴
+    - 隔阂
+
+  rhythm:
+    - 平稳
+    - 交替
+
+  style:
+    - 写实
+    - 剧情
+
+  scene:
+    - 会面
+    - 对话
+
+  emotional_arc:
+    - 试探到摊牌
+    - 陌生到熟悉
+
+# 5. 执行参数
+parameters:
+  direction: 从近侧肩后上方越肩看向对手
+  speed: 对手自然回应，摄影机原位观察
+  stability: 前肩稳定留在下角，眼线方向不变
+  start_shot: 过肩中近景，近肩轻虚
+  end_shot: 过肩中近景，对手眼神持续清晰
+  focal_length: 65mm定焦，对准远侧人物眼睛
+  duration_reference: 3-6秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 双方相向交流
+    - 近肩能指明关系
+    - 对手反应比发言者更重要
+
+  avoid:
+    - 肩背挡住关键口型
+    - 视线朝向不符
+    - 需要彻底隔离画中人物
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 中近景
+    - 浅景深
+    - 正反打
+    - 声音延续
+
+  alternatives:
+    - 双人同框
+    - 独立单人镜头
+    - 主观镜头
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    将摄影机放在近处人物一侧肩膀的后上方，
+    越过肩线拍摄对面人物。
+    近肩在画面下角轻微虚化，
+    焦点锁住对方眼睛，
+    保持双方视线方向与肩部遮挡关系稳定。
+
+  en: >
+    Place the camera just above and behind one shoulder to frame
+    the person opposite. Keep the near shoulder softly out of
+    focus in a lower corner and hold sharp focus on the other
+    person's eyes, maintaining consistent eyelines and shoulder
+    overlap.

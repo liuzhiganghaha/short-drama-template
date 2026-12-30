@@ -1,0 +1,183 @@
+导演武器库/01 景别库 Shot Size/环境尺度/大远景.yaml: OK
+导演武器库/01 景别库 Shot Size/环境尺度/远景.yaml: OK
+导演武器库/01 景别库 Shot Size/细节尺度/极特写.yaml: OK
+导演武器库/01 景别库 Shot Size/细节尺度/特写.yaml: OK
+导演武器库/01 景别库 Shot Size/表情尺度/中近景.yaml: OK
+导演武器库/01 景别库 Shot Size/表情尺度/近景.yaml: OK
+导演武器库/01 景别库 Shot Size/身体尺度/中景.yaml: OK
+导演武器库/01 景别库 Shot Size/身体尺度/全景.yaml: OK
+导演武器库/02 机位库 Camera Angle/俯仰/仰拍.yaml: OK
+导演武器库/02 机位库 Camera Angle/俯仰/俯拍.yaml: OK
+导演武器库/02 机位库 Camera Angle/垂直/顶拍.yaml: OK
+导演武器库/02 机位库 Camera Angle/横滚/荷兰角.yaml: OK
+导演武器库/02 机位库 Camera Angle/相对高度/低机位.yaml: OK
+导演武器库/02 机位库 Camera Angle/相对高度/平视.yaml: OK
+导演武器库/02 机位库 Camera Angle/观察方位/侧面机位.yaml: OK
+导演武器库/02 机位库 Camera Angle/观察方位/背面机位.yaml: OK
+导演武器库/03 运镜库 Camera Movement/升降类/垂直下降.yaml: OK
+导演武器库/03 运镜库 Camera Movement/升降类/垂直升降.yaml: OK
+导演武器库/03 运镜库 Camera Movement/升降类/摇臂升降.yaml: OK
+导演武器库/03 运镜库 Camera Movement/升降类/航拍升降.yaml: OK
+导演武器库/03 运镜库 Camera Movement/固定类/固定镜头.yaml: OK
+导演武器库/03 运镜库 Camera Movement/推拉类/快速拉远.yaml: OK
+导演武器库/03 运镜库 Camera Movement/推拉类/快速推进.yaml: OK
+导演武器库/03 运镜库 Camera Movement/推拉类/缓慢拉远.yaml: OK
+导演武器库/03 运镜库 Camera Movement/推拉类/缓慢推镜.yaml: OK
+导演武器库/03 运镜库 Camera Movement/摇摄类/垂直摇摄.yaml: OK
+导演武器库/03 运镜库 Camera Movement/摇摄类/快速甩镜.yaml: OK
+导演武器库/03 运镜库 Camera Movement/摇摄类/水平摇摄.yaml: OK
+导演武器库/03 运镜库 Camera Movement/旋转类/光轴滚转.yaml: OK
+导演武器库/03 运镜库 Camera Movement/环绕类/180度环绕.yaml: OK
+导演武器库/03 运镜库 Camera Movement/环绕类/360度环绕.yaml: OK
+导演武器库/03 运镜库 Camera Movement/环绕类/环绕.yaml: OK
+导演武器库/03 运镜库 Camera Movement/环绕类/螺旋环绕.yaml: OK
+导演武器库/03 运镜库 Camera Movement/移动类/弧线移动.yaml: OK
+导演武器库/03 运镜库 Camera Movement/移动类/斜向移动.yaml: OK
+导演武器库/03 运镜库 Camera Movement/移动类/横向移动.yaml: OK
+导演武器库/03 运镜库 Camera Movement/移动类/纵向移动.yaml: OK
+导演武器库/03 运镜库 Camera Movement/跟随类/侧面跟拍.yaml: OK
+导演武器库/03 运镜库 Camera Movement/跟随类/手持跟拍.yaml: OK
+导演武器库/03 运镜库 Camera Movement/跟随类/正面跟拍.yaml: OK
+导演武器库/03 运镜库 Camera Movement/跟随类/稳定器穿行.yaml: OK
+导演武器库/03 运镜库 Camera Movement/跟随类/背面跟拍.yaml: OK
+导演武器库/03 运镜库 Camera Movement/跟随类/贴身跟拍.yaml: OK
+导演武器库/03 运镜库 Camera Movement/跟随类/跟拍.yaml: OK
+导演武器库/04 镜头光学库 Lens/光学取景/光学变焦.yaml: OK
+导演武器库/04 镜头光学库 Lens/特殊成像/变形宽银幕.yaml: OK
+导演武器库/04 镜头光学库 Lens/特殊成像/鱼眼.yaml: OK
+导演武器库/04 镜头光学库 Lens/视野/广角.yaml: OK
+导演武器库/04 镜头光学库 Lens/视野/标准镜头.yaml: OK
+导演武器库/04 镜头光学库 Lens/视野/长焦.yaml: OK
+导演武器库/04 镜头光学库 Lens/近摄/微距.yaml: OK
+导演武器库/05 焦点景深库 Focus/清晰范围/浅景深.yaml: OK
+导演武器库/05 焦点景深库 Focus/清晰范围/深景深.yaml: OK
+导演武器库/05 焦点景深库 Focus/焦点调度/失焦.yaml: OK
+导演武器库/05 焦点景深库 Focus/焦点调度/移焦.yaml: OK
+导演武器库/05 焦点景深库 Focus/焦点调度/跟焦.yaml: OK
+导演武器库/05 焦点景深库 Focus/焦点调度/预置焦点.yaml: OK
+导演武器库/06 构图库 Composition/人物关系/三角构图.yaml: OK
+导演武器库/06 构图库 Composition/人物数量/双人同框.yaml: OK
+导演武器库/06 构图库 Composition/人物数量/独立单人镜头.yaml: OK
+导演武器库/06 构图库 Composition/方向/对角线构图.yaml: OK
+导演武器库/06 构图库 Composition/方向/引导线.yaml: OK
+导演武器库/06 构图库 Composition/方向/视线交汇.yaml: OK
+导演武器库/06 构图库 Composition/画框边界/开放式构图.yaml: OK
+导演武器库/06 构图库 Composition/空间分配/前景占据.yaml: OK
+导演武器库/06 构图库 Composition/空间分配/纵深分层.yaml: OK
+导演武器库/06 构图库 Composition/空间分配/负空间.yaml: OK
+导演武器库/06 构图库 Composition/结构/三分法.yaml: OK
+导演武器库/06 构图库 Composition/结构/对称构图.yaml: OK
+导演武器库/06 构图库 Composition/结构/平面化构图.yaml: OK
+导演武器库/06 构图库 Composition/结构/黄金比例构图.yaml: OK
+导演武器库/06 构图库 Composition/边界/分割构图.yaml: OK
+导演武器库/06 构图库 Composition/边界/框中框.yaml: OK
+导演武器库/06 构图库 Composition/遮挡/前景遮挡.yaml: OK
+导演武器库/07 视角库 Perspective/关系视角/窥视视角.yaml: OK
+导演武器库/07 视角库 Perspective/关系视角/过肩镜头.yaml: OK
+导演武器库/07 视角库 Perspective/视点归属/主观镜头.yaml: OK
+导演武器库/07 视角库 Perspective/视点归属/客观镜头.yaml: OK
+导演武器库/07 视角库 Perspective/视点归属/物件视角.yaml: OK
+导演武器库/08 场面调度库 Blocking/人数关系/人物独处.yaml: OK
+导演武器库/08 场面调度库 Blocking/动作节拍/临界跨步.yaml: OK
+导演武器库/08 场面调度库 Blocking/动作节拍/动作停顿.yaml: OK
+导演武器库/08 场面调度库 Blocking/动作节拍/身体反应调度.yaml: OK
+导演武器库/08 场面调度库 Blocking/动线/人物走位.yaml: OK
+导演武器库/08 场面调度库 Blocking/动线/让路.yaml: OK
+导演武器库/08 场面调度库 Blocking/注意力/视线调度.yaml: OK
+导演武器库/08 场面调度库 Blocking/物件接触/共同持物.yaml: OK
+导演武器库/08 场面调度库 Blocking/画框边界/入画.yaml: OK
+导演武器库/08 场面调度库 Blocking/画框边界/出画.yaml: OK
+导演武器库/08 场面调度库 Blocking/空间层次/前后景调度.yaml: OK
+导演武器库/08 场面调度库 Blocking/空间层次/纵深调度.yaml: OK
+导演武器库/08 场面调度库 Blocking/群体行动/反应传播.yaml: OK
+导演武器库/08 场面调度库 Blocking/群体行动/群体调度.yaml: OK
+导演武器库/08 场面调度库 Blocking/距离关系/拉开距离.yaml: OK
+导演武器库/08 场面调度库 Blocking/距离关系/改变高度.yaml: OK
+导演武器库/08 场面调度库 Blocking/距离关系/空间侵入.yaml: OK
+导演武器库/09 光影库 Lighting/人像布光/三点布光.yaml: OK
+导演武器库/09 光影库 Lighting/人像布光/伦勃朗光.yaml: OK
+导演武器库/09 光影库 Lighting/人像布光/分割光.yaml: OK
+导演武器库/09 光影库 Lighting/人像布光/蝴蝶光.yaml: OK
+导演武器库/09 光影库 Lighting/光质/柔光.yaml: OK
+导演武器库/09 光影库 Lighting/光质/硬光.yaml: OK
+导演武器库/09 光影库 Lighting/方向/侧光.yaml: OK
+导演武器库/09 光影库 Lighting/方向/逆光.yaml: OK
+导演武器库/09 光影库 Lighting/方向/顶光.yaml: OK
+导演武器库/09 光影库 Lighting/明暗组织/低调照明.yaml: OK
+导演武器库/09 光影库 Lighting/明暗组织/高调照明.yaml: OK
+导演武器库/09 光影库 Lighting/轮廓/剪影.yaml: OK
+导演武器库/10 色彩库 Color/色彩关系/互补色.yaml: OK
+导演武器库/10 色彩库 Color/色彩关系/冷暖对比.yaml: OK
+导演武器库/10 色彩库 Color/色彩叙事/局部强调色.yaml: OK
+导演武器库/10 色彩库 Color/色彩叙事/色彩渐变叙事.yaml: OK
+导演武器库/10 色彩库 Color/色彩叙事/色彩象征.yaml: OK
+导演武器库/10 色彩库 Color/色彩范围/低饱和.yaml: OK
+导演武器库/10 色彩库 Color/色彩范围/单色调.yaml: OK
+导演武器库/11 时间表现库 Time/时间停驻/定格.yaml: OK
+导演武器库/11 时间表现库 Time/时间停驻/延长停留.yaml: OK
+导演武器库/11 时间表现库 Time/时间压缩/延时摄影.yaml: OK
+导演武器库/11 时间表现库 Time/时间省略/时间跳跃.yaml: OK
+导演武器库/11 时间表现库 Time/时间顺序/闪回.yaml: OK
+导演武器库/11 时间表现库 Time/连续时间/镜内长镜头.yaml: OK
+导演武器库/11 时间表现库 Time/速度/变速.yaml: OK
+导演武器库/11 时间表现库 Time/速度/快动作.yaml: OK
+导演武器库/11 时间表现库 Time/速度/恒定变速.yaml: OK
+导演武器库/11 时间表现库 Time/速度/慢动作.yaml: OK
+导演武器库/12 剪辑库 Editing/动作连续/动作匹配.yaml: OK
+导演武器库/12 剪辑库 Editing/多线叙事/交叉剪辑.yaml: OK
+导演武器库/12 剪辑库 Editing/多线叙事/平行剪辑.yaml: OK
+导演武器库/12 剪辑库 Editing/对应关系/匹配剪辑.yaml: OK
+导演武器库/12 剪辑库 Editing/时间省略/跳切.yaml: OK
+导演武器库/12 剪辑库 Editing/段落组织/蒙太奇.yaml: OK
+导演武器库/12 剪辑库 Editing/空间连续/正反打.yaml: OK
+导演武器库/12 剪辑库 Editing/空间连续/视线匹配.yaml: OK
+导演武器库/12 剪辑库 Editing/空间连续/轴线重建.yaml: OK
+导演武器库/12 剪辑库 Editing/观看对象/切离与返回.yaml: OK
+导演武器库/12 剪辑库 Editing/观看对象/反应镜头.yaml: OK
+导演武器库/12 剪辑库 Editing/观看对象/插入镜头.yaml: OK
+导演武器库/13 转场库 Transition/动势对应/动作转场.yaml: OK
+导演武器库/13 转场库 Transition/动势对应/甩镜转场.yaml: OK
+导演武器库/13 转场库 Transition/声源对应/声音转场.yaml: OK
+导演武器库/13 转场库 Transition/声画错位/声音先入.yaml: OK
+导演武器库/13 转场库 Transition/声画错位/声音延续.yaml: OK
+导演武器库/13 转场库 Transition/直接切换/硬切.yaml: OK
+导演武器库/13 转场库 Transition/空间遮蔽/遮挡转场.yaml: OK
+导演武器库/13 转场库 Transition/透明度过渡/叠化.yaml: OK
+导演武器库/13 转场库 Transition/透明度过渡/淡出.yaml: OK
+导演武器库/14 声音设计库 Sound/主观听觉/主观声音.yaml: OK
+导演武器库/14 声音设计库 Sound/主观听觉/声音抽离.yaml: OK
+导演武器库/14 声音设计库 Sound/停顿与留白/静默.yaml: OK
+导演武器库/14 声音设计库 Sound/动作与材质/触点拟音.yaml: OK
+导演武器库/14 声音设计库 Sound/声画关系/声画对位.yaml: OK
+导演武器库/14 声音设计库 Sound/对白/对白重音.yaml: OK
+导演武器库/14 声音设计库 Sound/空间层次/声音透视.yaml: OK
+导演武器库/14 声音设计库 Sound/空间层次/声音遮蔽.yaml: OK
+导演武器库/14 声音设计库 Sound/空间层次/环境音强化.yaml: OK
+导演武器库/14 声音设计库 Sound/空间层次/画外声.yaml: OK
+导演武器库/14 声音设计库 Sound/跨镜连接/原声回返.yaml: OK
+导演武器库/14 声音设计库 Sound/跨镜连接/声音桥.yaml: OK
+导演武器库/15 特殊摄影库 Special Techniques/分区成像/分焦镜.yaml: OK
+导演武器库/15 特殊摄影库 Special Techniques/影像质感/胶片颗粒.yaml: OK
+导演武器库/15 特殊摄影库 Special Techniques/曝光时间/长曝光.yaml: OK
+导演武器库/15 特殊摄影库 Special Techniques/机位与焦距/滑动变焦.yaml: OK
+导演武器库/15 特殊摄影库 Special Techniques/特殊光学/移轴摄影.yaml: OK
+导演武器库/15 特殊摄影库 Special Techniques/特殊支撑/身体固定摄影.yaml: OK
+导演武器库/15 特殊摄影库 Special Techniques/空间错觉/异常透视.yaml: OK
+导演武器库/15 特殊摄影库 Special Techniques/间接视线/反射摄影.yaml: OK
+导演武器库/16 视觉叙事库 Visual Storytelling/信息次序/伏笔.yaml: OK
+导演武器库/16 视觉叙事库 Visual Storytelling/信息次序/信息隐藏.yaml: OK
+导演武器库/16 视觉叙事库 Visual Storytelling/信息次序/延迟揭示.yaml: OK
+导演武器库/16 视觉叙事库 Visual Storytelling/信息次序/画外隐藏.yaml: OK
+导演武器库/16 视觉叙事库 Visual Storytelling/信息次序/知情差.yaml: OK
+导演武器库/16 视觉叙事库 Visual Storytelling/信息次序/视觉误导.yaml: OK
+导演武器库/16 视觉叙事库 Visual Storytelling/意义联想/以物代人.yaml: OK
+导演武器库/16 视觉叙事库 Visual Storytelling/意义联想/视觉隐喻.yaml: OK
+导演武器库/16 视觉叙事库 Visual Storytelling/意义联想/象征.yaml: OK
+导演武器库/16 视觉叙事库 Visual Storytelling/跨镜关系/视觉呼应.yaml: OK
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LC_CTYPE = "C.UTF-8",
+	LANG = "en_US.UTF-8"
+    are supported and installed on your system.
+perl: warning: Falling back to a fallback locale ("en_US.UTF-8").

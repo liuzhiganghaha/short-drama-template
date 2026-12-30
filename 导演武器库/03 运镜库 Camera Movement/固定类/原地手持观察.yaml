@@ -1,0 +1,104 @@
+id: CAM_MOV_029
+name: 原地手持观察
+english_name: Stationary Handheld Shot
+category: 运镜
+subcategory: 固定类
+
+# 1. 技巧定义
+definition: >
+  拍摄者双脚留在原地，手持摄影机守住一处动作范围。
+  允许身体支撑带来的细微漂移，动作将碰到画边时才小幅修正取景，重新看清便收住。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 静止背景与画边的间距可以略有变化，同一处地标始终可认
+    - 人物在画内先动，画框只在关键部位将被裁掉时让出余量
+    - 修正收住后，交接双方的手与物件可以在同一片区域内比较
+  psychological:
+    - 先看到人物临时改手势，再察觉画框响应，观众能追溯这次调整的起因
+    - 旁边的人离开时仍守着原处，注意力可以留给没做完的动作
+    - 若动作还没发生就把画面挪向落点，容易提前提示结果
+
+# 3. 导演意图
+intentions:
+  - 从同一站位看完一次临时改变落点的交接
+  - 让人物先选方向，摄影机随后响应
+  - 让观众分清接住与松手的先后
+  - 在狭窄位置保住前后可对照的地标
+  - 让手持余动在需要辨认的动作前收住
+
+# 4. 多维度检索标签
+tags:
+
+  emotion: []
+
+  narrative:
+    - 交接
+
+  psychology: []
+
+  relationship: []
+
+  rhythm:
+    - 连续
+
+  style:
+    - 纪实
+
+  scene:
+    - 交接
+    - 双人
+
+  emotional_arc: []
+
+# 5. 执行参数
+parameters:
+  direction: 站在交接处侧前方，双脚不动，袋底靠近右下画边时用前臂把取景稍向右下修正
+  speed: 袋子先移，画框随后让出接手位置，乙的掌心托到袋底前收住
+  stability: 双肘贴近躯干，以桌沿为参照，允许微漂，托住到放手之间不再找构图
+  start_shot: 双人中景，画左的甲用右手捏着纸袋口，画右的乙伸出左掌，桌沿可辨
+  end_shot: 双人中景，乙左掌独自托住袋底，甲右手离开袋口，桌沿仍在画内
+  focal_length: 以两手、整只纸袋和桌沿能同时看清为准，本例焦距保持不变
+  duration_reference: 从甲送出纸袋到乙独自托稳，按实际接手和松手的间隔留足时间
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 一个站位能看清全过程，演员实际落手位置会有小幅变化
+    - 需要连续辨认同一物件前后的支撑变化
+    - 画面边缘有调整余地，附近有可持续辨认的参照
+  avoid:
+    - 前后两次取景必须与背景轮廓严格重合
+    - 主体离开原位后必须随行才能看见后续动作
+    - 微小漂移就会让唯一证据出画或露出应当保密的区域
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 中景
+    - 双人同框
+    - 共同持物
+    - 客观镜头
+  alternatives:
+    - 固定镜头
+    - 水平摇摄
+    - 手持跟拍
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    从桌旁侧前方手持拍双人中景，双脚留在原地，双肘贴身，焦距不变。
+    画左的甲右手捏住牛皮纸袋口递向乙，乙从画右伸出左掌。
+    袋底接近右下画边时才把取景向右下微调，保留桌沿，在掌心碰到袋底前收住。
+    让乙托平袋底，甲再松开右手，看到手指离开袋口，整只袋子始终在画内。
+
+  en: >
+    Shoot a medium two-shot handheld from an angle beside the table.
+    Keep your feet planted, elbows tucked in and focal length constant.
+    On screen left, A pinches the top of a brown paper bag with the right hand
+    and offers it to B, who extends the left palm from screen right.
+    As the bag nears the lower right edge, ease the frame slightly down and right.
+    Keep the table edge visible and settle before the palm touches the bag.
+    B supports the base until it sits level. Only then does A release the top.
+    Show the fingers coming clear and keep the whole bag in frame throughout.

@@ -1,0 +1,116 @@
+id: COMP_016
+name: 视线交汇
+english_name: Converging Eyelines
+category: 构图
+subcategory: 方向
+
+# 1. 技巧定义
+definition: >
+  把多名人物的注视方向汇集在同一个可定位的目标上。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 不同角度的眼线指向一处
+    - 转头有时间先后
+    - 被注视区域的轮廓相对独立
+  psychological:
+    - 观众会跟随他人的目光
+    - 集中注视可造成被审视感
+    - 最后看过去的人容易暴露迟疑
+
+# 3. 导演意图
+intentions:
+  - 指出关键人物
+  - 组织群体注意
+  - 施加集体压力
+  - 显示知情先后
+  - 突出未跟随者
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 紧张
+    - 惊讶
+    - 心动
+
+  narrative:
+    - 发现
+    - 施压
+
+  psychology:
+    - 观望
+    - 戒备
+
+  relationship:
+    - 群体
+    - 孤立
+    - 群体排斥
+    - 信任
+
+  rhythm:
+    - 递进
+    - 同步
+
+  style:
+    - 戏剧
+    - 写实
+
+  scene:
+    - 群戏
+    - 会面
+
+  emotional_arc:
+    - 安静到紧张
+    - 平等到失衡
+
+# 5. 执行参数
+parameters:
+  direction: 从观察者侧前方看向共同目标
+  speed: 按发现顺序错开转眼时机
+  stability: 保持所有眼线落在同一张脸上
+  start_shot: 多人中景，观察者与目标同框
+  end_shot: 多人中景，停留到目标人物作出回应
+  focal_length: 35mm定焦，景深兼顾几张脸
+  duration_reference: 4-6秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 多人发现同一对象
+    - 发言权正在转移
+    - 被注视者的反应很重要
+
+  avoid:
+    - 人物无机会看到目标
+    - 所有人无故同时转头
+    - 交汇点落在错误高度
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 群体调度
+    - 视线调度
+    - 反应传播
+    - 深景深
+
+  alternatives:
+    - 引导线
+    - 视线匹配
+    - 反应镜头
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    用多人中景同时保留观察者和被注视的人物，
+    依各自发现目标的顺序先后转眼。
+    让几道视线从不同方向落在同一张脸上，
+    镜头停住，
+    保留目标人物的反应。
+
+  en: >
+    Keep the observers and the person they notice together in a
+    medium group shot. Stagger each glance as the observers spot
+    the same face from different directions, then hold the frame
+    for that person's response.

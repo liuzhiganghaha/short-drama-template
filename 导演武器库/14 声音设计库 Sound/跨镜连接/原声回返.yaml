@@ -1,0 +1,112 @@
+id: SOUND_011
+name: 原声回返
+english_name: Reprised Sound
+category: 声音设计
+subcategory: 跨镜连接
+
+# 1. 技巧定义
+definition: >
+  再次呈现同一事件时沿用先前那一次发声的原始片段，让新画面与既有声音精确同步。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 语调和气口保持相同
+    - 动作声落在相同音节
+    - 观察角度或听点可以改变
+  psychological:
+    - 迅速认出同一时刻
+    - 促使观众比较两次所见
+    - 让熟悉的声音产生新含义
+
+# 3. 导演意图
+intentions:
+  - 重审事件
+  - 校准不同视角
+  - 回收先前声响
+  - 揭示遗漏动作
+  - 纠正首次判断
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 惊讶
+    - 疑惑
+
+  narrative:
+    - 回忆
+    - 真相揭露
+
+  psychology:
+    - 顿悟
+    - 确认
+
+  relationship:
+    - 隐瞒
+    - 调查
+
+  rhythm:
+    - 回环
+    - 同步
+
+  style:
+    - 悬疑
+    - 心理剧
+
+  scene:
+    - 旧地
+    - 观察
+
+  emotional_arc:
+    - 误判到确认
+    - 怀疑到确认
+
+# 5. 执行参数
+parameters:
+  direction: 换到另一观察侧重现同一动作，沿用原段声音
+  speed: 按原速播放，从相同动作帧对齐起音
+  stability: 原有对白、气口和接触声之间的间隔不变
+  start_shot: 新角度的中近景，对准原片段的起始姿态
+  end_shot: 保持同一动作阶段，落在原段最后一个同步点
+  focal_length: 按新机位选焦距，让口型和动作接触点同时可读
+  duration_reference: 沿用原片段实长，参考2-5秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 确实重现同一时刻
+    - 旧声与新动作有同步点
+    - 新角度能提供不同证据
+
+  avoid:
+    - 两个时间点实际发生不同事件
+    - 素材气口无法对齐
+    - 重放易被误解为再次发言
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 闪回
+    - 视觉呼应
+    - 客观镜头
+    - 插入镜头
+
+  alternatives:
+    - 声音桥
+    - 声音转场
+    - 主观声音
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    从新的观察角度重现同一时刻，
+    沿用原段落中完全相同的对白、气口与现场声。
+    以同一个可见动作校准声音起点，
+    保持每个音节与接触声的时间关系。
+
+  en: >
+    Revisit the same instant from a different angle using the
+    original dialogue, breaths and location audio. Synchronize the
+    track to the same visible action and preserve the timing of
+    every syllable relative to each contact sound.

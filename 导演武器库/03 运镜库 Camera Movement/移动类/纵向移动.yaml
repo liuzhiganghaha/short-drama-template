@@ -1,0 +1,115 @@
+id: CAM_MOV_008
+name: 纵向移动
+english_name: Dolly
+category: 运镜
+subcategory: 移动类
+
+# 1. 技巧定义
+definition: >
+  让摄影机沿镜头光轴方向前进或后退，以真实距离变化调整取景和透视。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 主体大小随距离变化
+    - 前后层比例发生改变
+    - 近物从画边进入或退出
+  psychological:
+    - 距离缩短增强临近感
+    - 退远带来抽离
+    - 速度突变加强逼近或释放
+
+# 3. 导演意图
+intentions:
+  - 控制观察距离
+  - 突出空间纵深
+  - 急速锁定细节
+  - 骤然揭示周围威胁
+  - 衔接接近与远离
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 紧张
+    - 震撼
+
+  narrative:
+    - 逼近
+    - 展现环境
+
+  psychology:
+    - 专注
+    - 惊觉
+
+  relationship:
+    - 追赶
+    - 压制
+
+  rhythm:
+    - 快速
+    - 递进
+
+  style:
+    - 动作
+    - 惊悚
+
+  scene:
+    - 走廊
+    - 通道
+
+  emotional_arc:
+    - 远到近
+    - 局部到全貌
+
+# 5. 执行参数
+parameters:
+  direction: 沿镜头光轴直线向前
+  speed: 平稳加速后匀速前移，落幅前柔和减速
+  stability: 高度稳定，主体连续跟焦
+  start_shot: 全景，保留两侧纵深参照
+  end_shot: 中景，主体占幅增大，前后景比例自然改变
+  focal_length: 全画幅等效28-50毫米，焦距保持不变
+  duration_reference: 3-6秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 前后通路明确
+    - 透视变化有表现价值
+    - 起落位置可读
+
+  avoid:
+    - 运动路径受阻
+    - 只需裁切而不希望透视改变
+    - 靠近后关键动作出框
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 引导线
+    - 跟焦
+    - 广角
+    - 动作匹配
+
+  alternatives:
+    - 光学变焦
+    - 斜向移动
+    - 硬切
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    摄影机沿镜头光轴直线向前移动，
+    平稳加速后保持匀速，
+    接近落幅时柔和减速。
+    锁定焦距和机位高度，
+    连续跟焦主体，
+    让前后景相对大小随距离自然改变。
+
+  en: >
+    Dolly straight forward along the lens axis, easing into a
+    constant speed and slowing gently near the end. Lock focal
+    length and camera height, pulling focus continuously on the
+    subject as relative foreground and background sizes change
+    with distance.

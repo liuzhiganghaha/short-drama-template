@@ -1,0 +1,20 @@
+{
+  "VIS_004@切回": {
+    "原卡": "id: VIS_004\nname: 视觉呼应\nenglish_name: Visual Callback\ncategory: 视觉叙事\nsubcategory: 跨镜关系\n\n# 1. 技巧定义\ndefinition: >\n  在两个叙事时刻复现能被辨认的画面结构，让观众从其中的差异看出变化。\n\n# 2. 视听原理\nprinciple:\n  visual:\n    - 前后机位和主体落点接近\n    - 稳定地标提供比较基准\n    - 局部缺席或替换更醒目\n  psychological:\n    - 重复建立熟悉感\n    - 偏差引导观众比较前后\n    - 曾经的情绪会影响对当下的判断\n\n# 3. 导演意图\nintentions:\n  - 回收前场细节\n  - 呈现物是人非\n  - 对照人物选择\n  - 构成首尾呼应\n  - 强调关系变化\n\n# 4. 多维度检索标签\ntags:\n\n  emotion:\n    - 怀念\n    - 失落\n\n  narrative:\n    - 呼应\n    - 成长\n\n  psychology:\n    - 怀念\n    - 确认\n    - 认出\n\n  relationship:\n    - 分离\n    - 重逢\n\n  rhythm:\n    - 回环\n    - 停留\n\n  style:\n    - 抒情\n    - 剧情\n\n  scene:\n    - 旧地\n    - 双人\n\n  emotional_arc:\n    - 热闹到冷清\n    - 过去到现在\n\n# 5. 执行参数\nparameters:\n  direction: 从前次观察位置再次对准同一主体落点\n  speed: 复用前镜节奏，留出比较差异的时间\n  stability: 复现机位高度、画框边界与环境参照\n  start_shot: 按前镜景别重现熟悉构图\n  end_shot: 保持同一景别，仅关键状态发生变化\n  focal_length: 沿用前镜焦距和对焦位置\n  duration_reference: 参考前镜停留时长，约3-5秒\n\n# 6. 使用条件\nconditions:\n  recommended:\n    - 前场画面容易辨认\n    - 可复用真实空间参照\n    - 前后存在关键变化\n\n  avoid:\n    - 视觉重复缺少新含义\n    - 为追求一致改动剧情事实\n    - 前后空间无法对应\n\n# 7. 技巧关联\nrelations:\n  compatible:\n    - 固定镜头\n    - 负空间\n    - 色彩象征\n    - 延长停留\n\n  alternatives:\n    - 匹配剪辑\n    - 平行剪辑\n    - 闪回\n\n# 8. AI视频提示词\nprompt:\n  zh: >\n    复现前镜的机位高度、焦距、画框边界和主体落点。\n    保持环境参照稳定，\n    只改变承载叙事信息的那一处状态，\n    按原有节奏停留，\n    让前后的差异清楚可辨。\n\n  en: >\n    Recreate the earlier camera height, focal length, framing and\n    subject placement. Keep spatial anchors fixed, change only the\n    story-bearing detail, and hold at the earlier rhythm long\n    enough for the difference to register.\n",
+    "本次可用": {
+      "代价": "只看停手能读到落空，不能直接确认空座。",
+      "依赖": [
+        "前场参照",
+        "可切回原构图",
+        "空位可见"
+      ],
+      "做法": "停过惯常回应的一拍才回到旧位置",
+      "声画": "先守着还在承重的手，原动作的声尾不重放。切回前次同框位置，手势和物件形状不跳，另一边没有接手的人。",
+      "失效": "前镜已露全空位，或手已收回，都会削弱对照。",
+      "揭示": "空位在切后才完整可见。",
+      "用法": "切回",
+      "编号": "VIS_004",
+      "触发": "等手在原位置停住，迟过熟悉的接手时刻，再随抬眼切回。"
+    }
+  }
+}

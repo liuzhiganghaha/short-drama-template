@@ -1,0 +1,114 @@
+id: TRANS_003
+name: 遮挡转场
+english_name: Occlusion Wipe
+category: 转场
+subcategory: 空间遮蔽
+
+# 1. 技巧定义
+definition: >
+  利用实体在镜头前短暂遮满画面的瞬间隐藏切点，以延续的遮挡运动进入下一镜。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 前景边缘横越画面
+    - 切点处空间信息被遮住
+    - 遮挡退去后显露新位置
+  psychological:
+    - 保持连续移动的感觉
+    - 制造短暂未知
+    - 放大重新显露时的反差
+
+# 3. 导演意图
+intentions:
+  - 隐藏机位切换
+  - 跨越不同场所
+  - 压缩经过时间
+  - 衔接复杂运动
+  - 延后目标显露
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 好奇
+    - 意外
+
+  narrative:
+    - 换场
+    - 信息揭示
+    - 时间跳跃
+
+  psychology:
+    - 猜测
+    - 期待
+
+  relationship:
+    - 同行
+    - 追赶
+
+  rhythm:
+    - 连续
+    - 快速
+
+  style:
+    - 动作
+    - 风格化
+
+  scene:
+    - 通道
+    - 人群
+
+  emotional_arc:
+    - 遮蔽到显露
+    - 旧地到新地
+
+# 5. 执行参数
+parameters:
+  direction: 近处前景沿同一方向遮满画面再移开
+  speed: 两镜遮挡边缘等速衔接，遮满时切换
+  stability: 交界处亮度、质地和模糊程度接近
+  start_shot: 中景，近处遮挡物刚从画边进入
+  end_shot: 中远景，遮挡退去后显露新空间
+  focal_length: 按两处前景到机位的距离分别选焦距，确保交接处能完全遮幅
+  duration_reference: 遮入至揭开0.5-1.5秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 两段素材都有完整遮挡
+    - 遮挡边缘速度方向可以匹配
+    - 落幅有新地标
+
+  avoid:
+    - 遮挡未覆盖差异区域
+    - 亮度或纹理突跳
+    - 遮住必须看清的接触
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 前景遮挡
+    - 横向移动
+    - 背面跟拍
+    - 时间跳跃
+
+  alternatives:
+    - 甩镜转场
+    - 动作转场
+    - 硬切
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    让近处前景从画面一侧掠过，
+    在画幅被完全遮满时切换场景。
+    下一镜从相近亮度与质地的全幅遮挡开始，
+    遮挡边缘以相同方向和速度移开，
+    显露新的空间。
+
+  en: >
+    Let a foreground element sweep across the lens and cut when it
+    fills the frame. Begin the next shot fully occluded by a
+    similar tone and texture. Continue the edge in the same
+    direction at the same speed to reveal the new space.

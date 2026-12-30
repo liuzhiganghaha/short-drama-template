@@ -1,0 +1,92 @@
+id: CAM_MOV_032
+name: 接力跟拍
+english_name: Handoff Tracking Shot
+category: 运镜
+subcategory: 跟随类
+
+# 1. 技巧定义
+definition: >
+  连续移动中先紧跟甲，待乙与甲在一处清楚交会，再把运动参照转给乙，原主体离开取景范围。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 起幅只有一人控制构图
+    - 交会时两个人短暂并列
+    - 落幅背景移动与第二人步速一致
+  psychological:
+    - 观众能理解叙事重心为何转移
+    - 短暂并列证明两人共处一地
+    - 先丢掉甲再寻找乙容易误判人物关系
+
+# 3. 导演意图
+intentions:
+  - 把镜头从一个人交给另一个人
+  - 连续交代两条动线交会
+  - 顺着一句招呼更换关注对象
+  - 让原人物自然离画
+  - 从同行中选出下一位主角
+
+# 4. 多维度检索标签
+tags:
+  emotion: []
+
+  narrative:
+    - 离去
+
+  psychology:
+    - 观察
+
+  relationship:
+    - 同行
+
+  rhythm:
+    - 连续
+
+  style: []
+
+  scene:
+    - 双人
+
+  emotional_arc: []
+
+# 5. 执行参数
+parameters:
+  direction: 沿连廊跟着甲前进，在分岔处改随乙沿右侧前行
+  speed: 先随甲，乙越过标志时跟上乙
+  stability: 交会一拍保住两件不同颜色的衣服
+  start_shot: 连廊中景，灰衣男子走向蓝柱，画面右边留支路
+  end_shot: 灰衣停在柱旁，红衣女子独自沿支路前进，镜头跟着她
+  focal_length: 固定焦距，按起幅边界确定视角
+  duration_reference: 灰衣人喊出名字停步，红衣人越过蓝柱，镜头才改跟她。落幅留一拍。
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 两人能在同一时刻并列
+    - 衣色容易区分
+    - 分岔后新人物路线清楚
+  avoid:
+    - 必须经过全幅遮挡换人
+    - 交会处超过两人相互穿行
+    - 没有可读的注意力交接信号
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 双人同框
+    - 入画
+    - 对白重音
+    - 中景
+  alternatives:
+    - 跟拍
+    - 水平摇摄
+    - 动作匹配
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    连廊中景跟灰衣男子到蓝柱，红衣女子从右侧与他并行一步。男子喊“阿宁”停住。两人轮廓分开，镜头不停，转而跟红衣女子沿右支路走。只剩她的脚步时切。
+
+  en: >
+    Track a man in gray down a corridor in a medium shot. At a blue post a woman in red walks beside him on the right for one step. He calls “Ning” and stops. Keep both outlines separate. Without cutting, take up her movement down the right branch. Cut when only her footsteps remain.

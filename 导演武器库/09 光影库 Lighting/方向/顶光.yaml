@@ -1,0 +1,114 @@
+id: LIGHT_003
+name: 顶光
+english_name: Top Light
+category: 光影
+subcategory: 方向
+
+# 1. 技巧定义
+definition: >
+  从主体正上方布置主要光线，以垂直照射形成由上至下的明暗层次。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 水平朝上的表面最亮
+    - 眉骨与下颌形成向下阴影
+    - 抬头会改变眼窝受光
+  psychological:
+    - 眼睛暂时隐去可增加不确定感
+    - 局部亮区能强化孤立感
+    - 抬头接光可引导观众重新判断态度
+
+# 3. 导演意图
+intentions:
+  - 突出孤立位置
+  - 延后眼神显露
+  - 强调低头动作
+  - 表现审视压力
+  - 划出行动范围
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 压抑
+    - 紧张
+
+  narrative:
+    - 审问
+    - 施压
+
+  psychology:
+    - 戒备
+    - 隐忍
+
+  relationship:
+    - 压制
+    - 对峙
+
+  rhythm:
+    - 停顿
+    - 蓄力
+
+  style:
+    - 犯罪
+    - 戏剧
+
+  scene:
+    - 暗室
+    - 谈判
+
+  emotional_arc:
+    - 隐藏到坦白
+    - 弱势到主动
+
+# 5. 执行参数
+parameters:
+  direction: 主光从人物正上方垂直照下
+  speed: 人物由低头到缓慢抬头
+  stability: 固定光位，头顶高光与眼窝暗部保持层次
+  start_shot: 中近景，眉骨下方落在阴影中
+  end_shot: 中近景，抬头后双眼逐渐接光
+  focal_length: 65mm定焦，锁住眼睛所在平面
+  duration_reference: 3-6秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 上方有合理光源
+    - 低头或抬头改变局面
+    - 背景需要保持安静
+
+  avoid:
+    - 台词依赖眼部微表情却始终无光
+    - 鼻影遮住嘴形
+    - 人物走出光区后没有可辨轮廓
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 低调照明
+    - 动作停顿
+    - 近景
+    - 平视
+
+  alternatives:
+    - 侧光
+    - 分割光
+    - 蝴蝶光
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    从人物正上方垂直布置主光，
+    让头顶、眉骨与肩部受光，
+    眼窝和下颌下方自然落入阴影。
+    光位保持固定，
+    人物抬头时双眼逐渐接住上方光线，
+    曝光平稳。
+
+  en: >
+    Place the key directly overhead to light the crown, brow and
+    shoulders, letting shadows fall into the eye sockets and under
+    the chin. Keep the source fixed as the head lifts and the eyes
+    gradually catch the light. Hold exposure steady.

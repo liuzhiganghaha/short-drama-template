@@ -1,0 +1,58 @@
+{
+  "取段复验": {
+    "退出码": 0,
+    "摘要": "{\n  \"冻结直达建议\": 1002,\n  \"合计\": {\n    \"镜序\": 43,\n    \"步骤\": 215,\n    \"镜序直达词\": 1034,\n    \"最少镜组\": 1929,\n    "
+  },
+  "行为复测": {
+    "退出码": 1,
+    "摘要": " '/private/var/folders/ly/dlkycnns3c11d5mpv5fz71180000gn/T/tmp3o_3m3as/.agents/skills/ai-director/scripts/武器库.py': [Errno 2] No such file or directory\\n\"\n    ],\n    [\n      \"T20\",\n      \"/Users/liuzhigang/.pyenv/versions/3.11.0/bin/python3: can't open file '/private/var/folders/ly/dlkycnns3c11d5mpv5fz71180000gn/T/tmp3o_3m3as/.agents/skills/ai-director/scripts/武器库.py': [Errno 2] No such file or directory\\n\"\n    ]\n  ],\n  \"前后分拍\": {},\n  \"分层前三\": {}\n}\n"
+  },
+  "底表": {
+    "退出码": 0,
+    "摘要": "{\n  \"复现\": 32,\n  \"差异\": [],\n  \"命令\": [\n    {\n      \"编号\": \"Q01\",\n      \"问题\": \"五维交叉\",\n      \"参数\": [\n     "
+  },
+  "逐镜检查": {
+    "退出码": 0,
+    "摘要": "Counter({'案例技法引用': 403, '默认引用': 397, '步骤': 215, '替换手段引用': 141, '另需': 69, '替换': 57, '序列案例': 43, '可选引用"
+  },
+  "隔离复测": {
+    "退出码": 1,
+    "摘要": "folders/ly/dlkycnns3c11d5mpv5fz71180000gn/T/tmp3o_3m3as/导演武器库建设/验证/隔离复测.py\", line 23, in copy_package\n    for name,b in run_path(str(PACK))['graph'](source).items():\n                  ^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 290, in run_path\n  File \"<frozen runpy>\", line 254, in _get_code_from_file\nFileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/ly/dlkycnns3c11d5mpv5fz71180000gn/T/tmp3o_3m3as/导演验证/工具/打包.py'\n"
+  },
+  "三方复验": {
+    "退出码": 0,
+    "摘要": "{\n  \"档案SHA256\": \"2a452a9866978b143d726bad5343c0466761d2061e8d4810d05fd29b74d05925\",\n  \"方式\": \"函数复验\",\n"
+  },
+  "全库核对": {
+    "退出码": 0,
+    "摘要": "{\n  \"快照\": {\n    \"原件数\": 409,\n    \"原卡逐字节\": 176,\n    \"原文件逐字节\": 392,\n    \"原对象保留并尾部增加\": [\n      {\n       "
+  },
+  "同场对照": {
+    "退出码": 0,
+    "摘要": "{\n  \"写作包\": {\n    \"杉\": {\n      \"丙\": {\n        \"底单\": \"d5344eed12dadc55a08bb0cd452ec0caf09498e289478d10"
+  },
+  "证据逆查": {
+    "退出码": 0,
+    "摘要": "{\n  \"总数\": 45,\n  \"通过数\": 45,\n  \"未通过\": [],\n  \"对照未通过\": [],\n  \"明细\": [\n    {\n      \"用例\": \"T18\",\n      \"类型\""
+  },
+  "剧情逆查": {
+    "退出码": 0,
+    "摘要": "{\n  \"共用底单\": 50,\n  \"追加\": 6,\n  \"严格命令行交叉检验\": 0,\n  \"判据\": [\n    \"轮　先响再摇属于禁止的结果，两种填法一致\",\n    \"音　先响再摇属于禁止的结"
+  },
+  "增验与重放": {
+    "退出码": 1,
+    "摘要": "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/ly/dlkycnns3c11d5mpv5fz71180000gn/T/tmp3o_3m3as/导演武器库建设/验证/增验与重放.py\", line 31, in invoke\n    assert not proc.returncode,proc.stderr[:280]\nAssertionError: /Users/liuzhigang/.pyenv/versions/3.11.0/bin/python3: can't open file '/private/var/folders/ly/dlkycnns3c11d5mpv5fz71180000gn/T/tmp3o_3m3as/.agents/skills/ai-director/scripts/武器库.py': [Errno 2] No such file or directory\n\n"
+  },
+  "预核复验": {
+    "退出码": 0,
+    "摘要": "{\n  \"界线\": \"全为文本与纸面假设。设备、路线及可听性均未实测，不构成签审。\",\n  \"冻结索引\": \"e73cad3b6df61e1799a413831a14151b0d65e03fa9bff"
+  },
+  "旧词复核": {
+    "退出码": 0,
+    "摘要": "{\n  \"覆盖维度\": [\n    \"事件\",\n    \"关系\",\n    \"变化\",\n    \"心理\",\n    \"情绪\",\n    \"场景\",\n    \"节奏\",\n    \"风格\"\n  ],\n  "
+  },
+  "接口复验": {
+    "退出码": 1,
+    "摘要": "ceback (most recent call last):\n  File \"/private/var/folders/ly/dlkycnns3c11d5mpv5fz71180000gn/T/tmp3o_3m3as/导演武器库建设/验证/接口复验.py\", line 66, in <module>\n    print(json.dumps(replay(),ensure_ascii=False,indent=2))\n                     ^^^^^^^^\n  File \"/private/var/folders/ly/dlkycnns3c11d5mpv5fz71180000gn/T/tmp3o_3m3as/导演武器库建设/验证/接口复验.py\", line 24, in replay\n    assert call['参数']==source['参数'] and call.get('标准输入')==source.get('标准输入')\nAssertionError\n"
+  }
+}

@@ -1,0 +1,60 @@
+test_三条成稿与原证据复算 (test_扩展.Boundaries.test_三条成稿与原证据复算) ... ok
+test_不能采用已排除或待核分支 (test_扩展.Boundaries.test_不能采用已排除或待核分支) ... ok
+test_中文帮助和精简模式 (test_扩展.Boundaries.test_中文帮助和精简模式) ... ok
+test_中段阻断与视线遮挡分开 (test_扩展.Boundaries.test_中段阻断与视线遮挡分开) ... FAIL
+test_信任不能从普通换手推出 (test_扩展.Boundaries.test_信任不能从普通换手推出) ... ok
+test_偏好的信息次序不能制造冲突 (test_扩展.Boundaries.test_偏好的信息次序不能制造冲突) ... ok
+test_六张新增的放行与逐项反证 (test_扩展.Boundaries.test_六张新增的放行与逐项反证) ... ok
+test_净空独立取证且不许冒填 (test_扩展.Boundaries.test_净空独立取证且不许冒填) ... ok
+test_单镜承接与呼应须合看 (test_扩展.Boundaries.test_单镜承接与呼应须合看) ... ok
+test_原声回返还要同一动作 (test_扩展.Boundaries.test_原声回返还要同一动作) ... ok
+test_只能修订五问的创作判断 (test_扩展.Boundaries.test_只能修订五问的创作判断) ... ok
+test_只述需求和错位实测不能证明通道 (test_扩展.Boundaries.test_只述需求和错位实测不能证明通道) ... ok
+test_同一机位证据和更正须指向同一对象 (test_扩展.Boundaries.test_同一机位证据和更正须指向同一对象) ... ok
+test_同机同刻与分时使用 (test_扩展.Boundaries.test_同机同刻与分时使用) ... ok
+test_器材不能只靠要求 (test_扩展.Boundaries.test_器材不能只靠要求) ... ok
+test_回忆者与观众谁知道 (test_扩展.Boundaries.test_回忆者与观众谁知道) ... ok
+test_图档登记与比对限定范围 (test_扩展.Boundaries.test_图档登记与比对限定范围) ... ok
+test_墙前切回不得借相关词补回拉远 (test_扩展.Boundaries.test_墙前切回不得借相关词补回拉远) ... ok
+test_左右最窄处和前移方向 (test_扩展.Boundaries.test_左右最窄处和前移方向) ... ok
+test_常速侧跟可随人物真实提速 (test_扩展.Boundaries.test_常速侧跟可随人物真实提速) ... ok
+test_延迟揭示的全文初看和遗漏 (test_扩展.Boundaries.test_延迟揭示的全文初看和遗漏) ... ok
+test_拒绝错误出处与没有落实的选择 (test_扩展.Boundaries.test_拒绝错误出处与没有落实的选择) ... ok
+test_按序列改取段和替换衔接 (test_扩展.Boundaries.test_按序列改取段和替换衔接) ... ok
+test_新增适用条件不能拿来覆盖原图 (test_扩展.Boundaries.test_新增适用条件不能拿来覆盖原图) ... ok
+test_无手托住不能用替换镜接回 (test_扩展.Boundaries.test_无手托住不能用替换镜接回) ... ok
+test_无道具仍可在两双眼睛间转焦 (test_扩展.Boundaries.test_无道具仍可在两双眼睛间转焦) ... ok
+test_替代也要核条件 (test_扩展.Boundaries.test_替代也要核条件) ... ok
+test_查词与组合摘要不读全库原文 (test_扩展.Boundaries.test_查词与组合摘要不读全库原文) ... ok
+test_案例不能掩盖误指镜号或用法 (test_扩展.Boundaries.test_案例不能掩盖误指镜号或用法) ... ok
+test_画内滚轮声不需要从画外起音 (test_扩展.Boundaries.test_画内滚轮声不需要从画外起音) ... ok
+test_直拍可比较但须人工复核 (test_扩展.Boundaries.test_直拍可比较但须人工复核) ... ok
+test_相斥证据随修订重核 (test_扩展.Boundaries.test_相斥证据随修订重核) ... ok
+test_看清外形与听辨类别各自要有证据 (test_扩展.Boundaries.test_看清外形与听辨类别各自要有证据) ... ok
+test_第四镜须核序列前提与反证 (test_扩展.Boundaries.test_第四镜须核序列前提与反证) ... ok
+test_精简保留条件与引用 (test_扩展.Boundaries.test_精简保留条件与引用) ... ok
+test_维内风格偏好不得变成全匹配硬条件 (test_扩展.Boundaries.test_维内风格偏好不得变成全匹配硬条件) ... ok
+test_维度和单据可以从入口发现 (test_扩展.Boundaries.test_维度和单据可以从入口发现) ... ok
+test_节奏要求不随键的顺序降低或复用 (test_扩展.Boundaries.test_节奏要求不随键的顺序降低或复用) ... ok
+test_车尾不能越过可用段末端 (test_扩展.Boundaries.test_车尾不能越过可用段末端) ... ok
+test_辅助转直达必须核本场证据 (test_扩展.Boundaries.test_辅助转直达必须核本场证据) ... ok
+test_逐镜预检显示实际证据与镜次 (test_扩展.Boundaries.test_逐镜预检显示实际证据与镜次) ... ok
+test_采用单与实用样例的结构 (test_扩展.Boundaries.test_采用单与实用样例的结构) ... ok
+test_采用原文和路径重查 (test_扩展.Boundaries.test_采用原文和路径重查) ... ok
+test_限定视角的第三人也要证知情 (test_扩展.Boundaries.test_限定视角的第三人也要证知情) ... ok
+
+======================================================================
+FAIL: test_中段阻断与视线遮挡分开 (test_扩展.Boundaries.test_中段阻断与视线遮挡分开)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/liuzhigang/Desktop/短剧/short-drama-template/导演武器库/导演意图索引/test_扩展.py", line 172, in test_中段阻断与视线遮挡分开
+    self.assertEqual(state(),'不具备')
+AssertionError: '待核' != '不具备'
+- 待核
++ 不具备
+
+
+----------------------------------------------------------------------
+Ran 44 tests in 6.762s
+
+FAILED (failures=1)

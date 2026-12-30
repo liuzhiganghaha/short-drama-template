@@ -1,0 +1,113 @@
+id: LENS_002
+name: 标准镜头
+english_name: Normal Lens
+category: 镜头光学
+subcategory: 视野
+
+# 1. 技巧定义
+definition: >
+  采用视角适中的焦段，在常规拍摄距离内兼顾人物比例与周围空间。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 取景宽度适中
+    - 常规距离下面部比例自然
+    - 人物和背景均可保留可读细节
+  psychological:
+    - 熟悉视角降低形式干扰
+    - 日常观看距离便于代入
+    - 适中环境信息保留交流语境
+
+# 3. 导演意图
+intentions:
+  - 拍摄自然对话
+  - 呈现日常观察
+  - 平衡人与环境
+  - 保持视点中性
+  - 交代手部互动
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 平静
+    - 亲切
+
+  narrative:
+    - 交谈
+    - 交接
+
+  psychology:
+    - 放松
+    - 坦然
+
+  relationship:
+    - 平等
+    - 陪伴
+
+  rhythm:
+    - 平稳
+    - 舒缓
+
+  style:
+    - 写实
+    - 日常
+
+  scene:
+    - 对话
+    - 会面
+
+  emotional_arc:
+    - 陌生到熟悉
+    - 紧张到放松
+
+# 5. 执行参数
+parameters:
+  direction: 从自然交谈距离朝向人物
+  speed: 定机，动作按原速呈现
+  stability: 稳定，保留自然面部与手势比例
+  start_shot: 中景，人物腰部以上入画
+  end_shot: 中景，人物与可辨的背景同框
+  focal_length: 全画幅等效50毫米标准镜头，焦距保持不变
+  duration_reference: 3-7秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 人物处在常规交流距离
+    - 需要保留自然比例
+    - 环境信息适量即可
+
+  avoid:
+    - 狭窄空间无法后退
+    - 远处主体占幅过小
+    - 刻意需要强烈透视反差
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 平视
+    - 中景
+    - 双人同框
+    - 正反打
+
+  alternatives:
+    - 广角
+    - 长焦
+    - 侧面机位
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    使用全画幅等效五十毫米标准镜头，
+    在自然交谈距离拍摄人物中景。
+    保持机位与焦距稳定，
+    面部和手势比例自然，
+    背景保留适量可辨的空间细节。
+
+  en: >
+    Use a 50 mm full-frame equivalent normal lens for a medium
+    shot at conversational distance. Keep camera position and
+    focal length steady, preserving natural proportions in the
+    face and gestures with some recognizable background detail.

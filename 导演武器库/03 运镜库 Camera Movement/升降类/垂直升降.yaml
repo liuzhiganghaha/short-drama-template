@@ -1,0 +1,115 @@
+id: CAM_MOV_015
+name: 垂直升降
+english_name: Pedestal Move
+category: 运镜
+subcategory: 升降类
+
+# 1. 技巧定义
+definition: >
+  摄影机沿垂直方向升高或降低机身位置，改变相对于主体的观察高度。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 眼线相对高度变化
+    - 近景上下遮挡发生改变
+    - 不同高度的空间逐次显露
+  psychological:
+    - 同步升降建立身体共感
+    - 眼线拉平暗示地位改变
+    - 越过遮挡带来发现感
+
+# 3. 导演意图
+intentions:
+  - 跟随起身落座
+  - 拉平双方眼线
+  - 展示权力转移
+  - 越过低处遮挡
+  - 重建空间层次
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 期待
+    - 激动
+
+  narrative:
+    - 反击
+    - 登场
+    - 庆祝
+
+  psychology:
+    - 坚定
+    - 决断
+
+  relationship:
+    - 夺权
+    - 平等
+
+  rhythm:
+    - 同步
+    - 平稳
+
+  style:
+    - 戏剧
+    - 写实
+
+  scene:
+    - 谈判
+    - 会面
+
+  emotional_arc:
+    - 弱势到主动
+    - 平等到失衡
+
+# 5. 执行参数
+parameters:
+  direction: 从低位沿垂直轴升至人物眼高
+  speed: 平缓起升，落幅前减速
+  stability: 锁定镜头朝向与水平位置
+  start_shot: 低位中景，前景上缘遮住部分主体
+  end_shot: 平视中景，前景上缘下移，人物面部清楚
+  focal_length: 全画幅等效35-50毫米，焦距保持不变
+  duration_reference: 3-5秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 人物高度发生改变
+    - 升降可露出新信息
+    - 垂直路径有足够净空
+
+  avoid:
+    - 需要保留双方高差
+    - 只需改变镜头俯仰
+    - 升降导致关键动作出框
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 改变高度
+    - 平视
+    - 双人同框
+    - 跟焦
+
+  alternatives:
+    - 垂直摇摄
+    - 摇臂升降
+    - 俯拍
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    摄影机沿垂直轴平稳升起，
+    前后与横向位置保持不变，
+    镜头朝向和焦距固定。
+    由低位逐步升至人物眼高，
+    前景上缘在画幅内自然下移，
+    落幅缓慢停稳。
+
+  en: >
+    Pedestal straight up from a low position to the subject’s eye
+    level without lateral or fore-and-aft travel. Lock orientation
+    and focal length, letting the upper edge of the foreground
+    drop in the frame as the camera eases to a stop.

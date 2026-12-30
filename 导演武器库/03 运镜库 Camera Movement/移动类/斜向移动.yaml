@@ -1,0 +1,113 @@
+id: CAM_MOV_009
+name: 斜向移动
+english_name: Diagonal Tracking
+category: 运镜
+subcategory: 移动类
+
+# 1. 技巧定义
+definition: >
+  摄影机沿斜线同时改变与主体的前后距离和横向偏移量。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 主体占幅变化
+    - 观看侧角改变
+    - 前景与后景发生横向错位
+  psychological:
+    - 接近感伴随视角更新
+    - 侧向显露激发好奇
+    - 注意力随遮挡解除而集中
+
+# 3. 导演意图
+intentions:
+  - 靠近并绕开前景
+  - 揭示侧脸
+  - 改变关系立场
+  - 突出近处动作
+  - 让出后景线索
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 期待
+    - 紧张
+
+  narrative:
+    - 接近
+    - 信息揭示
+
+  psychology:
+    - 探究
+    - 警觉
+
+  relationship:
+    - 试探
+    - 隐瞒
+
+  rhythm:
+    - 渐进
+    - 流动
+
+  style:
+    - 剧情
+    - 悬疑
+
+  scene:
+    - 会面
+    - 双人
+
+  emotional_arc:
+    - 遮蔽到显露
+    - 防备到靠近
+
+# 5. 执行参数
+parameters:
+  direction: 沿右前方斜线靠近，向左轻微回摇补偿
+  speed: 平稳连续，接近落幅时减速
+  stability: 人物眼睛在画幅中的位置保持稳定
+  start_shot: 中景，前景轮廓靠画幅一侧
+  end_shot: 中近景，前景滑开，人物侧角改变
+  focal_length: 全画幅等效35-50毫米，焦距保持不变
+  duration_reference: 3-5秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 同时需要改变距离和观察侧
+    - 斜向通路可用
+    - 前景边缘能控制揭示时机
+
+  avoid:
+    - 侧移提前泄密
+    - 近处人物遮住落点
+    - 只需改变一个方向
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 过肩镜头
+    - 前景遮挡
+    - 跟焦
+    - 视线调度
+
+  alternatives:
+    - 横向移动
+    - 纵向移动
+    - 弧线移动
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    摄影机沿右前方的斜线平稳移动，
+    同时缩短人物距离并改变观察侧角。
+    保持焦距不变，
+    轻微回摇让人物眼睛留在原构图位置，
+    前景自然向侧方滑开。
+
+  en: >
+    Track smoothly on a forward-right diagonal, closing the
+    distance to the subject while changing the viewing angle. Keep
+    focal length constant and pan back slightly to hold the eyes
+    in the same screen position as the foreground slides aside.

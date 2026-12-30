@@ -1,0 +1,113 @@
+id: FOCUS_006
+name: 预置焦点
+english_name: Prefocus
+category: 焦点景深
+subcategory: 焦点调度
+
+# 1. 技巧定义
+definition: >
+  提前对准目标即将经过的距离并锁定对焦，让主体靠自身移动进入清晰范围。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 焦平面位置固定
+    - 主体靠近预定距离时变清楚
+    - 越过清晰范围后再次虚化
+  psychological:
+    - 等待清晰积累期待
+    - 到位瞬间产生确认感
+    - 固定观察让动作主导揭示
+
+# 3. 导演意图
+intentions:
+  - 控制线索可读时刻
+  - 等待人物进入
+  - 强调准确落点
+  - 避免遮挡抢焦
+  - 保持稳定观察
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 期待
+    - 好奇
+
+  narrative:
+    - 登场
+    - 信息揭示
+
+  psychology:
+    - 专注
+    - 确认
+
+  relationship:
+    - 调查
+    - 隐瞒
+
+  rhythm:
+    - 停顿
+    - 同步
+
+  style:
+    - 悬疑
+    - 写实
+
+  scene:
+    - 案头
+    - 门口
+
+  emotional_arc:
+    - 遮蔽到显露
+    - 未知到确认
+
+# 5. 执行参数
+parameters:
+  direction: 对准主体即将到达的位置并锁定焦点
+  speed: 焦平面静止，主体以自然速度进入清晰区
+  stability: 机位与对焦距离保持固定
+  start_shot: 中景，预定落点清楚，主体尚在清晰区外
+  end_shot: 中近景，主体到达预设距离，关键细节清晰
+  focal_length: 全画幅等效50-85毫米，焦距保持不变
+  duration_reference: 3-6秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 目标有可预测落点
+    - 机位与清晰区关系稳定
+    - 需要动作而非调焦完成揭示
+
+  avoid:
+    - 人物落点偏差过大
+    - 细节在到位前已可辨
+    - 需要全程追踪人物眼睛
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 固定镜头
+    - 入画
+    - 微距
+    - 特写
+
+  alternatives:
+    - 跟焦
+    - 移焦
+    - 深景深
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    预先将焦点固定在主体即将到达的空间位置，
+    起幅时主体位于清晰范围之外。
+    随着主体进入预定焦平面，
+    关键细节自然变清晰，
+    镜头全程保持固定对焦距离。
+
+  en: >
+    Preset focus at the position the subject will reach, starting
+    with the subject outside the zone of sharpness. Let key
+    details resolve naturally as the subject enters the preset
+    focal plane, keeping focus distance fixed throughout.

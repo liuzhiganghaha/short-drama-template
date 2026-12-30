@@ -1,0 +1,113 @@
+id: CAM_MOV_011
+name: 正面跟拍
+english_name: Leading Tracking Shot
+category: 运镜
+subcategory: 跟随类
+
+# 1. 技巧定义
+definition: >
+  摄影机位于前行人物正前方，以与人物相配的速度后退拍摄其正面。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 面部持续可见
+    - 主体占幅基本稳定
+    - 后方空间不断变化
+  psychological:
+    - 面对人物增强情绪接近
+    - 共同步速带来同行感
+    - 前路不可见保留悬念
+
+# 3. 导演意图
+intentions:
+  - 跟住行进对白
+  - 观察奔走反应
+  - 保留口型
+  - 交代来路
+  - 延迟展示目的地
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 焦急
+    - 紧张
+
+  narrative:
+    - 赶路
+    - 逃离
+
+  psychology:
+    - 坚定
+    - 警觉
+
+  relationship:
+    - 同行
+    - 追击
+
+  rhythm:
+    - 快速
+    - 连续
+
+  style:
+    - 纪实
+    - 动作
+
+  scene:
+    - 街道
+    - 走廊
+
+  emotional_arc:
+    - 犹豫到决定
+    - 镇静到慌乱
+
+# 5. 执行参数
+parameters:
+  direction: 面向人物边拍边退
+  speed: 跟人物步速同步
+  stability: 保持眼高与间距，持续跟焦眼睛
+  start_shot: 正面中景，交代人物身后空间
+  end_shot: 正面中景，人物占幅基本不变
+  focal_length: 全画幅等效35-50毫米，焦距保持不变
+  duration_reference: 4-8秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 人物边走边说
+    - 正面表演必须持续可读
+    - 后退路线畅通
+
+  avoid:
+    - 后退空间不足
+    - 观众必须先看前方目标
+    - 步速无法保持安全间距
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 跟焦
+    - 中景
+    - 平视
+    - 标准镜头
+
+  alternatives:
+    - 侧面跟拍
+    - 背面跟拍
+    - 固定镜头
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    摄影机正对迎面行进的人物，
+    以匹配人物步速的速度平稳后退。
+    保持中景、眼平高度和稳定的拍摄距离，
+    焦点持续跟住眼睛，
+    后方环境自然向远处退去。
+
+  en: >
+    Track backward smoothly ahead of the approaching subject,
+    matching their walking speed. Hold an eye-level medium shot at
+    a steady distance, keeping the eyes in focus as the
+    surroundings recede behind them.

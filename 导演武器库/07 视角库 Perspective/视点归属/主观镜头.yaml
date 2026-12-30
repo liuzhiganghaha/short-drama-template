@@ -1,0 +1,114 @@
+id: POV_001
+name: 主观镜头
+english_name: Point of View
+category: 视角
+subcategory: 视点归属
+
+# 1. 技巧定义
+definition: >
+  把镜头视点放在特定人物双眼的位置，按其实际观看方向呈现可见信息。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 视点高度与人物一致
+    - 视野随头部朝向改变
+    - 遮挡决定可读范围
+  psychological:
+    - 观众容易代入该人物
+    - 线索可与人物同步被发现
+    - 视野局限会增加对未知的警觉
+
+# 3. 导演意图
+intentions:
+  - 建立第一人称体验
+  - 同步揭露线索
+  - 限制角色知情
+  - 表现感知变化
+  - 还原观察路径
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 好奇
+    - 恐惧
+
+  narrative:
+    - 发现
+    - 察觉异常
+
+  psychology:
+    - 搜寻
+    - 怀疑
+    - 认出
+
+  relationship:
+    - 调查
+    - 跟踪
+
+  rhythm:
+    - 渐进
+    - 急促
+
+  style:
+    - 悬疑
+    - 心理惊悚
+
+  scene:
+    - 观察
+    - 阅读
+
+  emotional_arc:
+    - 未知到发现
+    - 怀疑到确认
+
+# 5. 执行参数
+parameters:
+  direction: 从人物眼高沿真实视线转向目标
+  speed: 随头部转动，目光落定时缓停
+  stability: 保留头部自然起伏，落点不漂移
+  start_shot: 人物原先能见的视野，保留实际遮挡
+  end_shot: 转向后的主观视野，目标清楚
+  focal_length: 35mm定焦，焦点随目光落定
+  duration_reference: 2-5秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 视点归属清楚
+    - 角色和观众应同时发现
+    - 身体状态影响观察
+
+  avoid:
+    - 需要直接看见本人表情
+    - 机位越过角色无法穿透的遮挡
+    - 剧透角色尚不知的事实
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 视线匹配
+    - 主观声音
+    - 移焦
+    - 手持跟拍
+
+  alternatives:
+    - 过肩镜头
+    - 客观镜头
+    - 窥视视角
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    将摄影机置于人物双眼所在的高度和位置，
+    沿人物真实视线取景。
+    随头部转向自然改变观看方向，
+    目光落定时稳住画面并对准目标，
+    保留视线通路中的实际遮挡。
+
+  en: >
+    Position the camera at the character's eye height and viewing
+    position. Turn naturally with the head, settling the frame and
+    focus on the target as the gaze comes to rest. Retain any
+    obstructions along that line of sight.

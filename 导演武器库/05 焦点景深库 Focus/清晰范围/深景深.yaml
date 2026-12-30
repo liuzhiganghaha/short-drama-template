@@ -1,0 +1,113 @@
+id: FOCUS_002
+name: 深景深
+english_name: Deep Focus
+category: 焦点景深
+subcategory: 清晰范围
+
+# 1. 技巧定义
+definition: >
+  将可接受的清晰范围扩展到多个距离层次，让前后景中的重要信息同时可辨。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 近远主体同时清楚
+    - 环境地标保留细节
+    - 视线可在画面内部转移
+  psychological:
+    - 主动发现增强参与感
+    - 同时可见形成知情差
+    - 空间关系稳定便于判断因果
+
+# 3. 导演意图
+intentions:
+  - 保留多层信息
+  - 制造观众先知
+  - 展示多人调度
+  - 交代动作前因后果
+  - 让观众自行发现异常
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 紧张
+    - 期待
+
+  narrative:
+    - 知情差
+    - 信息揭示
+
+  psychology:
+    - 怀疑
+    - 观察
+
+  relationship:
+    - 监视
+    - 群体
+
+  rhythm:
+    - 持续
+    - 连续
+
+  style:
+    - 写实
+    - 悬疑
+
+  scene:
+    - 门口
+    - 群戏
+
+  emotional_arc:
+    - 未知到发现
+    - 安静到紧张
+
+# 5. 执行参数
+parameters:
+  direction: 沿前中后景的纵深方向取景
+  speed: 定机，保留不同层次的自然动作节奏
+  stability: 锁定能覆盖各层的对焦距离
+  start_shot: 远景，近处主体、中景人物和环境同时入画
+  end_shot: 远景，前后景动作与地标仍可辨
+  focal_length: 全画幅等效24-28毫米，固定焦距，适当收小光圈
+  duration_reference: 4-8秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 不同距离同时有戏
+    - 后景关系必须可读
+    - 亮度和焦距允许足够景深
+
+  avoid:
+    - 后景会提前泄密
+    - 多处动作同时争抢视线
+    - 暗处缩光圈后细节不足
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 纵深分层
+    - 前后景调度
+    - 固定镜头
+    - 客观镜头
+
+  alternatives:
+    - 移焦
+    - 分焦镜
+    - 插入镜头
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    采用深景深构图，
+    使近处主体、中景人物与远处环境同时处于可接受的清晰范围内。
+    保持焦点稳定，
+    前后景的独立动作和空间关系在同一画面中持续可辨。
+
+  en: >
+    Use deep focus to keep the foreground subject, middle-ground
+    figure and distant setting acceptably sharp at the same time.
+    Hold focus steady so independent movements and spatial
+    relationships across the layers remain legible within one
+    frame.

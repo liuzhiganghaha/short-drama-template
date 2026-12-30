@@ -1,0 +1,113 @@
+id: SHOT_SIZE_008
+name: 极特写
+english_name: Extreme Close-Up
+category: 景别
+subcategory: 细节尺度
+
+# 1. 技巧定义
+definition: >
+  将眼睛或指尖等极小局部放大到几乎填满画面，排除主体其余部分。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 局部纹理高度可辨
+    - 微小位移横跨显著画幅
+    - 空间参照大幅减少
+  psychological:
+    - 细节放大强化触感
+    - 丧失全貌制造不确定
+    - 等待微小变化积累压力
+
+# 3. 导演意图
+intentions:
+  - 强调瞬间触点
+  - 揭示隐藏痕迹
+  - 放大生理反应
+  - 制造感官冲击
+  - 延迟交代全貌
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 恐惧
+    - 紧张
+
+  narrative:
+    - 查验
+    - 失手
+
+  psychology:
+    - 怀疑
+    - 专注
+
+  relationship:
+    - 对抗
+    - 隐瞒
+
+  rhythm:
+    - 短促
+    - 停顿
+
+  style:
+    - 惊悚
+    - 悬疑
+
+  scene:
+    - 案头
+    - 交接
+
+  emotional_arc:
+    - 未知到发现
+    - 犹豫到决定
+
+# 5. 执行参数
+parameters:
+  direction: 沿单眼视轴朝向虹膜
+  speed: 定机，仅随眼部细微位移调焦
+  stability: 机身固定，焦点锁住虹膜
+  start_shot: 极特写，单眼与少量周围皮肤填满画幅
+  end_shot: 极特写，虹膜纹理与眼睑边缘仍清晰
+  focal_length: 全画幅等效90-105毫米微距镜头，焦距保持不变
+  duration_reference: 1-3秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 局部变化能独立讲清事实
+    - 前文已建立局部归属
+    - 需要看清触碰先后
+
+  avoid:
+    - 近摄焦点无法稳定
+    - 缺乏空间参照造成误读
+    - 微小变化与剧情无关
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 微距
+    - 固定镜头
+    - 触点拟音
+    - 预置焦点
+
+  alternatives:
+    - 特写
+    - 插入镜头
+    - 慢动作
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    采用极特写，
+    仅让人物的一只眼睛及周围少量皮肤填满画面。
+    摄影机保持稳定，
+    焦点锁在虹膜上，
+    清楚呈现瞳孔、眼睑和睫毛的细微变化。
+
+  en: >
+    Frame an extreme close-up of a single eye with only a narrow
+    margin of surrounding skin. Hold the camera steady and focus
+    on the iris, resolving minute changes in the pupil, eyelid and
+    lashes.

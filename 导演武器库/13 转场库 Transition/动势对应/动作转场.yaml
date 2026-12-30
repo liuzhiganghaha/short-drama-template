@@ -1,0 +1,112 @@
+id: TRANS_004
+name: 动作转场
+english_name: Action Transition
+category: 转场
+subcategory: 动势对应
+
+# 1. 技巧定义
+definition: >
+  在前镜运动尚未完成时切到另一时空的对应动作，以相似动势连接两个不同事件。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 动作跨越两个场景
+    - 运动方向与节拍接近
+    - 环境和主体身份可以变化
+  psychological:
+    - 让时间跨越显得顺畅
+    - 引导比较两次行动
+    - 产生意外联想
+
+# 3. 导演意图
+intentions:
+  - 连接不同年代
+  - 对照代际动作
+  - 切换空间
+  - 压缩重复经历
+  - 强化行为呼应
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 感慨
+    - 意外
+
+  narrative:
+    - 换场
+    - 成长
+
+  psychology:
+    - 怀念
+    - 顿悟
+
+  relationship:
+    - 传承
+    - 分离
+
+  rhythm:
+    - 同步
+    - 流动
+
+  style:
+    - 励志
+    - 剧情
+
+  scene:
+    - 换场
+    - 旧地
+
+  emotional_arc:
+    - 过去到现在
+    - 旧地到新地
+
+# 5. 执行参数
+parameters:
+  direction: 顺前镜的运动方向切入另一时空的对应动作
+  speed: 动作中段切换，切点两侧速度与节拍相近
+  stability: 对应动作落在相近画面位置，轮廓衔接清晰
+  start_shot: 近景，前镜动作进入连续发力阶段
+  end_shot: 中景，后镜接完动势并交代新环境
+  focal_length: 按两处动作的实际大小分别取景，切点处动作部位占幅相近
+  duration_reference: 动作衔接1-2秒，落幅再留1-3秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 前后动作确有对应
+    - 切点动势清楚
+    - 后镜能交代时空差异
+
+  avoid:
+    - 要求同一动作严格接续
+    - 方向冲突造成误判
+    - 场所差异出现太晚
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 匹配剪辑
+    - 时间跳跃
+    - 声音先入
+    - 视觉呼应
+
+  alternatives:
+    - 动作匹配
+    - 甩镜转场
+    - 叠化
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    在前镜动作最连贯的中段切至另一时空中的对应动作，
+    匹配运动方向、速度与画面落点。
+    后镜顺着原有动势完成动作，
+    并在落幅中清楚交代新的环境。
+
+  en: >
+    Cut midway through a fluid movement to a corresponding action
+    in another time or place. Match screen direction, speed and
+    position. Carry the momentum through the second action and
+    reveal the new setting clearly in the final framing.

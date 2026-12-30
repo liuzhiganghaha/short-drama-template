@@ -1,0 +1,114 @@
+id: EDIT_009
+name: 插入镜头
+english_name: Insert Shot
+category: 剪辑
+subcategory: 观看对象
+
+# 1. 技巧定义
+definition: >
+  在主要行动之间加入与当前情境密切相关的局部画面，随后回接原有动作。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 细节占幅增大
+    - 主动作暂时离画
+    - 回接时状态已随时间推进
+  psychological:
+    - 主动缩小注意范围
+    - 识别此前不明显的证据
+    - 重新解释人物行为
+
+# 3. 导演意图
+intentions:
+  - 交代关键物件
+  - 确认接触状态
+  - 埋设伏笔
+  - 揭示隐藏细节
+  - 补足人物所见
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 好奇
+    - 惊讶
+
+  narrative:
+    - 线索
+    - 查验
+
+  psychology:
+    - 专注
+    - 确认
+
+  relationship:
+    - 调查
+    - 隐瞒
+
+  rhythm:
+    - 短促
+    - 停留
+
+  style:
+    - 悬疑
+    - 写实
+
+  scene:
+    - 案头
+    - 交接
+
+  emotional_arc:
+    - 未知到确认
+    - 遮蔽到显露
+
+# 5. 执行参数
+parameters:
+  direction: 从主体动作切向局部细节，再回到主体原观察侧
+  speed: 动作抵达细节处切入，辨认清楚后按实际进度回接
+  stability: 保持物件朝向、接触位置和光线方向连续
+  start_shot: 中景，交代主体和细节的相对位置
+  end_shot: 局部特写后回到原中景，接住已推进的动作
+  focal_length: 局部按对焦距离与放大需求另选焦距，回接时复用原焦距
+  duration_reference: 局部特写1-3秒，按辨认难度调整
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 细节影响下一步决定
+    - 已交代人物与细节关系
+    - 全景难以充分辨认
+
+  avoid:
+    - 细节会提前揭底
+    - 回切重复主动作
+    - 插入切断不可替代的表情
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 特写
+    - 微距
+    - 动作匹配
+    - 触点拟音
+
+  alternatives:
+    - 移焦
+    - 缓慢推镜
+    - 深景深
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    先用中景交代主体和关键细节的相对位置，
+    动作抵达细节处时切入局部特写。
+    保持方向与光线一致，
+    留足辨认时间，
+    再切回中景接续已经推进的动作。
+
+  en: >
+    Establish the subject and the key detail together in a medium
+    shot. Cut to a close insert as the action reaches the detail.
+    Match direction and lighting, allow time to read it, then
+    return to the medium shot with the action appropriately
+    advanced.

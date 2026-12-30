@@ -1,0 +1,115 @@
+id: LIGHT_010
+name: 高调照明
+english_name: High-Key Lighting
+category: 光影
+subcategory: 明暗组织
+
+# 1. 技巧定义
+definition: >
+  以明亮的中间调和较低的明暗反差组织整体画面，同时保留亮部纹理与必要阴影。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 暗部面积减小
+    - 面部两侧亮度接近
+    - 浅色背景与衣料依靠细微层次分离
+  psychological:
+    - 信息充分可使观看轻松
+    - 多人表情便于比较
+    - 明快现场与紧张行为并置可形成反差
+
+# 3. 导演意图
+intentions:
+  - 营造明快气氛
+  - 同时呈现多人回应
+  - 减轻走位造成的曝光变化
+  - 突出喜剧节拍
+  - 在明亮中制造不安
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 轻松
+    - 荒诞
+
+  narrative:
+    - 交谈
+    - 反转
+
+  psychology:
+    - 放松
+    - 戒备
+
+  relationship:
+    - 陪伴
+    - 竞争
+
+  rhythm:
+    - 明快
+    - 平稳
+
+  style:
+    - 日常
+    - 黑色喜剧
+
+  scene:
+    - 群戏
+    - 餐桌
+
+  emotional_arc:
+    - 紧张到放松
+    - 平静到不安
+
+# 5. 执行参数
+parameters:
+  direction: 正前侧大面积柔光配合均匀环境补光
+  speed: 人物在受光范围内自然移动
+  stability: 保持面部低反差与稳定中间调，保留浅色纹理
+  start_shot: 中景，脸部和环境明亮通透
+  end_shot: 中景，移动后肤色与高光层次一致
+  focal_length: 50mm定焦，焦点随人物距离微调
+  duration_reference: 4-7秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 场景整体明亮
+    - 多人走位需维持可读性
+    - 浅色材质仍有层次余量
+
+  avoid:
+    - 高光已无细节
+    - 补光让五官失去体积
+    - 剧情需要隐去关键人物
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 柔光
+    - 双人同框
+    - 群体调度
+    - 深景深
+
+  alternatives:
+    - 三点布光
+    - 侧光
+    - 蝴蝶光
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    以大面积柔和主光配合均匀补光，
+    提亮环境中间调，
+    减小面部两侧亮度差。
+    人物在画面中移动时保持整体明亮通透，
+    浅色材质与肤色高光保留纹理，
+    阴影轻而可辨。
+
+  en: >
+    Balance a large soft key with even fill, lifting the
+    background midtones and reducing contrast across the face.
+    Keep the image bright and airy as the subject moves, retaining
+    texture in pale surfaces and skin highlights with faint but
+    visible shadows.

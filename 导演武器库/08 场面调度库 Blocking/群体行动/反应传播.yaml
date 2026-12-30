@@ -1,0 +1,115 @@
+id: BLOCK_012
+name: 反应传播
+english_name: Reaction Cascade
+category: 场面调度
+subcategory: 群体行动
+
+# 1. 技巧定义
+definition: >
+  让多名人物依据各自接收信号的时刻依次做出反馈，使反应在人群中传递。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 第一反应所在位置可辨
+    - 后续转眼与动作有先后
+    - 不同小组的节奏逐渐变化
+  psychological:
+    - 观众能追踪消息传播路径
+    - 还未察觉的人会引发期待
+    - 迟疑或缺席的反应能突出人物差异
+
+# 3. 导演意图
+intentions:
+  - 表现消息扩散
+  - 区分人物知情
+  - 制造群体紧张
+  - 突出例外反应
+  - 组织群戏节奏
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 惊讶
+    - 紧张
+
+  narrative:
+    - 发现
+    - 知情差
+    - 庆祝
+
+  psychology:
+    - 惊觉
+    - 观望
+
+  relationship:
+    - 群体
+    - 合作
+    - 群体排斥
+
+  rhythm:
+    - 递进
+    - 错拍
+
+  style:
+    - 戏剧
+    - 喜剧
+
+  scene:
+    - 群戏
+    - 会面
+    - 群体活动
+
+  emotional_arc:
+    - 安静到喧闹
+    - 平静到不安
+
+# 5. 执行参数
+parameters:
+  direction: 从最先接到信号的人向相邻人物逐层传递
+  speed: 依据看见或听见的时刻错开反应
+  stability: 稳定群像，保留各组视线通路
+  start_shot: 多人中景，最先察觉者面向信号来源
+  end_shot: 多人中景，后续人物依次完成反馈
+  focal_length: 35mm定焦，景深覆盖主要反应者
+  duration_reference: 4-8秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 群体接收信息有先后
+    - 中间存在可见传递者
+    - 不同反应有叙事价值
+
+  avoid:
+    - 全员同时获得明确刺激却无故轮流转头
+    - 反馈早于信号
+    - 次要反应抢掉主要行动
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 群体调度
+    - 视线交汇
+    - 深景深
+    - 反应镜头
+
+  alternatives:
+    - 交叉剪辑
+    - 视线调度
+    - 画外声
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    用稳定的群像镜头交代每个人能够看见或听见的范围。
+    先让直接接到信号的人反应，
+    再让其他人依次察觉邻近人物的变化，
+    按发现先后错开转头和身体动作。
+
+  en: >
+    Establish the group's sightlines and earshot in a steady
+    ensemble shot. Let those who receive the cue directly react
+    first. Stagger turns and shifts of posture as others notice
+    the people beside them respond.

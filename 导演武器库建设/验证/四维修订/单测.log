@@ -1,0 +1,13 @@
+...........F.............
+======================================================================
+FAIL: test_同一门后只改权限 (__main__.Queries.test_同一门后只改权限)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/liuzhigang/Desktop/短剧/short-drama-template/导演武器库/导演意图索引/test_拍法.py", line 221, in test_同一门后只改权限
+    self.assertIn(variant,[r['用法'] for r in rows[:3]])
+AssertionError: '同步' not found in []
+
+----------------------------------------------------------------------
+Ran 25 tests in 2.254s
+
+FAILED (failures=1)

@@ -1,0 +1,115 @@
+id: BLOCK_007
+name: 动作停顿
+english_name: Action Pause
+category: 场面调度
+subcategory: 动作节拍
+
+# 1. 技巧定义
+definition: >
+  在动作尚未完成时让人物因刺激短暂停住，同时维持自然的呼吸和受力。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 运动在可辨阶段中断
+    - 负重与接触持续存在
+    - 恢复时从停下的姿态接续
+  psychological:
+    - 未完动作牵住观众期待
+    - 突然停顿能标记心理变化
+    - 停多久会影响对犹豫程度的判断
+
+# 3. 导演意图
+intentions:
+  - 显出听懂的瞬间
+  - 强调关键信息
+  - 延后行为结果
+  - 表现犹豫
+  - 制造喜剧时差
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 震惊
+    - 不安
+    - 尴尬
+    - 挫败
+
+  narrative:
+    - 察觉异常
+    - 真相揭露
+    - 失败
+
+  psychology:
+    - 怀疑
+    - 失神
+
+  relationship:
+    - 对峙
+    - 隐瞒
+
+  rhythm:
+    - 停顿
+    - 突停
+
+  style:
+    - 写实
+    - 喜剧
+
+  scene:
+    - 对话
+    - 交接
+
+  emotional_arc:
+    - 平静到不安
+    - 怀疑到确认
+
+# 5. 执行参数
+parameters:
+  direction: 朝向人物动作展开的一侧
+  speed: 自然动作中短暂停顿，再从原姿态继续
+  stability: 机位不动，停顿时呼吸和持力连续
+  start_shot: 中景，动作尚在进行
+  end_shot: 中景，停顿结束，接续剩余动作
+  focal_length: 50mm定焦，脸与动作部位同时可读
+  duration_reference: 3-6秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 刺激在行动中到达
+    - 动作允许暂停
+    - 停住的位置可读
+
+  avoid:
+    - 停顿早于刺激
+    - 物理惯性不容骤停
+    - 全身连呼吸一起冻结
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 特写
+    - 声音抽离
+    - 固定镜头
+    - 身体反应调度
+
+  alternatives:
+    - 慢动作
+    - 定格
+    - 延长停留
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    在连续的中景里保留人物正在进行的动作，
+    直到刺激出现才让动作短暂停在未完成的位置。
+    维持自然呼吸、手部受力与身体平衡，
+    短暂停留后从原有姿态接续。
+
+  en: >
+    Hold a continuous medium shot of the ongoing action. At the
+    cue, pause the movement midway while preserving natural
+    breathing, grip tension and balance. After a brief hold,
+    continue from that exact posture.

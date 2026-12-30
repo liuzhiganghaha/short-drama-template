@@ -1,0 +1,114 @@
+id: SPECIAL_004
+name: 长曝光
+english_name: Long Exposure
+category: 特殊摄影
+subcategory: 曝光时间
+
+# 1. 技巧定义
+definition: >
+  让感光面在一次曝光内持续记录移动光线，使运动路径在单帧中形成可见轨迹。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 位移累积形成拖影
+    - 静止参照在稳定机位下保留轮廓
+    - 光迹长度随运动速度与曝光时间改变
+  psychological:
+    - 流动与静止的对比突出停留者
+    - 看见轨迹会产生时间延展感
+    - 轮廓消散可带来恍惚感
+
+# 3. 导演意图
+intentions:
+  - 表现城市流动
+  - 突出静止主体
+  - 描出光源路径
+  - 让经过的人群隐去细节
+  - 表现感知模糊
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 孤独
+    - 恍惚
+
+  narrative:
+    - 时间流逝
+    - 等待
+
+  psychology:
+    - 失神
+    - 放松
+
+  relationship:
+    - 独处
+    - 疏离
+
+  rhythm:
+    - 缓慢
+    - 连续
+
+  style:
+    - 都市
+    - 梦境
+
+  scene:
+    - 夜景
+    - 街道
+
+  emotional_arc:
+    - 热闹到冷清
+    - 清醒到恍惚
+
+# 5. 执行参数
+parameters:
+  direction: 按亮点实际运动方向记录光迹
+  speed: 按光迹长度调整单帧曝光，采样间隔不短于曝光时间
+  stability: 锁定机位与曝光，静止轮廓清晰，高光保留颜色
+  start_shot: 固定宽景，同时纳入静态地标与运动亮点
+  end_shot: 原构图内光迹沿路径延伸，相邻轨迹可辨
+  focal_length: 焦距与对焦距离固定
+  duration_reference: 成片3-6秒，采集时长按帧数与间隔计算
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 机位可稳定支撑
+    - 运动轨迹具有明确方向
+    - 有足够的曝光控制余量
+
+  avoid:
+    - 必须逐帧辨清肢体动作
+    - 亮部容易大面积溢出
+    - 静止参照无法保持稳定
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 固定镜头
+    - 负空间
+    - 延时摄影
+    - 引导线
+
+  alternatives:
+    - 慢动作
+    - 失焦
+    - 叠化
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    锁定机位和焦距，
+    以较长的单帧曝光记录运动亮点，
+    沿真实移动路径留下平滑光迹。
+    逐帧连续呈现，
+    保持静止轮廓清晰，
+    控制高光使相邻轨迹仍可分辨。
+
+  en: >
+    Lock the camera and focal length. Use a long exposure for each
+    frame so moving lights trace smooth paths. Play the frames in
+    sequence with stationary edges sharp and highlights controlled
+    enough to distinguish adjacent trails.

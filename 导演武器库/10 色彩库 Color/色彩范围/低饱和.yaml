@@ -1,0 +1,115 @@
+id: COLOR_004
+name: 低饱和
+english_name: Desaturation
+category: 色彩
+subcategory: 色彩范围
+
+# 1. 技巧定义
+definition: >
+  有选择地降低环境与主体颜色的彩度，在保留明暗、肤色和材质差异的情况下控制整体色彩强度。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 颜色向中性灰收敛
+    - 明暗关系承担更多层次区分
+    - 少量保留的颜色相对突出
+  psychological:
+    - 减少鲜艳背景对注意力的争夺
+    - 让观众更留意姿态与纹理
+    - 形成克制的观看距离
+
+# 3. 导演意图
+intentions:
+  - 突出细微表演
+  - 统一复杂环境
+  - 表现事后疲惫
+  - 弱化背景竞争
+  - 为强调色留出余量
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 疲惫
+    - 忧郁
+    - 孤独
+
+  narrative:
+    - 事后
+    - 回忆
+
+  psychology:
+    - 麻木
+    - 怀念
+
+  relationship:
+    - 疏离
+    - 失去
+
+  rhythm:
+    - 缓慢
+    - 平稳
+
+  style:
+    - 纪实
+    - 文艺
+
+  scene:
+    - 街道
+    - 旧地
+
+  emotional_arc:
+    - 激烈到平静
+    - 失落到平静
+    - 亲近到疏离
+
+# 5. 执行参数
+parameters:
+  direction: 固定视点，人物在画内活动
+  speed: 常速，整体彩度随镜头保持一致
+  stability: 固定黑位与高光过渡，保留皮肤的冷暖层次
+  start_shot: 中景，环境和服装色彩收敛
+  end_shot: 中景，面部与衣料靠明度和纹理区分
+  focal_length: 按人物与环境的占幅关系选择，镜内保持不变
+  duration_reference: 3-7秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 环境原色过于繁杂
+    - 主体能靠亮度或材质分离
+    - 肤色冷暖仍然可辨
+
+  avoid:
+    - 剧情依赖精确区分颜色
+    - 去色后人物融入背景
+    - 跨镜彩度不稳定
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 侧光
+    - 柔光
+    - 局部强调色
+    - 胶片颗粒
+
+  alternatives:
+    - 单色调
+    - 浅景深
+    - 低调照明
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    整体降低环境和服装的色彩浓度，
+    保留肤色的细微冷暖差异，
+    以明度和材质区分主体与背景。
+    镜头持续期间维持稳定的黑位、自然的高光过渡和一致的低彩度。
+
+  en: >
+    Reduce saturation across the setting and wardrobe while
+    retaining subtle warm and cool variations in skin. Separate
+    the subject from the background through luminance and texture.
+    Maintain stable blacks, natural highlight roll-off and
+    consistent muted color throughout.

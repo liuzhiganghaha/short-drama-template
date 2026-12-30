@@ -1,0 +1,115 @@
+id: FOCUS_001
+name: 浅景深
+english_name: Shallow Focus
+category: 焦点景深
+subcategory: 清晰范围
+
+# 1. 技巧定义
+definition: >
+  将可接受的清晰范围限制在主体附近，让前后距离不同的区域自然虚化。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 清晰区域集中在一层
+    - 远离焦平面的细节变软
+    - 前后景亮点形成散景
+  psychological:
+    - 背景干扰减少便于专注
+    - 单人清晰强化孤立
+    - 难辨的后景保留不确定感
+
+# 3. 导演意图
+intentions:
+  - 突出近眼神情
+  - 隔离人群主体
+  - 弱化背景干扰
+  - 限制线索可读性
+  - 强调心理距离
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 孤独
+    - 亲密
+    - 心动
+
+  narrative:
+    - 掩饰
+    - 察觉异常
+
+  psychology:
+    - 专注
+    - 戒备
+
+  relationship:
+    - 孤立
+    - 亲近
+
+  rhythm:
+    - 克制
+    - 缓慢
+
+  style:
+    - 心理剧
+    - 爱情
+
+  scene:
+    - 人群
+    - 双人
+
+  emotional_arc:
+    - 拥挤到孤立
+    - 防备到靠近
+
+# 5. 执行参数
+parameters:
+  direction: 朝向人物近眼，让背景与人物拉开距离
+  speed: 随细微移动平滑跟焦
+  stability: 机位稳定，近眼始终锐利
+  start_shot: 中近景，前后景适度柔化
+  end_shot: 中近景，人物近眼清晰，虚化过渡自然
+  focal_length: 全画幅等效85毫米，固定焦距，选用较大光圈
+  duration_reference: 3-6秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 主体与背景存在距离
+    - 单一人物承载重点
+    - 焦点可以可靠跟随
+
+  avoid:
+    - 前后两人必须同时可读
+    - 虚化仍泄露关键身份
+    - 主体频繁脱离清晰区域
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 近景
+    - 长焦
+    - 跟焦
+    - 侧光
+
+  alternatives:
+    - 深景深
+    - 移焦
+    - 独立单人镜头
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    采用浅景深拍摄人物中近景，
+    焦点精确落在靠近摄影机的一只眼睛上。
+    保持近眼清晰锐利，
+    前后景随距离自然柔化，
+    人物轻微移动时焦点平滑跟随。
+
+  en: >
+    Use shallow depth of field for a medium close-up, focusing
+    precisely on the eye nearest the camera. Keep that eye sharp
+    as foreground and background soften naturally with distance,
+    following slight subject movements with smooth focus
+    adjustments.

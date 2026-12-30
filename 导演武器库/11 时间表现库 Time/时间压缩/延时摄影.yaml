@@ -1,0 +1,116 @@
+id: TIME_004
+name: 延时摄影
+english_name: Time-Lapse
+category: 时间表现
+subcategory: 时间压缩
+
+# 1. 技巧定义
+definition: >
+  按预定时间间隔采集画面并以较高的连续播放频率展示，压缩长时间内的变化。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 缓慢位移形成可见轨迹
+    - 短暂运动可能断续
+    - 静态参照物保持稳定
+  psychological:
+    - 感到时间流逝
+    - 从局部事件退到整体观察
+    - 察觉环境与人物节奏的差异
+
+# 3. 导演意图
+intentions:
+  - 跨越昼夜
+  - 展示空间变化
+  - 积累漫长等待
+  - 比较动静速度
+  - 交代长期进展
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 孤独
+    - 感慨
+
+  narrative:
+    - 时间流逝
+    - 等待
+    - 时间跳跃
+
+  psychology:
+    - 忍耐
+    - 放空
+
+  relationship:
+    - 独处
+    - 远离
+
+  rhythm:
+    - 压缩
+    - 加速
+
+  style:
+    - 纪实
+    - 文艺
+
+  scene:
+    - 外景
+    - 街道
+    - 等候
+
+  emotional_arc:
+    - 白昼到黄昏
+    - 热闹到冷清
+    - 黑夜到清晨
+
+# 5. 执行参数
+parameters:
+  direction: 固定观察方向，保留运动路径与静止参照
+  speed: 等间隔采样，以正常帧率连续播放
+  stability: 锁定机位、焦距和对焦距离，固定地标逐帧对齐
+  start_shot: 远景，环境初始状态和光影边界清晰
+  end_shot: 同一远景，光影或活动主体位置已有明显变化
+  focal_length: 选能覆盖全段变化范围的焦距并锁定
+  duration_reference: 成片4-8秒，采样间隔按现场变化速度调整
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 时段足以产生变化
+    - 画面有稳定参照
+    - 变化趋势比单次动作重要
+
+  avoid:
+    - 需辨认每个动作
+    - 采样间隔引发频闪
+    - 时段变化违反剧情时间
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 固定镜头
+    - 大远景
+    - 负空间
+    - 环境音强化
+
+  alternatives:
+    - 快动作
+    - 时间跳跃
+    - 蒙太奇
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    锁定机位、焦距与对焦距离，
+    按相等时间间隔逐帧采样，
+    以正常帧率连续播放。
+    固定景物在画面中保持对齐，
+    光影与活动主体的变化快速而连贯。
+
+  en: >
+    Lock the camera position, focal length and focus distance.
+    Capture frames at equal intervals and play them at the normal
+    frame rate. Keep stationary landmarks aligned as light,
+    shadows and moving subjects change rapidly and smoothly.

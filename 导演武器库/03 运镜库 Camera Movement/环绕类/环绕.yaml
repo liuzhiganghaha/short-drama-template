@@ -1,0 +1,115 @@
+id: CAM_MOV_018
+name: 环绕
+english_name: Orbit Shot
+category: 运镜
+subcategory: 环绕类
+
+# 1. 技巧定义
+definition: >
+  摄影机以主体为轴心沿近似等半径圆弧运行，连续改变观看方位。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 主体占幅相对稳定
+    - 背景持续横向改变
+    - 不同侧面的关系逐渐可见
+  psychological:
+    - 主体成为注意中心
+    - 方位更替改变心理立场
+    - 连续转动积累情绪强度
+
+# 3. 导演意图
+intentions:
+  - 强化人物登场
+  - 展示对峙双方
+  - 完成立场反转
+  - 揭示四周环境
+  - 连接相反观察侧
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 激动
+    - 紧张
+
+  narrative:
+    - 摊牌
+    - 反转
+
+  psychology:
+    - 动摇
+    - 确认
+
+  relationship:
+    - 对峙
+    - 亲近
+
+  rhythm:
+    - 持续
+    - 流动
+
+  style:
+    - 戏剧
+    - 爱情
+
+  scene:
+    - 双人
+    - 群戏
+
+  emotional_arc:
+    - 僵持到反转
+    - 防备到靠近
+
+# 5. 执行参数
+parameters:
+  direction: 以人物为圆心，从正侧面水平环绕九十度至正面
+  speed: 均匀绕行，起落幅缓慢过渡
+  stability: 保持半径和机位高度稳定
+  start_shot: 侧面中近景，人物居中
+  end_shot: 正面中近景，人物占幅保持一致
+  focal_length: 全画幅等效35-50毫米，焦距保持不变
+  duration_reference: 4-8秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 主体周围可连续布机
+    - 换侧带来新的信息
+    - 需要看清空间关系变化
+
+  avoid:
+    - 环路被实墙截断
+    - 越轴过程遮挡导致迷向
+    - 环绕抢走微小表演
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 双人同框
+    - 跟焦
+    - 轴线重建
+    - 视线交汇
+
+  alternatives:
+    - 弧线移动
+    - 正反打
+    - 侧面机位
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    摄影机以人物为圆心，
+    沿水平圆弧平稳环绕九十度，
+    从正侧面移至正面。
+    保持半径、机位高度和焦距不变，
+    人物占幅稳定，
+    背景沿相反方向连续滑动。
+
+  en: >
+    Orbit smoothly through ninety degrees on a horizontal arc
+    around the subject, moving from profile to a frontal view.
+    Keep radius, camera height and focal length constant so the
+    subject holds a steady scale as the background sweeps in the
+    opposite direction.

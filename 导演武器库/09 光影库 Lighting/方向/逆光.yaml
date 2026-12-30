@@ -1,0 +1,114 @@
+id: LIGHT_001
+name: 逆光
+english_name: Backlight
+category: 光影
+subcategory: 方向
+
+# 1. 技巧定义
+definition: >
+  把主要光源置于主体后方或侧后方，利用轮廓亮边和透光材质分开主体与背景。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 肩发外缘形成亮边
+    - 半透明材质的透射光增加
+    - 正面受光相对减弱
+  psychological:
+    - 观众可能先认出轮廓再认出身份
+    - 边缘亮度吸引视线
+    - 正面细节减少能推迟情绪判断
+
+# 3. 导演意图
+intentions:
+  - 强化人物登场
+  - 分离深色主体
+  - 突出飘动细节
+  - 延迟面部揭示
+  - 交代光源所在方向
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 期待
+    - 神秘
+
+  narrative:
+    - 登场
+    - 告别
+
+  psychology:
+    - 猜测
+    - 留恋
+
+  relationship:
+    - 陌生
+    - 分离
+
+  rhythm:
+    - 递进
+    - 缓慢
+
+  style:
+    - 爱情
+    - 悬疑
+
+  scene:
+    - 门口
+    - 外景
+
+  emotional_arc:
+    - 遮蔽到显露
+    - 陌生到熟悉
+
+# 5. 执行参数
+parameters:
+  direction: 主光从侧后方勾边，前方以微弱柔光补脸
+  speed: 人物自然转身，亮边沿轮廓移动
+  stability: 稳定曝光，控制眩光与发丝高光
+  start_shot: 中近景，肩发边缘与背景分离
+  end_shot: 中近景，轮廓光转移，脸部细节仍可见
+  focal_length: 65mm定焦，保留头肩亮边
+  duration_reference: 4-6秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 主体背后存在可用光位
+    - 人物边缘与背景容易混合
+    - 需要兼顾轮廓与面部信息
+
+  avoid:
+    - 直射杂光掩盖眼睛
+    - 亮边过曝丢失发丝
+    - 前方缺乏必要补光
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 柔光
+    - 浅景深
+    - 入画
+    - 缓慢拉远
+
+  alternatives:
+    - 剪影
+    - 侧光
+    - 三点布光
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    将主光置于人物侧后方，
+    使发丝、肩部和身体外缘出现清楚的亮边。
+    前方用微弱柔光保留面部细节，
+    人物转动时亮边沿轮廓自然转移，
+    控制镜头眩光和高光溢出。
+
+  en: >
+    Set the key behind and slightly to one side to trace the hair,
+    shoulders and outer silhouette with light. Add a weak soft
+    fill from the front to retain facial detail. Let the rim shift
+    naturally as the subject turns, controlling flare and
+    clipping.

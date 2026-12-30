@@ -1,0 +1,113 @@
+id: CAM_ANG_007
+name: 侧面机位
+english_name: Profile View
+category: 机位
+subcategory: 观察方位
+
+# 1. 技巧定义
+definition: >
+  在人物朝向的侧方取景，以侧脸轮廓和身体侧向动作呈现人物。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 脸部外轮廓突出
+    - 视线与鼻尖同向
+    - 前后距离投影为横向间隙
+  psychological:
+    - 轮廓保留心理距离
+    - 间隙变化暗示关系进退
+    - 侧向动作便于预判接触
+
+# 3. 导演意图
+intentions:
+  - 看清相互逼近
+  - 比较步伐快慢
+  - 保留侧脸情绪
+  - 呈现接触距离
+  - 表现视线回避
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 紧张
+    - 期待
+
+  narrative:
+    - 试探
+    - 退让
+
+  psychology:
+    - 戒备
+    - 犹豫
+
+  relationship:
+    - 对峙
+    - 同行
+
+  rhythm:
+    - 平稳
+    - 停顿
+
+  style:
+    - 写实
+    - 运动
+
+  scene:
+    - 双人
+    - 交接
+
+  emotional_arc:
+    - 试探到退让
+    - 并肩到分离
+
+# 5. 执行参数
+parameters:
+  direction: 从与人物朝向成九十度的侧方取景
+  speed: 定机，随细微动作调整焦点
+  stability: 保持同一观察侧，近眼清晰
+  start_shot: 侧面中近景，鼻尖前方留白
+  end_shot: 侧面中近景，嘴唇与下颌轮廓分明
+  focal_length: 全画幅等效65-85毫米，焦距保持不变
+  duration_reference: 3-6秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 两人正面相对
+    - 动作方向横穿画幅
+    - 人物与背景轮廓分离
+
+  avoid:
+    - 两张侧脸完全叠合
+    - 远侧手掌决定剧情
+    - 需要同时辨认双眼
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 双人同框
+    - 侧面跟拍
+    - 侧光
+    - 拉开距离
+
+  alternatives:
+    - 过肩镜头
+    - 正反打
+    - 平视
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    从人物朝向的正侧方拍摄，
+    让鼻尖、嘴唇与下颌在背景前形成清楚的侧面轮廓。
+    保持机位在人物同一侧，
+    焦点跟住近眼，
+    视线前方留出余量。
+
+  en: >
+    Film the subject in profile, with the nose, lips and jaw
+    clearly outlined against the background. Stay on the same side
+    of the subject, hold focus on the nearer eye and leave space
+    ahead of the gaze.

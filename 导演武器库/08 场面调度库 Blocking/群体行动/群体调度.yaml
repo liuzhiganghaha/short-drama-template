@@ -1,0 +1,118 @@
+id: BLOCK_011
+name: 群体调度
+english_name: Ensemble Blocking
+category: 场面调度
+subcategory: 群体行动
+
+# 1. 技巧定义
+definition: >
+  按共同目标、位置和行动任务将多人分组，安排组间的通路、节奏与注意次序。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 多人形成可辨认的组别
+    - 组间间隙形成通行路线
+    - 个体方向可与整体动势形成差异
+  psychological:
+    - 观众容易找到主导者
+    - 个别反常行为会格外醒目
+    - 群体的合拢或分开能产生压力变化
+
+# 3. 导演意图
+intentions:
+  - 组织多人行动
+  - 建立集体秩序
+  - 突出个体例外
+  - 传递注意力
+  - 控制包围与散开
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 紧迫
+    - 兴奋
+
+  narrative:
+    - 包围
+    - 仪式
+    - 庆祝
+
+  psychology:
+    - 专注
+    - 观望
+
+  relationship:
+    - 群体
+    - 竞争
+    - 孤立
+    - 群体排斥
+
+  rhythm:
+    - 持续
+    - 同步
+
+  style:
+    - 史诗
+    - 动作
+
+  scene:
+    - 群戏
+    - 广场
+    - 群体活动
+
+  emotional_arc:
+    - 秩序到破裂
+    - 个体到群体
+
+# 5. 执行参数
+parameters:
+  direction: 按各组目标分配动线，近处人物侧移让开视线
+  speed: 主动作先行，背景保持各自节奏
+  stability: 宽幅机位稳定，组间留出通路
+  start_shot: 群像全景，远近几组错位分布
+  end_shot: 群像全景，核心人物轮廓完整显露
+  focal_length: 24mm定焦，兼顾前后组别
+  duration_reference: 6-10秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 多人目标可分组
+    - 前后层有行动空间
+    - 群体动势参与叙事
+
+  avoid:
+    - 人群只做整齐复制动作
+    - 各组通路互相穿透
+    - 集体运动遮掉主要角色
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 全景
+    - 俯拍
+    - 纵深分层
+    - 反应传播
+
+  alternatives:
+    - 前后景调度
+    - 平行剪辑
+    - 三角构图
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    用宽幅全景把人群分成远近错开的几组，
+    保留组间的通路和可见空隙。
+    主动作展开时让近处人物自然让开视线，
+    背景人物延续各自的活动，
+    保持主体轮廓清晰。
+
+  en: >
+    Use a wide view to arrange the crowd in staggered groups at
+    different depths, with clear paths and sightlines between
+    them. As the main action begins, let nearer figures make room
+    while background activity continues and the principal figure
+    remains distinct.

@@ -1,0 +1,105 @@
+id: SHOT_SIZE_009
+name: 膝上景
+english_name: Medium Long Shot
+category: 景别
+subcategory: 身体尺度
+
+# 1. 技巧定义
+definition: >
+  以站立人物为参照，从头顶取到膝盖上方的大腿下段。
+  脸、腰胯和自然垂下的手可以同框，脚下的支点留在画外。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 手从腰间垂到腿侧，指尖与衣袋口之间的路程仍在画内
+    - 可以顺着肩、肘和手腕辨认交接的两只手各属于谁
+    - 同一画幅内省去小腿和地面，脸与手能比全景占得更大
+  psychological:
+    - 看见手已经够到提带却还没接住重量，观众会等原来提袋的人松手
+    - 低处的动作和抬头回应同时可见，观众能判断哪一个在先
+    - 脚下没有参照，身体朝前一倾也可能只是伸手够东西
+
+# 3. 导演意图
+intentions:
+  - 看清垂手交接的先后
+  - 交代手从腰间到腿侧的去向
+  - 让观众顺着手臂认出接物的人
+  - 把肩头卸力和手指松开留在同一画面
+  - 保留低处动作发生时的面部反应
+
+# 4. 多维度检索标签
+tags:
+
+  emotion: []
+
+  narrative:
+    - 交接
+
+  psychology: []
+
+  relationship:
+    - 协作
+
+  rhythm:
+    - 连续
+
+  style:
+    - 日常
+
+  scene:
+    - 双人
+    - 交接
+
+  emotional_arc: []
+
+# 5. 执行参数
+parameters:
+  direction: 从并肩两人的前方取景，找一个能分开两只手和两条提带的位置
+  speed: 定机，让接袋人按袋子的分量提紧带子，交袋人随后松手
+  stability: 画框保持不动，按手垂到最低处时的指尖和袋口核下沿
+  start_shot: 双人膝上景，父亲提着布袋，另一条松弛的提带垂在女儿一侧
+  end_shot: 仍为膝上景，女儿独自提袋，父亲的空手垂回腿侧，抬头看她
+  focal_length: 在能看清两手的位置选容得下两张脸和袋口的视角，交接时焦距不变
+  duration_reference: 从女儿伸手到她独自承重，留到父亲的空手和抬头反应都能辨认
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 动作由腰间落到腿侧，人物仍在站立
+    - 交接时要看清哪条手臂在用力，也要看到交接双方的脸
+    - 交付画幅里能分清握住和松开，袋底是否碰地不影响判断
+
+  avoid:
+    - 动作始终停在腰带上方，重点只在答话和手势，中景已经放得下
+    - 必须看清鞋尖有没有跨过门槛，或重物是否还搁在台阶上
+    - 戏眼是指间纸条上的字，或手探进衣袋后摸到了什么
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 双人同框
+    - 共同持物
+    - 固定镜头
+    - 触点拟音
+
+  alternatives:
+    - 全景
+    - 中景
+    - 插入镜头
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    从前方拍并肩站着的父亲和成年女儿，画面从头顶取到膝盖上方，袋口和两只手都在下沿以内。
+    父亲用一条短提带拎着布袋。女儿握住另一条松带，略往上提，
+    等父亲手里的带子松下来，他才放开，空手垂回腿侧，抬头看女儿。
+    保持机位和焦距不变，让两条手臂各自的轮廓始终可辨。
+
+  en: >
+    Hold a frontal medium long shot of a father and his adult daughter standing
+    side by side, framed from head to just above the knees. Keep both hands
+    and the top of the canvas bag in view. He carries it by one short handle.
+    She takes the slack handle and lifts slightly. Only when his handle goes
+    slack does he let go, lower his empty hand to his thigh and look up at her.
+    Keep the camera and focal length fixed, with each arm clearly outlined.

@@ -1,0 +1,113 @@
+id: TIME_007
+name: 变速
+english_name: Speed Ramp
+category: 时间表现
+subcategory: 速度
+
+# 1. 技巧定义
+definition: >
+  在同一动作内连续改变播放速率，按所选阶段压缩或延展屏幕时间。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 动作轨迹保持连续
+    - 位移速度逐渐改变
+    - 关键阶段相对时长增加或减少
+  psychological:
+    - 引导注意力落在动作峰值
+    - 加大快慢反差
+    - 释放悬置的期待
+
+# 3. 导演意图
+intentions:
+  - 突出接触瞬间
+  - 略过重复准备
+  - 制造冲刺感
+  - 延长险些失手的一刻
+  - 恢复真实节拍
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 紧张
+    - 兴奋
+
+  narrative:
+    - 追赶
+    - 交接
+
+  psychology:
+    - 专注
+    - 惊觉
+
+  relationship:
+    - 竞争
+    - 协作
+
+  rhythm:
+    - 先慢后快
+    - 加速
+
+  style:
+    - 运动
+    - 动作
+
+  scene:
+    - 赛场
+    - 交接
+
+  emotional_arc:
+    - 静止到加速
+    - 紧张到释放
+
+# 5. 执行参数
+parameters:
+  direction: 沿原动作轨迹连续跟随
+  speed: 从常速渐减至半速，动作完成后渐回常速
+  stability: 稳住取景和焦点，速度转折处保持动作相位连续
+  start_shot: 中景，主体进入关键动作前的准备阶段
+  end_shot: 中景，主体完成动作并恢复正常节奏
+  focal_length: 固定焦距，以回放速率控制动作快慢
+  duration_reference: 成片3-6秒，半速段约1-2秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 动作有明确阶段
+    - 变速前后方向可追踪
+    - 素材支持目标播放速度
+
+  avoid:
+    - 对白需要全程同步
+    - 变速造成手脚滑移
+    - 动作关键责任被速度掩盖
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 侧面跟拍
+    - 跟焦
+    - 动作匹配
+    - 触点拟音
+
+  alternatives:
+    - 慢动作
+    - 快动作
+    - 定格
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    从常速开始，
+    在主体接近动作关键点时平滑减至半速，
+    在动作完成后逐渐回到常速。
+    保持运动轨迹和动作相位连续，
+    速度变化处画面稳定。
+
+  en: >
+    Begin in real time and ramp smoothly down to half speed as the
+    action approaches its decisive moment. Gradually return to
+    real time once the movement is complete. Keep the frame stable
+    and the path and phases of motion continuous throughout.

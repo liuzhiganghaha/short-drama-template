@@ -1,0 +1,93 @@
+id: CAM_MOV_033
+name: 脱离跟拍
+english_name: Breakaway Tracking Shot
+category: 运镜
+subcategory: 跟随类
+
+# 1. 技巧定义
+definition: >
+  摄影机先随人移动，到分离点后放弃对人物的跟随，沿另一条明确路线继续走向新目标。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 跟随阶段人物与画边间距稳定
+    - 分离后人物滑向画边
+    - 终点参照持续变大并居中
+  psychological:
+    - 观众有机会先走到人物没去的地方
+    - 继续移动让空掉的位置获得意义
+    - 没有终点时容易误以为镜头跟丢
+
+# 3. 导演意图
+intentions:
+  - 让人停镜头不停
+  - 离开人物去看前路
+  - 把疑点交给环境
+  - 保留人和目标的距离
+  - 让观众先认出前方物件
+
+# 4. 多维度检索标签
+tags:
+  emotion:
+    - 好奇
+
+  narrative:
+    - 信息揭示
+
+  psychology:
+    - 探寻
+
+  relationship: []
+
+  rhythm:
+    - 延续
+
+  style: []
+
+  scene:
+    - 通道
+
+  emotional_arc:
+    - 未知到发现
+
+# 5. 执行参数
+parameters:
+  direction: 从人物右后随行，人向左停靠，镜头直行到前方空椅
+  speed: 分离处维持原速度，到椅前才减速
+  stability: 椅背自起幅可见，保持在中线附近
+  start_shot: 候车厅中景，白衣人走在画左，前方椅背清晰，座面尚看不清
+  end_shot: 人物出画，空椅座面上单独一只红手套进入近景
+  focal_length: 固定焦距，按起幅边界确定视角
+  duration_reference: 白衣人止步靠左，摄影机从右侧继续走到空椅前。落幅留一拍。
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 人物与镜头可以分道
+    - 前方目标能被连续定位
+    - 故事允许观众离开人物
+  avoid:
+    - 必须严格绑定人物所见
+    - 沿途有遮脸的人群
+    - 终点没有新信息
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 后侧机位
+    - 动作停顿
+    - 画外声
+    - 以物代人
+  alternatives:
+    - 跟拍
+    - 纵向移动
+    - 插入镜头
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    空候车厅中景，摄影机随白衣人向前，空椅在远处正中。他向左停步，脚步声中断。镜头从右侧继续直行，让他滑出左框，停在座面上的一只红手套，余响收尽切。
+
+  en: >
+    In an empty waiting hall track a person in white in a medium shot toward a centered chair. They stop to the left and their footsteps cease. Continue straight past on their right, letting them leave frame left. Settle on one red glove on the seat. Cut as the echo fades.

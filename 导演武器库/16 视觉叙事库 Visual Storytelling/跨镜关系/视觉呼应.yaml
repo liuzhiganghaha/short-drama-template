@@ -1,0 +1,114 @@
+id: VIS_004
+name: 视觉呼应
+english_name: Visual Callback
+category: 视觉叙事
+subcategory: 跨镜关系
+
+# 1. 技巧定义
+definition: >
+  在两个叙事时刻复现能被辨认的画面结构，让观众从其中的差异看出变化。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 前后机位和主体落点接近
+    - 稳定地标提供比较基准
+    - 局部缺席或替换更醒目
+  psychological:
+    - 重复建立熟悉感
+    - 偏差引导观众比较前后
+    - 曾经的情绪会影响对当下的判断
+
+# 3. 导演意图
+intentions:
+  - 回收前场细节
+  - 呈现物是人非
+  - 对照人物选择
+  - 构成首尾呼应
+  - 强调关系变化
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 怀念
+    - 失落
+
+  narrative:
+    - 呼应
+    - 成长
+
+  psychology:
+    - 怀念
+    - 确认
+    - 认出
+
+  relationship:
+    - 分离
+    - 重逢
+
+  rhythm:
+    - 回环
+    - 停留
+
+  style:
+    - 抒情
+    - 剧情
+
+  scene:
+    - 旧地
+    - 双人
+
+  emotional_arc:
+    - 热闹到冷清
+    - 过去到现在
+
+# 5. 执行参数
+parameters:
+  direction: 从前次观察位置再次对准同一主体落点
+  speed: 复用前镜节奏，留出比较差异的时间
+  stability: 复现机位高度、画框边界与环境参照
+  start_shot: 按前镜景别重现熟悉构图
+  end_shot: 保持同一景别，仅关键状态发生变化
+  focal_length: 沿用前镜焦距和对焦位置
+  duration_reference: 参考前镜停留时长，约3-5秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 前场画面容易辨认
+    - 可复用真实空间参照
+    - 前后存在关键变化
+
+  avoid:
+    - 视觉重复缺少新含义
+    - 为追求一致改动剧情事实
+    - 前后空间无法对应
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 固定镜头
+    - 负空间
+    - 色彩象征
+    - 延长停留
+
+  alternatives:
+    - 匹配剪辑
+    - 平行剪辑
+    - 闪回
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    复现前镜的机位高度、焦距、画框边界和主体落点。
+    保持环境参照稳定，
+    只改变承载叙事信息的那一处状态，
+    按原有节奏停留，
+    让前后的差异清楚可辨。
+
+  en: >
+    Recreate the earlier camera height, focal length, framing and
+    subject placement. Keep spatial anchors fixed, change only the
+    story-bearing detail, and hold at the earlier rhythm long
+    enough for the difference to register.

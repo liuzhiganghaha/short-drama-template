@@ -1,0 +1,116 @@
+id: CAM_MOV_006
+name: 快速甩镜
+english_name: Whip Pan
+category: 运镜
+subcategory: 摇摄类
+
+# 1. 技巧定义
+definition: >
+  摄影机在极短时间内高速转向另一个目标，利用运动模糊连接两个清晰落点。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 起幅和落幅清楚
+    - 中间出现方向性拖影
+    - 制动后视觉重心突变
+  psychological:
+    - 骤转模拟本能反应
+    - 短暂模糊制造未知
+    - 停稳后的目标获得冲击力
+
+# 3. 导演意图
+intentions:
+  - 回应突发声源
+  - 捕捉抢话者
+  - 表现惊觉
+  - 加快对抗节奏
+  - 制造喜剧反差
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 惊吓
+    - 意外
+
+  narrative:
+    - 突发
+    - 反转
+    - 失言
+
+  psychology:
+    - 惊觉
+    - 警觉
+
+  relationship:
+    - 追击
+    - 对峙
+
+  rhythm:
+    - 急促
+    - 突变
+
+  style:
+    - 动作
+    - 喜剧
+
+  scene:
+    - 室内
+    - 群戏
+    - 追逐
+
+  emotional_arc:
+    - 平静到危险
+    - 安静到紧张
+
+# 5. 执行参数
+parameters:
+  direction: 机位固定，绕垂直轴向右急摇
+  speed: 骤然加速，经过短暂横向拖影后迅速制动
+  stability: 起落幅稳定，落幅对焦新主体
+  start_shot: 中近景，第一主体清晰
+  end_shot: 中近景，第二主体清晰并稳定停留
+  focal_length: 全画幅等效35-50毫米，焦距保持不变
+  duration_reference: 1-2秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 前后目标位置可预判
+    - 中段信息可以略过
+    - 落幅有明确新信息
+
+  avoid:
+    - 需读清移动途中细节
+    - 落幅来不及认人
+    - 连续甩动失去方向
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 画外声
+    - 预置焦点
+    - 身体反应调度
+    - 动作停顿
+
+  alternatives:
+    - 硬切
+    - 水平摇摄
+    - 甩镜转场
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    摄影机原地向右急速横摇，
+    起幅清晰，
+    中段形成短暂而连贯的横向运动模糊。
+    接近第二个主体时迅速制动，
+    画面立即稳定，
+    焦点准确落在新主体上。
+
+  en: >
+    Whip pan sharply to the right from a fixed position. Begin
+    with a clear frame, let the middle of the pan streak briefly
+    with horizontal motion blur, then brake quickly and settle
+    into sharp focus on the second subject.

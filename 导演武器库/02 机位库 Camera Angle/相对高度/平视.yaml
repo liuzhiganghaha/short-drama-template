@@ -1,0 +1,117 @@
+id: CAM_ANG_001
+name: 平视
+english_name: Eye Level
+category: 机位
+subcategory: 相对高度
+
+# 1. 技巧定义
+definition: >
+  将镜头放在人物当下的眼睛高度，以接近水平的光轴观察人物。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 视线高度接近人物
+    - 面部垂直比例自然
+    - 地平线接近眼线
+  psychological:
+    - 相近高度容易产生平等感
+    - 自然比例减少机位干扰
+    - 稳定眼线让观众贴近谈话
+
+# 3. 导演意图
+intentions:
+  - 保留平等关系
+  - 建立日常距离
+  - 观察真实反应
+  - 稳定正反打
+  - 突出关系细变
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 平静
+    - 亲切
+
+  narrative:
+    - 交谈
+    - 和解
+
+  psychology:
+    - 坦然
+    - 放松
+    - 信任
+
+  relationship:
+    - 平等
+    - 初识
+    - 信任
+
+  rhythm:
+    - 平稳
+    - 舒缓
+
+  style:
+    - 日常
+    - 写实
+
+  scene:
+    - 会面
+    - 对话
+
+  emotional_arc:
+    - 陌生到熟悉
+    - 紧张到放松
+
+# 5. 执行参数
+parameters:
+  direction: 正对人物，镜头与双眼等高，光轴接近水平
+  speed: 定机，保持交谈的自然节奏
+  stability: 视平线稳定
+  start_shot: 中景，人物腰部以上入画
+  end_shot: 中景，保持自然面部比例和清晰眼线
+  focal_length: 全画幅等效50毫米，焦距保持不变
+  duration_reference: 3-7秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 人物坐站高度明确
+    - 需要自然观察交流
+    - 希望保留面部真实比例
+
+  avoid:
+    - 必须看清平面布局
+    - 肩背完全遮挡视线
+    - 需要刻意放大上下高差
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 中景
+    - 双人同框
+    - 标准镜头
+    - 正反打
+
+  alternatives:
+    - 俯拍
+    - 仰拍
+    - 侧面机位
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    摄影机与人物双眼处于同一高度，
+    镜头接近水平，
+    正面拍摄人物上半身。
+    维持这一平视角度，
+    水平线保持稳定，
+    人物面部比例自然，
+    目光方向清晰。
+
+  en: >
+    Place the camera at the subject’s eye level with a nearly
+    horizontal lens axis, framing the upper body from the front.
+    Maintain this angle and a level horizon, preserving natural
+    facial proportions and a clear line of sight.

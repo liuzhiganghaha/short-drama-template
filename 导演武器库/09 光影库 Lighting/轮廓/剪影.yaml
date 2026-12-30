@@ -1,0 +1,115 @@
+id: LIGHT_004
+name: 剪影
+english_name: Silhouette
+category: 光影
+subcategory: 轮廓
+
+# 1. 技巧定义
+definition: >
+  按较亮的背景确定曝光，限制正面受光，让主体主要依靠深色外轮廓被辨认。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 正面纹理明显减少
+    - 身体外缘与背景形成反差
+    - 肢体间隙随动作改变
+  psychological:
+    - 观众转而阅读姿势和步态
+    - 面孔不可辨使身份判断延后
+    - 轮廓可唤起先前建立的记忆
+
+# 3. 导演意图
+intentions:
+  - 隐藏身份
+  - 突出肢体动作
+  - 简化复杂背景
+  - 建立尺度反差
+  - 用姿态完成告别
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 神秘
+    - 惆怅
+
+  narrative:
+    - 登场
+    - 告别
+    - 身份揭示
+
+  psychology:
+    - 猜测
+    - 留恋
+
+  relationship:
+    - 陌生
+    - 分离
+
+  rhythm:
+    - 缓慢
+    - 停留
+
+  style:
+    - 悬疑
+    - 抒情
+
+  scene:
+    - 门口
+    - 外景
+
+  emotional_arc:
+    - 未知到怀疑
+    - 相聚到离散
+
+# 5. 执行参数
+parameters:
+  direction: 人物侧身横向经过明亮背景，正面仅留极弱补光
+  speed: 平稳行走，四肢轮廓逐次错开
+  stability: 按背景锁定曝光，面部始终不显细节
+  start_shot: 侧面全景，深色人形与亮背景分离
+  end_shot: 侧面全景，四肢与躯干之间保留亮隙
+  focal_length: 50mm定焦，轮廓边缘清晰
+  duration_reference: 4-7秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 背后有连续亮面
+    - 人物轮廓能表达动作
+    - 无需看清面部细节
+
+  avoid:
+    - 必须读清身份或口型
+    - 肢体轮廓重合
+    - 背景亮度不足导致主体融入
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 逆光
+    - 侧面机位
+    - 全景
+    - 负空间
+
+  alternatives:
+    - 低调照明
+    - 背面机位
+    - 画外隐藏
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    以人物身后的明亮背景为曝光依据，
+    压低正面补光，
+    让主体呈现深暗的完整外轮廓。
+    人物侧身移动时保持四肢与躯干之间的亮部间隙，
+    脸部细节始终隐入阴影。
+
+  en: >
+    Expose for the bright background and keep frontal fill
+    minimal, rendering the figure as a dark, continuous
+    silhouette. As the figure moves in profile, maintain slivers
+    of light between limbs and torso and leave facial details in
+    shadow.

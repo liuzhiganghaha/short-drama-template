@@ -1,0 +1,113 @@
+id: TIME_002
+name: 快动作
+english_name: Fast Motion
+category: 时间表现
+subcategory: 速度
+
+# 1. 技巧定义
+definition: >
+  加速回放一段连续动作，在较短时间内保留原有动作顺序和运动路径。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 单位时间内动作次数增加
+    - 相邻姿态变化增大
+    - 原本较长的动作间隙收短
+  psychological:
+    - 形成忙碌感
+    - 重复加速可产生喜感
+    - 恢复常速处更引人注意
+
+# 3. 导演意图
+intentions:
+  - 浓缩重复劳动
+  - 表现手忙脚乱
+  - 加快段落节奏
+  - 交代工作量
+  - 突出打断动作的意外
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 焦急
+    - 荒诞
+
+  narrative:
+    - 赶工
+    - 反复
+
+  psychology:
+    - 烦躁
+    - 专注
+
+  relationship:
+    - 协作
+    - 竞争
+
+  rhythm:
+    - 快速
+    - 压缩
+
+  style:
+    - 喜剧
+    - 日常
+
+  scene:
+    - 店铺
+    - 群戏
+
+  emotional_arc:
+    - 忙乱到错愕
+    - 静止到加速
+
+# 5. 执行参数
+parameters:
+  direction: 固定机位，保持原动作顺序与方向
+  speed: 连续动作两倍速回放，最后一次完成时恢复常速
+  stability: 锁定构图与焦距，背景轮廓不漂移
+  start_shot: 中景，完整容纳动作起止位置
+  end_shot: 中景，常速保留停下后的反应
+  focal_length: 按最远动作边界选定焦距并锁定
+  duration_reference: 加速段3-5秒，常速反应1-2秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 连续过程可概括
+    - 背景稳定便于辨认
+    - 常速落点明确
+
+  avoid:
+    - 必须逐步看清操作
+    - 原声台词需要同步
+    - 速度夸张破坏段落基调
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 固定镜头
+    - 全景
+    - 顶拍
+    - 动作停顿
+
+  alternatives:
+    - 延时摄影
+    - 跳切
+    - 蒙太奇
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    固定机位和焦距，
+    将连续动作以两倍速度回放，
+    保持每次动作的先后顺序与运动方向。
+    最后一次动作结束时恢复常速，
+    完整保留主体停下后的反应。
+
+  en: >
+    Lock the camera and focal length. Play the continuous action
+    at double speed, preserving the order and direction of each
+    movement. Return to real time as the final movement ends and
+    hold on the full reaction.

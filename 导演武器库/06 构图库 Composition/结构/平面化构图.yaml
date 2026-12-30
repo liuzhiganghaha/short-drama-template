@@ -1,0 +1,113 @@
+id: COMP_017
+name: 平面化构图
+english_name: Planar Composition
+category: 构图
+subcategory: 结构
+
+# 1. 技巧定义
+definition: >
+  让主要形体沿近似平行于画框的平面排列，减弱画面的纵深透视。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 主体大小较为接近
+    - 横向间隔格外明显
+    - 向远处汇聚的线条较少
+  psychological:
+    - 观众能直接比较姿态差异
+    - 横向节拍更容易被察觉
+    - 旁观距离可产生冷静或荒诞感
+
+# 3. 导演意图
+intentions:
+  - 强调队列关系
+  - 展现动作节奏
+  - 突出个体差异
+  - 组织横向调度
+  - 保持冷静旁观
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 平静
+    - 荒诞
+
+  narrative:
+    - 对比
+    - 仪式
+
+  psychology:
+    - 观察
+    - 克制
+
+  relationship:
+    - 群体
+    - 平等
+
+  rhythm:
+    - 平稳
+    - 同步
+
+  style:
+    - 极简
+    - 黑色喜剧
+
+  scene:
+    - 群戏
+    - 室内
+
+  emotional_arc:
+    - 秩序到破裂
+    - 日常到异常
+
+# 5. 执行参数
+parameters:
+  direction: 正对人物行进平面，动线平行画框
+  speed: 人物横向匀速移动
+  stability: 锁定正面机位，人物之间保持轮廓间隙
+  start_shot: 全景，人物处在相近距离
+  end_shot: 全景，横向位置改变，体量基本不变
+  focal_length: 70mm定焦，从较远处取景减弱纵深差
+  duration_reference: 4-7秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 人物处于相近距离
+    - 横向节奏重要
+    - 环境本身具有图案性
+
+  avoid:
+    - 纵深远近决定剧情
+    - 相邻人体轮廓叠合
+    - 动作向镜头方向快速逼近
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 侧面机位
+    - 固定镜头
+    - 群体调度
+    - 长焦
+
+  alternatives:
+    - 纵深分层
+    - 对角线构图
+    - 对称构图
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    摄影机正对主体所在平面，
+    取景面与人物的横向动线平行，
+    弱化向远处汇聚的线条。
+    人物在近似相同的拍摄距离上横向移动，
+    保持体量稳定和轮廓分离。
+
+  en: >
+    Face the action squarely, keeping the image plane parallel to
+    the performers' lateral path and minimizing receding lines.
+    Let the figures move across the frame at nearly constant
+    camera distance, with consistent scale and distinct outlines.

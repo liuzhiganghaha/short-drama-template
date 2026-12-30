@@ -1,0 +1,114 @@
+id: SOUND_008
+name: 画外声
+english_name: Offscreen Sound
+category: 声音设计
+subcategory: 空间层次
+
+# 1. 技巧定义
+definition: >
+  让当前现场中位于画框之外的声源进入声场，在不直接展示来源时传达方向与事件。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 声源暂时不可见
+    - 声响提供距离和方位
+    - 画内人物可在听见后反应
+  psychological:
+    - 扩大想象空间
+    - 引发对来源的好奇
+    - 让观众警觉尚未出现的事件
+
+# 3. 导演意图
+intentions:
+  - 提示画外来者
+  - 隐藏发声者身份
+  - 提供空间线索
+  - 触发人物转头
+  - 维持离画后的行动
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 不安
+    - 好奇
+    - 悬念
+
+  narrative:
+    - 登场
+    - 信息隐藏
+
+  psychology:
+    - 警觉
+    - 猜测
+
+  relationship:
+    - 跟踪
+    - 陌生
+
+  rhythm:
+    - 提前
+    - 断续
+
+  style:
+    - 悬疑
+    - 写实
+
+  scene:
+    - 门口
+    - 走廊
+
+  emotional_arc:
+    - 平静到不安
+    - 未知到怀疑
+
+# 5. 执行参数
+parameters:
+  direction: 声音由听者目光所向的画外位置传入
+  speed: 先听见起音，听者稍后才转动眼睛
+  stability: 按实际距离与遮挡控制响度及高频，保持声像方位
+  start_shot: 听者侧脸近景，朝声源一侧留白
+  end_shot: 保持近景，目光落在画外，声源仍未入画
+  focal_length: 固定中长焦，焦点留在近眼
+  duration_reference: 2-4秒，包含起声和完整转眼
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 声源有真实位置
+    - 暂时不宜露出目标
+    - 听者具备接收条件
+
+  avoid:
+    - 画外称呼提前泄露身份
+    - 声源方向违背空间关系
+    - 跨场声音被当成本场实声
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 反应镜头
+    - 画外隐藏
+    - 水平摇摄
+    - 声音透视
+
+  alternatives:
+    - 声音先入
+    - 前景遮挡
+    - 主观镜头
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    保持声源在当前画框之外，
+    从它所在的方向传来清楚可辨的声音，
+    按实际距离和遮挡调整音量与高频。
+    镜头留在听者身上，
+    声音抵达后才出现视线变化。
+
+  en: >
+    Keep the source outside the frame and let its sound arrive
+    distinctly from the correct direction. Adjust level and
+    high-frequency detail for distance and occlusion. Hold on the
+    listener, whose gaze shifts only after the sound arrives.

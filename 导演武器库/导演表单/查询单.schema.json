@@ -1,0 +1,900 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "导演武器库查询单 1.1",
+  "$defs": {
+    "方向": {
+      "type": "string",
+      "enum": [
+        "综合",
+        "表演",
+        "组合技巧",
+        "镜头序列",
+        "视觉呼应",
+        "景别",
+        "机位",
+        "运镜",
+        "镜头光学",
+        "焦点景深",
+        "构图",
+        "视角",
+        "场面调度",
+        "光影",
+        "色彩",
+        "时间表现",
+        "剪辑",
+        "转场",
+        "声音",
+        "特殊摄影",
+        "视觉叙事"
+      ]
+    },
+    "限制": {
+      "type": "object",
+      "properties": {
+        "必须": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "maxItems": 12,
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "禁止": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "maxItems": 12,
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "不可用": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "maxItems": 12,
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "人工核对": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "maxItems": 12,
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "配置": {
+      "type": "object",
+      "properties": {
+        "每个方向返回数量": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "允许组合技巧": {
+          "type": "boolean"
+        },
+        "允许镜头序列": {
+          "type": "boolean"
+        },
+        "允许跨场景类比": {
+          "type": "boolean"
+        },
+        "返回参考案例": {
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "问题": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "pattern": "\\S"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "方向": {
+              "$ref": "#/$defs/方向"
+            },
+            "问题": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300,
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "方向",
+            "问题"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "全场": {
+      "type": "object",
+      "properties": {
+        "核心冲突": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "戏剧目的": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "maxItems": 12,
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "核心情绪": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "maxItems": 12,
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "人物关系": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "maxItems": 12,
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "空间关系": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "maxItems": 12,
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "风格偏好": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "maxItems": 12,
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "情绪轨迹": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "maxItems": 12,
+          "minItems": 0,
+          "uniqueItems": false
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "信息": {
+      "type": "object",
+      "properties": {
+        "事项": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "观众已知": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "人物已知": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "揭示时点": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "保留内容": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "分配": {
+          "type": "string",
+          "enum": [
+            "人物领先",
+            "信息揭示",
+            "信息隐藏",
+            "先声后画",
+            "同步发现",
+            "多人信息差",
+            "延迟揭示",
+            "持续未知",
+            "知情差",
+            "确认位置",
+            "观众领先",
+            "误判",
+            "起幅可见",
+            "身份保留",
+            "身份揭示",
+            "预告"
+          ]
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "人物": {
+      "type": "object",
+      "properties": {
+        "主体": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "对象": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "意图": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "障碍": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "潜台词": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "动作": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "maxItems": 12,
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "身体部位": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "maxItems": 12,
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "心理": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "maxItems": 12,
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "表演特征": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "maxItems": 12,
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "叙事": {
+      "type": "object",
+      "properties": {
+        "重点": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "起点": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "落点": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "关系变化": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "视角": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "目的": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "maxItems": 12,
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "观众感受": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "maxItems": 12,
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "节奏": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "maxItems": 12,
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "空间": {
+      "type": "object",
+      "properties": {
+        "类型": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "位置关系": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "光线": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "特征": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "maxItems": 12,
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "布局": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "单人原位",
+              "并排同向",
+              "相对而坐",
+              "同侧异高",
+              "前后分层",
+              "隔界相望",
+              "上下分层",
+              "局促共处",
+              "座位受限",
+              "共同操作",
+              "并肩移动",
+              "纵向通路",
+              "多人围合",
+              "人群流动",
+              "空场留痕",
+              "异地并行",
+              "同地跨时"
+            ]
+          },
+          "maxItems": 3,
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "活动范围": {
+          "type": "string",
+          "enum": [
+            "原位受限",
+            "可换位"
+          ]
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "声音": {
+      "type": "object",
+      "properties": {
+        "关系": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "听者": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "类型": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "maxItems": 12,
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "节拍": {
+      "type": "object",
+      "properties": {
+        "编号": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^\\S+$"
+        },
+        "原文": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000,
+          "pattern": "\\S"
+        },
+        "叙事": {
+          "$ref": "#/$defs/叙事"
+        },
+        "人物": {
+          "$ref": "#/$defs/人物"
+        },
+        "信息": {
+          "$ref": "#/$defs/信息"
+        },
+        "空间": {
+          "$ref": "#/$defs/空间"
+        },
+        "声音": {
+          "$ref": "#/$defs/声音"
+        },
+        "可用元素": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "maxItems": 12,
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "创作问题": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/问题"
+          },
+          "maxItems": 8,
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "检索方向": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/方向"
+          },
+          "maxItems": 10,
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "限制条件": {
+          "$ref": "#/$defs/限制"
+        },
+        "戏剧动作": {
+          "$ref": "#/$defs/戏剧动作"
+        }
+      },
+      "required": [
+        "编号",
+        "原文"
+      ],
+      "additionalProperties": false
+    },
+    "跨拍": {
+      "type": "object",
+      "properties": {
+        "关系类型": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "涉及节拍": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32,
+            "pattern": "^\\S+$"
+          },
+          "maxItems": 12,
+          "minItems": 2,
+          "uniqueItems": true
+        },
+        "共同元素": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "maxItems": 12,
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "变化": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "pattern": "\\S"
+        },
+        "限制条件": {
+          "$ref": "#/$defs/限制"
+        }
+      },
+      "required": [
+        "关系类型",
+        "涉及节拍",
+        "变化"
+      ],
+      "additionalProperties": false
+    },
+    "单拍": {
+      "type": "object",
+      "properties": {
+        "版本": {
+          "type": "string",
+          "enum": [
+            "1.0",
+            "1.1"
+          ]
+        },
+        "场次": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "剧情概述": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600,
+          "pattern": "\\S"
+        },
+        "全场分析": {
+          "$ref": "#/$defs/全场"
+        },
+        "限制条件": {
+          "$ref": "#/$defs/限制"
+        },
+        "检索配置": {
+          "$ref": "#/$defs/配置"
+        },
+        "编号": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^\\S+$"
+        },
+        "原文": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000,
+          "pattern": "\\S"
+        },
+        "叙事": {
+          "$ref": "#/$defs/叙事"
+        },
+        "人物": {
+          "$ref": "#/$defs/人物"
+        },
+        "信息": {
+          "$ref": "#/$defs/信息"
+        },
+        "空间": {
+          "$ref": "#/$defs/空间"
+        },
+        "声音": {
+          "$ref": "#/$defs/声音"
+        },
+        "可用元素": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "maxItems": 12,
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "创作问题": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/问题"
+          },
+          "maxItems": 8,
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "检索方向": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/方向"
+          },
+          "maxItems": 10,
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "戏剧动作": {
+          "$ref": "#/$defs/戏剧动作"
+        }
+      },
+      "required": [
+        "原文"
+      ],
+      "additionalProperties": false
+    },
+    "整场": {
+      "type": "object",
+      "properties": {
+        "版本": {
+          "type": "string",
+          "enum": [
+            "1.0",
+            "1.1"
+          ]
+        },
+        "场次": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "剧情概述": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600,
+          "pattern": "\\S"
+        },
+        "全场分析": {
+          "$ref": "#/$defs/全场"
+        },
+        "限制条件": {
+          "$ref": "#/$defs/限制"
+        },
+        "检索配置": {
+          "$ref": "#/$defs/配置"
+        },
+        "节拍": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/节拍"
+          },
+          "maxItems": 64,
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "跨拍关系": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/跨拍"
+          },
+          "maxItems": 32,
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "节拍"
+      ],
+      "additionalProperties": false
+    },
+    "戏剧动作": {
+      "type": "object",
+      "properties": {
+        "方式": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "进行日常动作",
+              "独自抉择",
+              "反复尝试",
+              "等待落空",
+              "发现异常",
+              "试探回应",
+              "回避回答",
+              "彼此错过",
+              "争夺话权",
+              "拒绝回应",
+              "施压逼近",
+              "掩饰破绽",
+              "抓住漏洞反击",
+              "共同承重",
+              "交付接手",
+              "救援接应",
+              "群体响应",
+              "争抢目标",
+              "追赶拉近",
+              "接近受阻",
+              "分开告别",
+              "重新靠近",
+              "隐瞒与揭示",
+              "并行推进",
+              "前后对照",
+              "局部改进"
+            ]
+          },
+          "maxItems": 3,
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "关系状态": {
+          "type": "string",
+          "enum": [
+            "独自应对",
+            "相互照应",
+            "等待回应",
+            "亲近受阻",
+            "单方回避",
+            "互相戒备",
+            "一方主导",
+            "主导易手",
+            "协同分工",
+            "争夺同一目标",
+            "群体与例外",
+            "关系疏远"
+          ]
+        },
+        "对方意图": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "转折": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/单拍"
+    },
+    {
+      "$ref": "#/$defs/整场"
+    }
+  ]
+}

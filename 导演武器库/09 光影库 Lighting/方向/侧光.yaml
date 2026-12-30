@@ -1,0 +1,114 @@
+id: LIGHT_002
+name: 侧光
+english_name: Side Light
+category: 光影
+subcategory: 方向
+
+# 1. 技巧定义
+definition: >
+  主光从主体一侧照入，利用不同朝向表面受光量的差异塑造体积。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 朝光面与背光面形成层次
+    - 掠过表面的光显出细微纹理
+    - 人物转头时亮面面积随之改变
+  psychological:
+    - 明暗交界引导观众观察表情
+    - 不完全可见的面部保留猜测
+    - 转入亮面使细微回应更易察觉
+
+# 3. 导演意图
+intentions:
+  - 塑造面部体积
+  - 分开主体与背景
+  - 强调材质触感
+  - 配合转头揭示眼神
+  - 区分人物所处光区
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 孤独
+    - 压抑
+
+  narrative:
+    - 试探
+    - 回忆
+    - 被抛弃
+
+  psychology:
+    - 犹豫
+    - 戒备
+
+  relationship:
+    - 疏离
+    - 亲近
+
+  rhythm:
+    - 缓慢
+    - 停顿
+
+  style:
+    - 写实
+    - 剧情
+
+  scene:
+    - 窗边
+    - 对话
+
+  emotional_arc:
+    - 隐藏到坦白
+    - 平静到不安
+
+# 5. 执行参数
+parameters:
+  direction: 主光从一侧横向照入，暗侧留少量环境反射
+  speed: 人物缓慢转脸
+  stability: 光源不换边，脸部明暗和眼神光随角度连续变化
+  start_shot: 近景，侧光勾出颧骨与下颌
+  end_shot: 近景，受光面积随转脸自然增减
+  focal_length: 75mm定焦，近眼保持清晰
+  duration_reference: 3-6秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 现场有明确侧向光源
+    - 人物转向有戏剧意义
+    - 服装材质需要显出纹理
+
+  avoid:
+    - 近侧人物挡住唯一来光
+    - 侧向硬光放大无关瑕疵
+    - 反打无故翻转主光方向
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 近景
+    - 柔光
+    - 低饱和
+    - 缓慢推镜
+
+  alternatives:
+    - 伦勃朗光
+    - 逆光
+    - 三点布光
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    让主光从人物一侧横向照入，
+    沿额头、颧骨和下颌塑造明暗层次，
+    暗侧保留少量环境反射。
+    人物缓慢转脸时光源位置不变，
+    受光面积和眼神光随角度自然变化。
+
+  en: >
+    Bring the key in from one side to model the forehead,
+    cheekbone and jaw, retaining a little ambient bounce on the
+    far side. Keep the source fixed as the face turns slowly,
+    letting the lit area and catchlights change with the angle.

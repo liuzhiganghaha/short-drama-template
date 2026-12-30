@@ -1,0 +1,113 @@
+id: LIGHT_012
+name: 蝴蝶光
+english_name: Butterfly Lighting
+category: 光影
+subcategory: 人像布光
+
+# 1. 技巧定义
+definition: >
+  把主光放在面部正前方偏高的位置，在鼻下形成居中、短而近似对称的投影。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 左右颧骨较均衡地受光
+    - 鼻影落在上唇上方
+    - 下颌底部保留自然阴影
+  psychological:
+    - 对称受光会强化正面凝视
+    - 眼内反光帮助观众停留在目光上
+    - 整齐面貌与细微失态可形成对比
+
+# 3. 导演意图
+intentions:
+  - 突出正面人物
+  - 塑造精致轮廓
+  - 保留双眼神采
+  - 强化仪式感
+  - 凸显对称构图中的微表情
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 期待
+    - 肃穆
+
+  narrative:
+    - 登场
+    - 仪式
+
+  psychology:
+    - 坦然
+    - 强撑
+
+  relationship:
+    - 平等
+    - 等级
+
+  rhythm:
+    - 平稳
+    - 停顿
+
+  style:
+    - 古典
+    - 风格化
+
+  scene:
+    - 会面
+    - 室内
+
+  emotional_arc:
+    - 平静到不安
+    - 假笑到失落
+
+# 5. 执行参数
+parameters:
+  direction: 主光位于镜头正上方偏高处，向下照射面部
+  speed: 人物轻缓抬起下颌
+  stability: 机位与灯位固定，鼻下短影居中，双眼保留反光
+  start_shot: 正面近景，双侧颧骨受光均衡
+  end_shot: 近景，鼻影随抬头缩短，上唇可辨
+  focal_length: 85mm定焦，保持五官比例自然
+  duration_reference: 3-5秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 人物主要面向镜头
+    - 主光可居中架高
+    - 双眼和上唇是关键表演区
+
+  avoid:
+    - 鼻影延长至上唇
+    - 人物长期保持侧脸
+    - 镜片反光遮住双眼
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 对称构图
+    - 特写
+    - 平视
+    - 柔光
+
+  alternatives:
+    - 三点布光
+    - 伦勃朗光
+    - 侧光
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    将主光置于镜头正上方偏高的位置，
+    朝人物正面向下照射，
+    使鼻下形成短小、居中的对称阴影。
+    人物微微抬起下颌时，
+    保留双眼里的反光与上唇的清楚轮廓。
+
+  en: >
+    Place the key high above the lens axis and angle it down
+    toward the front of the face. Form a short, symmetrical shadow
+    directly below the nose. Preserve catchlights in both eyes and
+    a clear upper lip as the chin lifts slightly.

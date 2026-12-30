@@ -1,0 +1,113 @@
+id: BLOCK_001
+name: 人物走位
+english_name: Motivated Movement
+category: 场面调度
+subcategory: 动线
+
+# 1. 技巧定义
+definition: >
+  按人物当下目标和场地条件，从一个可定位的起点沿真实通路移动到另一个位置。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 发力和迈步方向相关
+    - 站位改变遮挡与距离
+    - 减速和落脚确定动作终点
+  psychological:
+    - 观众可从路线推断目的
+    - 步速变化能传达决心
+    - 抵达或中途停下会改变结果预期
+
+# 3. 导演意图
+intentions:
+  - 表现主动选择
+  - 连接空间
+  - 改变关系距离
+  - 揭示隐藏区域
+  - 推动场内节奏
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 期待
+    - 失望
+
+  narrative:
+    - 接近
+    - 离去
+
+  psychology:
+    - 坚定
+    - 犹豫
+
+  relationship:
+    - 追赶
+    - 分离
+
+  rhythm:
+    - 连续
+    - 渐进
+
+  style:
+    - 写实
+    - 动作
+
+  scene:
+    - 行走
+    - 室内
+
+  emotional_arc:
+    - 犹豫到决定
+    - 远到近
+
+# 5. 执行参数
+parameters:
+  direction: 沿现有通路从起点走向目标
+  speed: 转肩后迈步，接近落点时逐渐收短步幅
+  stability: 机位稳定，保持整条路径可见
+  start_shot: 全景，交代起点与目标
+  end_shot: 全景，人物在目标位置站稳
+  focal_length: 32mm定焦，焦点随人物距离调整
+  duration_reference: 4-8秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 人物目标需要换位置
+    - 通路与落点明确
+    - 站位变化影响叙事
+
+  avoid:
+    - 仅为画面热闹来回踱步
+    - 运动路线穿越实体
+    - 走完所需时间不足
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 全景
+    - 跟焦
+    - 侧面跟拍
+    - 动作匹配
+
+  alternatives:
+    - 视线调度
+    - 改变高度
+    - 动作停顿
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    以全景交代人物起点、目标位置和两者之间的通路。
+    人物先看向目标，
+    再转动肩胯、移交重心并自然迈步，
+    接近目标时逐渐收短步幅，
+    在落点站稳。
+
+  en: >
+    Establish the starting position, destination and clear path in
+    a full shot. Let the gaze lead the turn of the shoulders and
+    hips, then shift weight and step forward. Shorten the stride
+    near the destination and settle into a balanced stop.

@@ -1,0 +1,113 @@
+id: SHOT_SIZE_005
+name: 中近景
+english_name: Medium Close-Up
+category: 景别
+subcategory: 表情尺度
+
+# 1. 技巧定义
+definition: >
+  从胸口附近向上取景，让五官与肩颈的细微动作同时可辨。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 面部占幅增大
+    - 肩颈轮廓仍完整
+    - 胸口呼吸变化可见
+  psychological:
+    - 表情和身体差异暴露强撑
+    - 呼吸引导观众等待
+    - 适度接近保留交流感
+
+# 3. 导演意图
+intentions:
+  - 捕捉口气变化
+  - 观察听者动摇
+  - 保留肩颈反应
+  - 表现欲言又止
+  - 积累对话压力
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 委屈
+    - 紧张
+
+  narrative:
+    - 掩饰
+    - 交谈
+
+  psychology:
+    - 强撑
+    - 动摇
+
+  relationship:
+    - 试探
+    - 隐瞒
+
+  rhythm:
+    - 克制
+    - 递进
+
+  style:
+    - 剧情
+    - 心理剧
+
+  scene:
+    - 会面
+    - 对话
+
+  emotional_arc:
+    - 假笑到失落
+    - 平静到不安
+
+# 5. 执行参数
+parameters:
+  direction: 正对人物面部和肩颈
+  speed: 定机，保留完整呼吸节奏
+  stability: 平稳，焦点保持在眼睛上
+  start_shot: 中近景，胸口至头顶入画
+  end_shot: 中近景，双肩起伏和表情同时可见
+  focal_length: 全画幅等效50-85毫米，焦距保持不变
+  duration_reference: 3-6秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 肩膀先于表情变化
+    - 人物努力控制声线
+    - 需要保持对话双方的距离感
+
+  avoid:
+    - 必须看清低处手势
+    - 脚步决定人物选择
+    - 周围人物位置尚未交代
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 侧光
+    - 身体反应调度
+    - 过肩镜头
+    - 声音延续
+
+  alternatives:
+    - 近景
+    - 中景
+    - 特写
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    从胸口上方取中近景，
+    完整保留头部、颈部和两侧肩线，
+    焦点落在人物眼睛上。
+    保持画面稳定，
+    使细微的表情变化和呼吸带来的肩部起伏同时可见。
+
+  en: >
+    Frame a medium close-up from the chest up, keeping the head,
+    neck and both shoulders visible and the eyes sharp. Hold the
+    frame steady so subtle facial changes and the rise and fall of
+    the shoulders with each breath are visible together.

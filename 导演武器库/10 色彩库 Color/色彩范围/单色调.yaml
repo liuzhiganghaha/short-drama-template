@@ -1,0 +1,113 @@
+id: COLOR_003
+name: 单色调
+english_name: Monochromatic Palette
+category: 色彩
+subcategory: 色彩范围
+
+# 1. 技巧定义
+definition: >
+  把主体与环境限制在同一色相范围内，利用不同的明度、饱和度与材质建立画面层次。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 主色相贯穿前后景
+    - 亮度差勾出主体轮廓
+    - 材质与彩度差异保留细节
+  psychological:
+    - 集中整体氛围
+    - 增强对光影和形状的感受
+    - 让细小的色彩偏离格外醒目
+
+# 3. 导演意图
+intentions:
+  - 统一视觉风格
+  - 区分记忆段落
+  - 强化空间秩序
+  - 突出明暗结构
+  - 为后续色彩变化建立基线
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 忧郁
+    - 平静
+
+  narrative:
+    - 回忆
+    - 时间流逝
+
+  psychology:
+    - 怀念
+    - 专注
+
+  relationship:
+    - 失去
+    - 独处
+
+  rhythm:
+    - 舒缓
+    - 持续
+
+  style:
+    - 文艺
+    - 梦境
+
+  scene:
+    - 室内
+    - 旧地
+
+  emotional_arc:
+    - 现实到回忆
+    - 紧张到平静
+
+# 5. 执行参数
+parameters:
+  direction: 沿明暗层次由前景向画面深处调度
+  speed: 主体匀速经过明暗分界
+  stability: 稳定机位和白平衡，保留同一色相内的浓淡变化
+  start_shot: 全景，前中后景以明度区分
+  end_shot: 全景，主体停在与背景有明度差的区域
+  focal_length: 按三层空间的覆盖范围选择固定焦距
+  duration_reference: 4-8秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 同类色能覆盖主要画面
+    - 前中后景具有明度差
+    - 段落有明确主色选择
+
+  avoid:
+    - 人物身份靠不同色相区分
+    - 同色同亮度造成轮廓消失
+    - 统一染色掩盖材质和肤色
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 纵深分层
+    - 侧光
+    - 对称构图
+    - 叠化
+
+  alternatives:
+    - 低饱和
+    - 冷暖对比
+    - 互补色
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    将环境与主体统一在同一色相的不同明度和饱和度范围内，
+    用亮度差分开前景、主体和背景。
+    人物经过不同受光区域时保持主色相一致，
+    让阴影与高光保留层次。
+
+  en: >
+    Keep the setting and subject within one hue family, varying
+    luminance and saturation to separate foreground, subject and
+    background. Maintain the dominant hue as the figure crosses
+    different light levels, preserving gradation in shadows and
+    highlights.

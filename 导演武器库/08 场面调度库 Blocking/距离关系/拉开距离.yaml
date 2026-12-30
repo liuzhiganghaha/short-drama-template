@@ -1,0 +1,116 @@
+id: BLOCK_009
+name: 拉开距离
+english_name: Increase Separation
+category: 场面调度
+subcategory: 距离关系
+
+# 1. 技巧定义
+definition: >
+  通过一方或双方的真实位移扩大彼此之间的物理间隔，并保留距离变化的参照。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 双人之间的空隙扩大
+    - 身体接触范围发生变化
+    - 相对固定地标的位置改变
+  psychological:
+    - 观众能察觉主动退让的一方
+    - 原先可触及的人变得难以接近
+    - 留在原地的人可能显得被动
+
+# 3. 导演意图
+intentions:
+  - 表现关系疏离
+  - 明确谁先退出
+  - 切断身体联系
+  - 制造防御空间
+  - 放慢离别过程
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 失落
+    - 冷淡
+
+  narrative:
+    - 分手
+    - 退让
+
+  psychology:
+    - 疏远
+    - 自保
+
+  relationship:
+    - 决裂
+    - 分离
+    - 隔阂
+    - 疏离
+    - 主动疏远
+
+  rhythm:
+    - 缓慢
+    - 持续
+
+  style:
+    - 剧情
+    - 爱情
+
+  scene:
+    - 双人
+    - 室内
+
+  emotional_arc:
+    - 亲近到疏离
+    - 并肩到分离
+
+# 5. 执行参数
+parameters:
+  direction: 一人沿通路远离，另一人保持原位
+  speed: 由近及远自然迈步，间隔逐渐增大
+  stability: 固定画框，始终容纳双方
+  start_shot: 双人全景，两人相距较近
+  end_shot: 双人全景，双方之间空隙扩大
+  focal_length: 35mm定焦，保留两人全身与空间参照
+  duration_reference: 4-8秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 人物有退离动机
+    - 空间容得下移动
+    - 两人仍需同框比较
+
+  avoid:
+    - 只靠变焦伪造间距
+    - 人物实际无处后退
+    - 新位置失去必要视线
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 双人同框
+    - 全景
+    - 固定镜头
+    - 负空间
+
+  alternatives:
+    - 分割构图
+    - 出画
+    - 独立单人镜头
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    以连续双人全景保留双方的站位。
+    一人停在原处，
+    另一人沿既有通路逐步远离，
+    摄影机不追随，
+    始终让两人的身形和中间逐渐扩大的空隙同时可见。
+
+  en: >
+    Hold both figures in a continuous full shot. Keep one in place
+    while the other moves away along an established path. Resist
+    following either one, retaining both bodies and the widening
+    space between them.

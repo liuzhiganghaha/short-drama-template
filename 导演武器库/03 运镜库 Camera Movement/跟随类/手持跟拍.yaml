@@ -1,0 +1,114 @@
+id: CAM_MOV_020
+name: 手持跟拍
+english_name: Handheld Tracking
+category: 运镜
+subcategory: 跟随类
+
+# 1. 技巧定义
+definition: >
+  摄影机随拍摄者的步伐与支撑变化跟随主体，保留有身体依据的轻微起伏和惯性。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 画框随步态轻微起落
+    - 转向出现短暂滞后
+    - 停止后仍有微小余势
+  psychological:
+    - 身体起伏传递在场感
+    - 追随稍慢制造突发感
+    - 停稳反差突出关键反应
+
+# 3. 导演意图
+intentions:
+  - 贴近混乱现场
+  - 表现追赶紧迫
+  - 保留临场观察
+  - 接住突发转向
+  - 强调停步时刻
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 慌乱
+    - 紧张
+
+  narrative:
+    - 追赶
+    - 逃离
+
+  psychology:
+    - 警觉
+    - 失控
+
+  relationship:
+    - 同行
+    - 追击
+
+  rhythm:
+    - 急促
+    - 断续
+
+  style:
+    - 纪实
+    - 动作
+
+  scene:
+    - 人群
+    - 街道
+    - 追逐
+
+  emotional_arc:
+    - 镇静到慌乱
+    - 静止到加速
+
+# 5. 执行参数
+parameters:
+  direction: 随人物路径前行，转弯时短暂滞后
+  speed: 匹配步速，随人物放缓
+  stability: 保留步伐起伏，持续跟焦，停步后逐渐稳住
+  start_shot: 中景，人物在画幅中部
+  end_shot: 中景，人物重新稳定在清晰区域
+  focal_length: 全画幅等效28-35毫米，焦距保持不变
+  duration_reference: 3-7秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 主体步态清楚
+    - 现场行动变化频繁
+    - 需要有反应速度的观看位置
+
+  avoid:
+    - 必须读清细小文字
+    - 画面连续剧烈晃动
+    - 无法分辨关键接触
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 贴身跟拍
+    - 广角
+    - 跟焦
+    - 触点拟音
+
+  alternatives:
+    - 稳定器穿行
+    - 侧面跟拍
+    - 身体固定摄影
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    摄影机以手持方式跟随人物前行，
+    保留与脚步同步的细微上下起伏和转向惯性。
+    持续跟焦人物，
+    步速放缓时画面逐渐稳定，
+    避免无规律的剧烈抖动。
+
+  en: >
+    Follow the moving subject handheld, retaining a subtle
+    vertical bob in rhythm with the footsteps and a little inertia
+    on turns. Track focus on the subject and let the frame settle
+    as the pace slows, avoiding erratic shaking.

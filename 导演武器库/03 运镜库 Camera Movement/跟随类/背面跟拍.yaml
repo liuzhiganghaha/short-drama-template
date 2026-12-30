@@ -1,0 +1,114 @@
+id: CAM_MOV_012
+name: 背面跟拍
+english_name: Follow Behind
+category: 运镜
+subcategory: 跟随类
+
+# 1. 技巧定义
+definition: >
+  摄影机从行进人物后方沿同一路线前进，保留背影与部分前路。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 肩背形成近景
+    - 前路随移动展开
+    - 正面表情持续隐藏
+  psychological:
+    - 共享行动方向增强代入
+    - 有限视野积累不安
+    - 背影留给观众想象
+
+# 3. 导演意图
+intentions:
+  - 进入陌生空间
+  - 跟随人物探索
+  - 限制信息范围
+  - 隐藏面部反应
+  - 交代路径转折
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 不安
+    - 好奇
+
+  narrative:
+    - 潜入
+    - 寻找
+
+  psychology:
+    - 戒备
+    - 探寻
+
+  relationship:
+    - 跟踪
+    - 同行
+
+  rhythm:
+    - 持续
+    - 递进
+
+  style:
+    - 悬疑
+    - 纪实
+
+  scene:
+    - 通道
+    - 门口
+    - 追逐
+
+  emotional_arc:
+    - 未知到发现
+    - 安静到紧张
+
+# 5. 执行参数
+parameters:
+  direction: 从人物背后沿同一路线前进
+  speed: 与人物步速一致
+  stability: 肩高跟进，保持间距与肩背清晰度
+  start_shot: 背面中景，背影略偏画面一侧
+  end_shot: 背面中景，另一侧连续露出人物前路
+  focal_length: 全画幅等效28-40毫米，焦距保持不变
+  duration_reference: 4-8秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 前方空间值得逐步展示
+    - 人物朝向清楚
+    - 背部反应足以读戏
+
+  avoid:
+    - 正面表情决定含义
+    - 人物完全遮住目标
+    - 没有随行通路
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 背面机位
+    - 前景遮挡
+    - 引导线
+    - 声音透视
+
+  alternatives:
+    - 主观镜头
+    - 正面跟拍
+    - 侧面跟拍
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    摄影机从人物背后以相同步速平稳向前跟进，
+    保持稳定间距和肩部高度。
+    人物背影略偏画面一侧，
+    焦点跟住肩背，
+    另一侧能连续看见前方路径。
+
+  en: >
+    Follow smoothly from behind at the subject’s walking pace,
+    maintaining a steady distance and shoulder height. Keep the
+    back slightly off center and the shoulders in focus, with the
+    path ahead continuously visible on the other side.

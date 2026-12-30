@@ -1,0 +1,112 @@
+id: TRANS_005
+name: 声音转场
+english_name: Sound Match Transition
+category: 转场
+subcategory: 声源对应
+
+# 1. 技巧定义
+definition: >
+  利用不同声源在音色或节拍上的相似性，将前后场景的声音和画面自然接合。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 前声尾部连接后声起点
+    - 音色或节奏相互呼应
+    - 后镜重新定位声源
+  psychological:
+    - 让耳朵先建立联系
+    - 延迟辨认声音身份
+    - 突出新旧场所的意外对应
+
+# 3. 导演意图
+intentions:
+  - 连接不同空间
+  - 建立节奏延续
+  - 制造听觉误认
+  - 跨越时间段
+  - 引导发现新声源
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 好奇
+    - 惊讶
+
+  narrative:
+    - 换场
+    - 联想
+
+  psychology:
+    - 猜测
+    - 确认
+
+  relationship:
+    - 分离
+    - 错过
+
+  rhythm:
+    - 同步
+    - 延续
+
+  style:
+    - 风格化
+    - 悬疑
+
+  scene:
+    - 换场
+    - 室内
+
+  emotional_arc:
+    - 未知到确认
+    - 旧地到新地
+
+# 5. 执行参数
+parameters:
+  direction: 从前场声源过渡到新场声源，画面随声音交接换场
+  speed: 前声末次声响与后声起音在相同拍点相接
+  stability: 音色和力度自然匹配，混响转向新空间
+  start_shot: 近景，前场声源和发声动作清楚
+  end_shot: 中景，后场新声源与所在空间可辨
+  focal_length: 依两处声源大小独立选取，以辨明发声位置为准
+  duration_reference: 声响衔接0.3-1秒，后镜揭示声源1-2秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 两个声音有可听对应
+    - 声源转换能够辨认
+    - 接点没有关键字被压住
+
+  avoid:
+    - 必须保持同一声源完整性
+    - 音色相似导致角色误判
+    - 声响缺乏现场依据
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 触点拟音
+    - 硬切
+    - 匹配剪辑
+    - 声音先入
+
+  alternatives:
+    - 声音桥
+    - 声音延续
+    - 动作转场
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    让前一场的末次声响与下一场另一声源的起音在音色、力度和节拍上自然衔接。
+    沿同一节奏切换画面，
+    随后显露新声源，
+    将空间混响过渡到新的环境。
+
+  en: >
+    Match the outgoing sound’s last beat to the onset of a
+    different source in the next scene in timbre, intensity and
+    rhythm. Cut the picture on that beat, then reveal the new
+    source and shift the reverberation to the new space.

@@ -1,0 +1,114 @@
+id: LIGHT_011
+name: 分割光
+english_name: Split Lighting
+category: 光影
+subcategory: 人像布光
+
+# 1. 技巧定义
+definition: >
+  从接近面部侧方的位置打出主光，让明暗分界落在面部中线附近。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 左右脸受光明显不同
+    - 鼻梁与额头中线形成明暗交界
+    - 转脸改变两侧亮暗比例
+  psychological:
+    - 观众倾向于先看亮侧眼睛
+    - 不完整的表情使判断保持开放
+    - 明暗比例变化能放大犹豫或抗拒
+
+# 3. 导演意图
+intentions:
+  - 表现人物双重立场
+  - 隐藏一侧反应
+  - 强调对峙
+  - 用转脸揭示态度
+  - 建立强烈造型反差
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 压抑
+    - 紧张
+
+  narrative:
+    - 审问
+    - 摊牌
+
+  psychology:
+    - 动摇
+    - 戒备
+
+  relationship:
+    - 对峙
+    - 隐瞒
+
+  rhythm:
+    - 收紧
+    - 停顿
+
+  style:
+    - 犯罪
+    - 心理剧
+
+  scene:
+    - 暗室
+    - 对话
+
+  emotional_arc:
+    - 试探到摊牌
+    - 平静到不安
+
+# 5. 执行参数
+parameters:
+  direction: 主光从与面部正向约九十度的一侧照入
+  speed: 头部轻微转动，明暗边界缓慢偏移
+  stability: 固定侧光，压低暗侧反射，保住轮廓
+  start_shot: 正面近景，明暗分界靠近面部中线
+  end_shot: 近景，分界随转脸偏移
+  focal_length: 85mm定焦，维持面部比例
+  duration_reference: 3-5秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 人物面向可控
+    - 暗侧反射可压低
+    - 单侧表情足以传意
+
+  avoid:
+    - 需要比较双方完整表情
+    - 转头后口型完全不清
+    - 明暗分界与现场光向相悖
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 近景
+    - 固定镜头
+    - 低调照明
+    - 身体反应调度
+
+  alternatives:
+    - 伦勃朗光
+    - 侧光
+    - 剪影
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    将主光放在人物一侧，
+    与面部正向约成九十度，
+    明暗分界沿额头、鼻梁与下巴中线展开。
+    压低另一侧的反射补光，
+    轻微转头时保持光源固定，
+    让分界自然偏移。
+
+  en: >
+    Place the key roughly ninety degrees to one side of the face
+    so the light falls off along the center of the forehead, nose
+    and chin. Minimize reflected fill on the far side. Hold the
+    source steady as a slight turn shifts the dividing line.

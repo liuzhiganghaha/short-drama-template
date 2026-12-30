@@ -1,0 +1,113 @@
+id: SOUND_002
+name: 声音抽离
+english_name: Sound Withdrawal
+category: 声音设计
+subcategory: 主观听觉
+
+# 1. 技巧定义
+definition: >
+  在保留选定近声或关键声的同时，有控制地减弱场景中其他已建立的声层。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 环境底声逐层退远
+    - 保留声源相对突出
+    - 画面中的活动仍可继续
+  psychological:
+    - 收窄主观注意
+    - 放大认知冲击
+    - 形成与周围世界脱节的感觉
+
+# 3. 导演意图
+intentions:
+  - 突出关键字后的反应
+  - 表现短暂失神
+  - 强化微小触感
+  - 让观众贴近人物
+  - 制造恢复知觉的反差
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 震惊
+    - 压抑
+
+  narrative:
+    - 真相揭露
+    - 察觉异常
+
+  psychology:
+    - 失神
+    - 顿悟
+
+  relationship:
+    - 信任破裂
+    - 孤立
+
+  rhythm:
+    - 突停
+    - 递进
+
+  style:
+    - 心理剧
+    - 悬疑
+
+  scene:
+    - 人群
+    - 对话
+
+  emotional_arc:
+    - 怀疑到确认
+    - 清醒到恍惚
+
+# 5. 执行参数
+parameters:
+  direction: 从周围环境声逐层退到近处的细微动作声，再逐层回升
+  speed: 关键语句说完才开始减弱，恢复时由近及远
+  stability: 保留近处动作声的清晰度和方位
+  start_shot: 中近景交代听者和身后的活动
+  end_shot: 仍在中近景，等听者作出反应再恢复原声场
+  focal_length: 焦距保持不变，保留可辨的后景
+  duration_reference: 3-5秒，声场最弱处停留一拍
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 原有声场层次可辨
+    - 需要保留的听觉目标明确
+    - 人物感受发生明显变化
+
+  avoid:
+    - 关键对白会被压掉
+    - 现场本身尚无底声
+    - 环境正在提供必要方位信息
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 特写
+    - 动作停顿
+    - 缓慢推镜
+    - 触点拟音
+
+  alternatives:
+    - 主观声音
+    - 静默
+    - 失焦
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    在关键信息传达完毕后，
+    逐层压低周围环境声，
+    使近处细微的动作声保持清晰。
+    维持短暂的听觉留白，
+    随后让原有环境声按远近层次自然回升。
+
+  en: >
+    After the key information lands, lower the surrounding
+    ambience layer by layer while keeping subtle nearby movement
+    clear. Hold the reduced sound field briefly, then restore the
+    original ambience in depth layers.

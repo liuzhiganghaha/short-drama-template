@@ -1,0 +1,114 @@
+id: SPECIAL_007
+name: 反射摄影
+english_name: Reflection Shot
+category: 特殊摄影
+subcategory: 间接视线
+
+# 1. 技巧定义
+definition: >
+  借真实反射面在同一画框中组织直接可见的景物与镜外空间的反射影像。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 反射范围由机位与表面方向决定
+    - 虚像对焦距离与镜面距离不同
+    - 真实运动和对应反射在时间上同步
+  psychological:
+    - 同框的两层信息使观众主动比较
+    - 人物尚未转身时观众可能提前发现异常
+    - 反射中的自视强化内外反差
+
+# 3. 导演意图
+intentions:
+  - 揭示背后动静
+  - 同框展示正脸与背影
+  - 呈现人物自我审视
+  - 让观众提前获得信息
+  - 利用反光保留空间联系
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 不安
+    - 好奇
+
+  narrative:
+    - 知情差
+    - 察觉异常
+
+  psychology:
+    - 怀疑
+    - 戒备
+
+  relationship:
+    - 隐瞒
+    - 监视
+
+  rhythm:
+    - 渐进
+    - 停顿
+
+  style:
+    - 悬疑
+    - 心理剧
+
+  scene:
+    - 室内
+    - 窗边
+
+  emotional_arc:
+    - 未知到发现
+    - 平静到不安
+
+# 5. 执行参数
+parameters:
+  direction: 从反射面斜侧朝虚像取景，机身避开反射范围
+  speed: 人物按自然速度动作，倒影同步
+  stability: 固定机位，保留镜面边界并检查设备反光
+  start_shot: 斜侧中景同时交代近处人物与镜中虚像
+  end_shot: 保持双层构图，注意力落在虚像的动作上
+  focal_length: 固定焦距，按虚像所在距离对焦
+  duration_reference: 3-6秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 光路能反映所需主体
+    - 能避开机身倒影
+    - 前后焦点分配明确
+
+  avoid:
+    - 镜面角度无法提供目标视野
+    - 倒影抢先揭开秘密
+    - 把反射误算为现场另一人物
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 移焦
+    - 框中框
+    - 知情差
+    - 侧面机位
+
+  alternatives:
+    - 过肩镜头
+    - 前后景调度
+    - 视线匹配
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    从反射面斜侧稳定取景，
+    同时保留近处主体和反射区域。
+    将焦点落在镜中虚像上，
+    保持反射边界清晰可辨，
+    人物动作与倒影同步，
+    摄影机始终避开反射视野。
+
+  en: >
+    Frame the subject and the reflective surface from a steady
+    oblique angle. Focus on the virtual image, retain a readable
+    reflection boundary, synchronize the reflection with the
+    subject, and keep the camera out of the reflection.

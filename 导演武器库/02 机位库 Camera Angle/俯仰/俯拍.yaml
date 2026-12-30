@@ -1,0 +1,113 @@
+id: CAM_ANG_002
+name: 俯拍
+english_name: High Angle
+category: 机位
+subcategory: 俯仰
+
+# 1. 技巧定义
+definition: >
+  从高于主体的位置将镜头向下倾斜，以较高视点观察主体和地面空间。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 地面可见面积增大
+    - 头肩轮廓更突出
+    - 人物间距更易分辨
+  psychological:
+    - 高位观察带来抽离感
+    - 周围压力变得可见
+    - 路径清楚便于预判退路
+
+# 3. 导演意图
+intentions:
+  - 交代人物布局
+  - 表现包围压力
+  - 显示退路受阻
+  - 突出弱小处境
+  - 揭示群体秩序
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 压抑
+    - 担心
+
+  narrative:
+    - 包围
+    - 监视
+
+  psychology:
+    - 无助
+    - 警觉
+
+  relationship:
+    - 围困
+    - 群体
+
+  rhythm:
+    - 收紧
+    - 停留
+
+  style:
+    - 犯罪
+    - 悬疑
+
+  scene:
+    - 群戏
+    - 广场
+
+  emotional_arc:
+    - 安全到受困
+    - 秩序到破裂
+
+# 5. 执行参数
+parameters:
+  direction: 从人物眼线以上向下俯拍
+  speed: 定机，按人物实际速度观察
+  stability: 锁定高度和俯角
+  start_shot: 俯拍全景，保留人物头肩与脚下地面
+  end_shot: 俯拍全景，人物与周围空间的间距可辨
+  focal_length: 全画幅等效28-40毫米，焦距保持不变
+  duration_reference: 3-6秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 地面关系决定信息
+    - 多人动线需要比较
+    - 高处机位确实可用
+
+  avoid:
+    - 眉骨遮住关键表情
+    - 顶部障碍遮挡视野
+    - 必须贴近人物平等视角
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 纵深调度
+    - 群体调度
+    - 远景
+    - 引导线
+
+  alternatives:
+    - 平视
+    - 顶拍
+    - 摇臂升降
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    将摄影机架在人物眼线以上，
+    向下倾斜镜头，
+    保留人物头肩轮廓和脚下的地面。
+    保持俯角稳定，
+    使人物与周围空间的距离变化清楚可见。
+
+  en: >
+    Position the camera above the subject’s eye line and angle it
+    downward, including the outline of the head and shoulders and
+    the ground underfoot. Maintain a steady high angle so changes
+    in the subject’s distance from the surroundings remain clear.

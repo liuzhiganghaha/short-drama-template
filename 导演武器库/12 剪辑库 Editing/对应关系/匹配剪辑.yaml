@@ -1,0 +1,113 @@
+id: EDIT_001
+name: 匹配剪辑
+english_name: Graphic Match Cut
+category: 剪辑
+subcategory: 对应关系
+
+# 1. 技巧定义
+definition: >
+  以两个画面共有的形状、位置或运动图案为接点，把不同镜头直接联系起来。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 视觉中心跨切接近
+    - 主体轮廓相似
+    - 空间或含义可突然改变
+  psychological:
+    - 降低重新寻找目标的负担
+    - 引发跨场联想
+    - 强化相似外表下的差异
+
+# 3. 导演意图
+intentions:
+  - 衔接不同地点
+  - 压缩时间跨度
+  - 并置两种命运
+  - 引出记忆片段
+  - 回收视觉母题
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 好奇
+    - 感慨
+
+  narrative:
+    - 联想
+    - 换场
+
+  psychology:
+    - 顿悟
+    - 怀念
+
+  relationship:
+    - 分离
+    - 传承
+
+  rhythm:
+    - 回环
+    - 明快
+
+  style:
+    - 风格化
+    - 剧情
+
+  scene:
+    - 旧地
+    - 换场
+    - 异地
+
+  emotional_arc:
+    - 过去到现在
+    - 局部到全貌
+
+# 5. 执行参数
+parameters:
+  direction: 从前镜轮廓切至后镜同一位置的相似轮廓
+  speed: 先让轮廓可辨，直接切换后逐步显露新环境
+  stability: 对齐两镜的视觉中心、占幅和倾角
+  start_shot: 近景，前一主体的形状清晰完整
+  end_shot: 从相似轮廓的近景拉至中景，显露新空间
+  focal_length: 两镜按目标大小各选焦距，以切点处的轮廓占幅相符为准
+  duration_reference: 切前1-2秒，切后2-4秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 前后存在可辨对应物
+    - 两镜主体占幅接近
+    - 并置关系有叙事意义
+
+  avoid:
+    - 图形巧合抢走人物反应
+    - 时空改变缺少辨认依据
+    - 相似动作造成身份误判
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 特写
+    - 视觉呼应
+    - 色彩象征
+    - 声音转场
+
+  alternatives:
+    - 动作转场
+    - 叠化
+    - 硬切
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    把前一镜的主体轮廓稳定在清晰位置，
+    切到下一镜中形状相似的另一主体。
+    两者的视觉中心、大小与倾斜方向在切点对齐，
+    切换后逐渐显露新的环境。
+
+  en: >
+    Settle the outline of the first subject clearly in frame, then
+    cut to a similarly shaped subject in the next shot. Align
+    their visual centers, scale and orientation at the cut.
+    Gradually reveal the new surroundings.

@@ -1,0 +1,113 @@
+id: COLOR_005
+name: 色彩象征
+english_name: Color Motif
+category: 色彩
+subcategory: 色彩叙事
+
+# 1. 技巧定义
+definition: >
+  让特定色相在多个有联系的画面中反复出现，使其与人物、关系或经历形成可辨认的关联。
+
+# 2. 视听原理
+principle:
+  visual:
+    - 同一色相跨镜重复出现
+    - 附着颜色的材质或物件可辨
+    - 主体离画后仍能保留色彩痕迹
+  psychological:
+    - 唤回先前的观看记忆
+    - 从重复中的差异理解变化
+    - 通过色彩感知缺席的人物
+
+# 3. 导演意图
+intentions:
+  - 建立视觉母题
+  - 留下人物痕迹
+  - 回收前文承诺
+  - 暗示关系延续
+  - 让观众重估旧场景
+
+# 4. 多维度检索标签
+tags:
+
+  emotion:
+    - 思念
+    - 惆怅
+
+  narrative:
+    - 呼应
+    - 回忆
+
+  psychology:
+    - 怀念
+    - 留恋
+
+  relationship:
+    - 陪伴
+    - 失去
+
+  rhythm:
+    - 反复
+    - 回环
+
+  style:
+    - 抒情
+    - 剧情
+
+  scene:
+    - 旧地
+    - 尾声
+
+  emotional_arc:
+    - 现实到回忆
+    - 相聚到离散
+
+# 5. 执行参数
+parameters:
+  direction: 人物向画外离开，视点留在原有色彩标记上
+  speed: 按离场步速展开，出画后短暂停留
+  stability: 沿用前场色物的色相、材质与受光关系
+  start_shot: 中景，人物与已建立的标志色同框
+  end_shot: 中景，人物离画，局部色彩仍清晰可辨
+  focal_length: 沿用前场同类构图的焦距，维持标志色的可辨面积
+  duration_reference: 4-8秒，含离画后1-2秒
+
+# 6. 使用条件
+conditions:
+  recommended:
+    - 前文已经建立色彩归属
+    - 后文有自然出现的对应色物
+    - 色彩重现能改变理解
+
+  avoid:
+    - 只依据单一颜色推断固定心理
+    - 颜色广泛存在导致无法识别
+    - 重现色物与剧情状态矛盾
+
+# 7. 技巧关联
+relations:
+  compatible:
+    - 视觉呼应
+    - 以物代人
+    - 局部强调色
+    - 负空间
+
+  alternatives:
+    - 象征
+    - 视觉隐喻
+    - 声音桥
+
+# 8. AI视频提示词
+prompt:
+  zh: >
+    保留前文已与人物建立联系的标志性色相，
+    在后续镜头中以相近的色相与材质再次呈现。
+    让周围颜色适度退让，
+    随着相关主体退出画面，
+    保留该色彩可辨的局部。
+
+  en: >
+    Preserve the signature hue already associated with the
+    character and repeat it on a matching surface in later shots.
+    Subdue surrounding colors slightly. As the character leaves
+    the frame, hold on a recognizable trace of that hue.
